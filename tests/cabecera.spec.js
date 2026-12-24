@@ -69,7 +69,8 @@ test( 'móvil: barra inferior, menú y Escape', async ( { page } ) => {
 	for ( const zona of await page.locator( '.barra-movil .acceso' ).all() ) {
 		expect( ( await zona.boundingBox() ).height ).toBeGreaterThanOrEqual( 44 );
 	}
-	const boton = page.locator( '.barra-movil button' );
+	const boton = page.locator( '.cabecera .abrir-menu' );
+	expect( ( await boton.boundingBox() ).width ).toBeGreaterThanOrEqual( 44 );
 	await boton.click();
 	await expect( page.locator( '#panel-menu' ) ).toBeVisible();
 	await expect( page.locator( '#panel-menu a' ).first() ).toBeVisible();
@@ -82,7 +83,7 @@ test( 'sin JavaScript se puede buscar y abrir el menú', async ( { browser, base
 	const contexto = await browser.newContext( { javaScriptEnabled: false, baseURL, viewport: { width: 390, height: 800 } } );
 	const page = await contexto.newPage();
 	await page.goto( '/' );
-	await page.locator( '.barra-movil button' ).click();
+	await page.locator( '.cabecera .abrir-menu' ).click();
 	await expect( page.locator( '#panel-menu' ) ).toBeVisible();
 	await page.goto( '/?s=tripa&post_type=product' );
 	expect( await page.locator( 'ul.products li.product' ).count() ).toBeGreaterThan( 0 );

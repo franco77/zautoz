@@ -189,6 +189,7 @@ button, input, select, textarea { font: inherit; }
 .lectura p { margin: var(--wp--preset--spacing--40) 0 0; }
 
 /* Panel y barra del móvil */
+.abrir-menu { display: none; }
 .barra-movil { display: none; }
 .panel-menu { inset: 0 0 0 auto; width: min(24rem, 100%); height: 100dvh; max-height: none; margin: 0; padding: var(--wp--preset--spacing--50); border: 0; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--tinta); overflow-y: auto; }
 .panel-menu::backdrop { background: rgb(0 0 0 / 0.6); }
@@ -207,11 +208,13 @@ button, input, select, textarea { font: inherit; }
 
 @media (max-width: 48rem) {
 	body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
-	.cabecera__marco { width: 100%; grid-template: "logo sucursal" auto "buscador buscador" auto / auto 1fr; column-gap: 0; }
+	.cabecera__marco { width: 100%; grid-template: "logo sucursal menu" auto "buscador buscador buscador" auto / auto minmax(0, 1fr) auto; column-gap: var(--wp--preset--spacing--20); }
 	.cabecera .placa { margin-left: var(--wp--preset--spacing--40); }
 	.cabecera .placa img { max-width: 8.5rem; max-height: 4.25rem; }
 	.cabecera .nombre-tienda { padding: var(--wp--preset--spacing--40); }
-	.cabecera .sucursal { margin-right: var(--wp--preset--spacing--40); }
+	.abrir-menu { grid-area: menu; display: grid; place-items: center; width: 3rem; height: 3rem; margin-right: calc(var(--wp--preset--spacing--40) - 0.6rem); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+	.abrir-menu .icono { width: 1.9rem; height: 1.9rem; stroke-width: 2.25; }
+	.abrir-menu:focus-visible { outline-color: var(--wp--preset--color--blanco); outline-offset: -3px; }
 	.cabecera .buscador { margin: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); }
 	.cabecera .menu, .accesos { display: none; }
 	.pie__columnas > .pie__marca { flex-basis: 100%; }

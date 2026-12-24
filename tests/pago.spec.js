@@ -55,7 +55,7 @@ for ( const ancho of [ 320, 390, 768, 1024, 1400 ] ) {
 		await expect( page.locator( '.cabecera .buscador' ) ).toBeVisible();
 		await expect( page.locator( ancho > 768 ? '.cabecera .menu' : '.barra-movil' ) ).toBeVisible();
 		if ( ancho <= 768 ) {
-			await page.locator( '.barra-movil button' ).click();
+			await page.locator( '.cabecera .abrir-menu' ).click();
 			await expect( page.locator( '#panel-menu a' ).first() ).toBeVisible();
 			await page.keyboard.press( 'Escape' );
 			// La barra no tapa el botón de confirmar.

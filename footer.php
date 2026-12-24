@@ -66,8 +66,8 @@ if ( ! $zautoz_tienda || ! zautoz_is_paying() ) :
 </div>
 <nav class="barra-movil" aria-label="<?php esc_attr_e( 'Accesos rápidos', 'zautoz' ); ?>">
 	<a class="acceso" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php zautoz_icon( 'inicio' ); ?><span class="acceso__texto"><?php esc_html_e( 'Inicio', 'zautoz' ); ?></span></a>
-	<button class="acceso" type="button" popovertarget="panel-menu"><?php zautoz_icon( 'menu' ); ?><span class="acceso__texto"><?php esc_html_e( 'Menú', 'zautoz' ); ?></span></button>
 	<?php if ( $zautoz_tienda ) : ?>
+		<a class="acceso" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php zautoz_icon( 'tienda' ); ?><span class="acceso__texto"><?php esc_html_e( 'Tienda', 'zautoz' ); ?></span></a>
 		<a class="acceso" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php zautoz_icon( 'cuenta' ); ?><span class="acceso__texto"><?php esc_html_e( 'Cuenta', 'zautoz' ); ?></span></a>
 		<?php zautoz_wishlist_link(); ?>
 		<?php echo zautoz_cart_link( 'barra' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
