@@ -132,7 +132,10 @@ function zautoz_card_title(): void {
 	// Una medida como 90/90-18 no debe partirse en dos líneas.
 	$title = preg_replace( '~[^\s<>&;]*\d-\d[^\s<>&;]*~', '<span class="junto">$0</span>', esc_html( zautoz_plain_text( get_the_title( $product->get_id() ) ) ) );
 
-	echo '<h2 class="tarjeta__titulo"><a href="' . esc_url( $product->get_permalink() ) . '">' . wp_kses_post( (string) $title ) . '</a></h2>';
+	// En los recomendados, la sección ya tiene un título de nivel 2.
+	$tag = in_array( wc_get_loop_prop( 'name' ), array( 'related', 'up-sells', 'cross-sells' ), true ) ? 'h3' : 'h2';
+
+	echo '<' . esc_attr( $tag ) . ' class="tarjeta__titulo"><a href="' . esc_url( $product->get_permalink() ) . '">' . wp_kses_post( (string) $title ) . '</a></' . esc_attr( $tag ) . '>';
 }
 
 /**
@@ -141,22 +144,29 @@ function zautoz_card_title(): void {
 function zautoz_card_stock(): void {
 	global $product;
 
+	echo '<p class="existencias' . ( $product->is_in_stock() ? '' : ' existencias--no' ) . '">' . esc_html( zautoz_stock_text( $product ) ) . '</p>';
+}
+
+/**
+ * Disponibilidad en palabras. Solo dice la cantidad cuando quedan pocas unidades.
+ *
+ * @param WC_Product $product Producto.
+ */
+function zautoz_stock_text( WC_Product $product ): string {
 	if ( ! $product->is_in_stock() ) {
-		echo '<p class="existencias existencias--no">' . esc_html__( 'Agotado', 'zautoz' ) . '</p>';
-		return;
+		return __( 'Agotado', 'zautoz' );
 	}
-
-	$text  = __( 'Disponible', 'zautoz' );
-	$units = $product->managing_stock() ? (int) $product->get_stock_quantity() : 0;
-
 	if ( $product->is_on_backorder() ) {
-		$text = __( 'Por encargo', 'zautoz' );
-	} elseif ( $units > 0 && $units <= ZAUTOZ_POCAS_UNIDADES && 'no_amount' !== get_option( 'woocommerce_stock_format' ) ) {
-		/* translators: %d: unidades disponibles. */
-		$text = 1 === $units ? __( 'Última unidad', 'zautoz' ) : sprintf( __( 'Quedan %d', 'zautoz' ), $units );
+		return __( 'Por encargo', 'zautoz' );
 	}
 
-	echo '<p class="existencias">' . esc_html( $text ) . '</p>';
+	$units = $product->managing_stock() ? (int) $product->get_stock_quantity() : 0;
+	if ( $units < 1 || $units > ZAUTOZ_POCAS_UNIDADES || 'no_amount' === get_option( 'woocommerce_stock_format' ) ) {
+		return __( 'Disponible', 'zautoz' );
+	}
+
+	/* translators: %d: unidades disponibles. */
+	return 1 === $units ? __( 'Última unidad', 'zautoz' ) : sprintf( __( 'Quedan %d', 'zautoz' ), $units );
 }
 
 /**
@@ -218,8 +228,7 @@ function zautoz_add_to_cart_description( $text, $product ) {
  */
 function zautoz_card_ask( WC_Product $product ): void {
 	$name = zautoz_soften( zautoz_plain_text( $product->get_name() ) );
-	/* translators: 1: nombre del producto, 2: enlace. */
-	$url  = zautoz_whatsapp_url( sprintf( __( 'Hola, quiero consultar por: %1$s %2$s', 'zautoz' ), $name, $product->get_permalink() ) );
+	$url  = zautoz_product_whatsapp_url( $product );
 	$text = '' === $url ? __( 'Ver producto', 'zautoz' ) : __( 'Consultar', 'zautoz' );
 
 	printf(

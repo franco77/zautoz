@@ -20,6 +20,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once get_theme_file_path( 'inc/busqueda.php' );
 	require_once get_theme_file_path( 'inc/titulos.php' );
 	require_once get_theme_file_path( 'inc/tarjeta.php' );
+	require_once get_theme_file_path( 'inc/ficha.php' );
 	require_once get_theme_file_path( 'inc/filtros.php' );
 	require_once get_theme_file_path( 'inc/catalogo.php' );
 }

@@ -113,7 +113,8 @@ button, input, select, textarea { font: inherit; }
 .accesos { grid-area: accesos; display: flex; gap: var(--wp--preset--spacing--20); margin-top: var(--wp--preset--spacing--40); }
 .acceso { display: flex; align-items: center; gap: var(--wp--preset--spacing--20); min-height: 2.75rem; padding-inline: var(--wp--preset--spacing--20); font-size: 0.95rem; font-weight: 600; }
 .accesos .acceso:hover .acceso__texto { text-decoration: underline; text-underline-offset: 0.3em; }
-.acceso__cuenta { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding-inline: 0.3rem; border-radius: 1rem; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); font-size: 0.78rem; font-weight: 750; }
+.acceso__cuenta[hidden] { display: none; }
+.acceso__cuenta:not([hidden]) { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding-inline: 0.3rem; border-radius: 1rem; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); font-size: 0.78rem; font-weight: 750; }
 
 .menu { grid-area: menu; }
 .menu ul { display: flex; flex-wrap: wrap; gap: 0 var(--wp--preset--spacing--50); margin: 0; padding: 0; list-style: none; }
@@ -151,7 +152,7 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 64rem) {
 	.cabecera__marco { column-gap: var(--wp--preset--spacing--40); }
 	.placa img { max-width: 9rem; }
-	.accesos .acceso__texto { display: none; }
+	.accesos .acceso__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 @media (max-width: 48rem) {

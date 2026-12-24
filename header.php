@@ -29,6 +29,7 @@ $zautoz_tienda = class_exists( 'WooCommerce' );
 					<?php zautoz_icon( 'cuenta' ); ?>
 					<span class="acceso__texto"><?php esc_html_e( 'Mi cuenta', 'zautoz' ); ?></span>
 				</a>
+				<?php zautoz_wishlist_link(); ?>
 				<?php echo zautoz_cart_link( 'cabecera' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
 			</div>
 		<?php endif; ?>

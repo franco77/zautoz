@@ -82,6 +82,21 @@ function zautoz_account_list(): void {
 }
 
 /**
+ * Enlace a la lista de deseos, si el plugin ZZ Deseos está activo. Su script llena el contador.
+ */
+function zautoz_wishlist_link(): void {
+	$url = function_exists( 'zz_deseos_url' ) ? zz_deseos_url() : '';
+
+	if ( '' === $url ) {
+		return;
+	}
+
+	echo '<a class="acceso" href="' . esc_url( $url ) . '" data-abrir-deseos>';
+	zautoz_icon( 'corazon' );
+	echo '<span class="acceso__texto">' . esc_html__( 'Deseos', 'zautoz' ) . '</span><span class="acceso__cuenta" data-zz-deseos-total hidden></span></a>';
+}
+
+/**
  * Enlace al carrito con su contador.
  *
  * @param string $place cabecera o barra.

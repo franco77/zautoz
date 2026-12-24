@@ -106,8 +106,8 @@
 .ayuda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--50); margin-top: var(--wp--preset--spacing--80); padding: var(--wp--preset--spacing--60); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); }
 .ayuda p { max-width: 38rem; margin: var(--wp--preset--spacing--20) 0 0; }
 
-.catalogo :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--30); margin: 0 0 var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); border-left: 4px solid var(--wp--custom--bien); background: var(--wp--preset--color--fondo); list-style: none; }
-.catalogo .woocommerce-error { border-color: var(--wp--custom--mal); }
+:is(.catalogo, .single-product) :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--30); margin: 0 0 var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); border-left: 4px solid var(--wp--custom--bien); background: var(--wp--preset--color--fondo); list-style: none; }
+:is(.catalogo, .single-product) .woocommerce-error { border-color: var(--wp--custom--mal); }
 
 @media (max-width: 64rem) {
 	.rejilla.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -129,4 +129,68 @@
 	.filtros__titulo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--wp--preset--spacing--40); }
 	.filtros__titulo h2 { margin: 0; }
 	.filtros__titulo button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+}
+
+/* Corazón y vista rápida en las tarjetas */
+.zz-deseo:not(.zz-deseo--texto), .ver-rapido, dialog .cerrar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--tinta); cursor: pointer; }
+.zz-deseo:not(.zz-deseo--texto):hover, .ver-rapido:hover, dialog .cerrar:hover { background: var(--wp--preset--color--tinta); color: var(--wp--preset--color--blanco); }
+.ver-rapido { position: absolute; top: 3.75rem; right: 0.5rem; z-index: 1; visibility: hidden; }
+.con-js .ver-rapido { visibility: visible; }
+@media (hover: hover) {
+	.ver-rapido { opacity: 0; }
+	.product:hover > .ver-rapido, .product:focus-within > .ver-rapido { opacity: 1; }
+}
+/* El aviso ya enlaza al carrito. */
+.con-js .rejilla .added_to_cart { display: none; }
+
+/* Compra: ficha y vista rápida */
+.ficha__ref { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--50); margin: 0 0 var(--wp--preset--spacing--30); color: var(--wp--preset--color--gris); }
+.ficha__ref a { color: var(--wp--preset--color--tinta); font-weight: 700; }
+:is(.summary, .rapida__datos) > .precio { margin-top: var(--wp--preset--spacing--40); font-size: 2.3rem; }
+:is(.summary, .rapida__datos) > .precio del { font-size: 1.1rem; }
+form.cart { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--wp--preset--spacing--30); margin: var(--wp--preset--spacing--50) 0 var(--wp--preset--spacing--20); }
+form.cart:is(.variations_form, .grouped_form) { display: block; }
+form.cart .quantity { display: flex; justify-content: center; flex: none; width: 8.5rem; border: 1px solid var(--wp--custom--borde-campo); border-radius: var(--wp--custom--radio); }
+form.cart .quantity:has([type="hidden"]) { display: none; }
+form.cart .quantity input { width: 3rem; padding: 0; border: 0; background: none; color: inherit; font-weight: 700; text-align: center; appearance: textfield; }
+form.cart .quantity input::-webkit-inner-spin-button { appearance: none; }
+form.cart .quantity button { flex: 1; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font-size: 1.3rem; cursor: pointer; }
+form.cart .quantity button:hover { background: var(--wp--preset--color--fondo); }
+form.cart .single_add_to_cart_button { flex: 1 1 12rem; min-height: 3.25rem; padding: 0 var(--wp--preset--spacing--50); border: 0; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--naranja); color: var(--wp--preset--color--negro); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+form.cart .single_add_to_cart_button:hover { background: var(--wp--custom--naranja-activo); }
+form.cart .single_add_to_cart_button:is(.disabled, [aria-disabled="true"]) { opacity: 0.6; }
+.zz-deseo--texto, .ficha__whatsapp { display: inline-flex; align-items: center; gap: var(--wp--preset--spacing--20); min-height: 2.75rem; margin-right: var(--wp--preset--spacing--50); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Diálogos y avisos */
+dialog:is(.rapida, .cajon) { padding: 0; border: 0; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--tinta); }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog .cerrar { position: absolute; top: var(--wp--preset--spacing--30); right: var(--wp--preset--spacing--30); z-index: 2; }
+.rapida { width: min(56rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); border-radius: var(--wp--custom--radio); }
+.rapida__dentro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 26rem; }
+.rapida__foto { position: relative; background: var(--wp--preset--color--fondo); }
+.rapida__foto img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6%; object-fit: contain; mix-blend-mode: multiply; }
+.rapida__datos { padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50) var(--wp--preset--spacing--50); }
+.rapida__datos .ficha__ref { padding-right: var(--wp--preset--spacing--70); }
+.rapida h2 { margin: 0; overflow-wrap: break-word; }
+.cargando { grid-column: 1 / -1; align-self: center; margin: 0; padding: var(--wp--preset--spacing--60); text-align: center; }
+.cajon { width: min(30rem, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; }
+.cajon__dentro { padding: var(--wp--preset--spacing--50); }
+.cajon h2:first-child { margin: 0 0 var(--wp--preset--spacing--50); }
+.cajon .rejilla.rejilla.products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cajon .tarjeta__pie, .cajon .tarjeta__datos { flex-direction: column; align-items: stretch; }
+.zz-deseos:focus { outline: 0; }
+.aviso { position: fixed; bottom: 1.5rem; left: 50%; z-index: 60; display: flex; align-items: center; gap: var(--wp--preset--spacing--40); width: max-content; max-width: calc(100% - 2rem); padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); transform: translateX(-50%); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--negro); box-shadow: 0 0 0 2px var(--wp--preset--color--blanco); color: var(--wp--preset--color--blanco); }
+.aviso a { font-weight: 700; white-space: nowrap; }
+.aviso :focus-visible { outline-color: var(--wp--preset--color--blanco); }
+
+@media (max-width: 48rem) {
+	.aviso { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+	.rapida__dentro { grid-template-columns: minmax(0, 1fr); }
+	.rapida__foto { height: 14rem; }
+	.rapida__datos { padding-top: var(--wp--preset--spacing--40); }
+	/* Los botones ocupan la parte alta de la foto: la medida y la etiqueta bajan. */
+	.rejilla.rejilla.products > li.product { container-type: inline-size; }
+	.ver-rapido { top: 0.5rem; right: 3.5rem; }
+	.rejilla .sin-foto { align-content: end; }
+	.rejilla .etiqueta { top: calc(100cqi - 2.25rem); left: 0.5rem; }
 }

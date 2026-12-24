@@ -26,12 +26,12 @@ function zautoz_is_catalog(): bool {
 }
 
 /**
- * En el catálogo el tema trae todos sus estilos: los de WooCommerce sobran.
+ * En el catálogo y la ficha el tema trae todos sus estilos: los de WooCommerce sobran.
  *
  * @param array<string, array<string, string>> $styles Hojas de WooCommerce.
  */
 function zautoz_catalog_styles( $styles ) {
-	return zautoz_is_catalog() ? array() : $styles;
+	return zautoz_is_catalog() || is_product() ? array() : $styles;
 }
 
 /**
