@@ -2,7 +2,7 @@
 /**
  * Title: Portada de la tienda
  * Slug: zautoz/portada
- * Description: Apertura, categorías, beneficios, productos, promociones y marcas.
+ * Description: Slider, categorías, beneficios, productos, promociones y marcas.
  * Categories: featured
  * Block Types: core/post-content
  * Post Types: page
@@ -12,26 +12,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-
-$zautoz_tienda = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 ?>
-<!-- wp:media-text {"align":"full","mediaPosition":"right","mediaWidth":46,"className":"apertura"} -->
-<div class="wp-block-media-text alignfull has-media-on-the-right is-stacked-on-mobile apertura" style="grid-template-columns:auto 46%"><div class="wp-block-media-text__content"><!-- wp:heading {"level":1,"fontSize":"portada"} -->
-<h1 class="wp-block-heading has-portada-font-size"><?php esc_html_e( 'Tu caucho, por medida', 'zautoz' ); ?></h1>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Mira la medida en el costado de tu caucho y elígela aquí. Tenemos para moto y para carro.', 'zautoz' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:zautoz/medidas /-->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $zautoz_tienda ); ?>"><?php esc_html_e( 'Ver todos los productos', 'zautoz' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div><figure class="wp-block-media-text__media"></figure></div>
-<!-- /wp:media-text -->
+<!-- wp:zautoz/slider {"align":"full"} /-->
 
 <!-- wp:zautoz/categorias {"align":"wide"} /-->
 

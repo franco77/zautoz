@@ -28,6 +28,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once get_theme_file_path( 'inc/catalogo.php' );
 	require_once get_theme_file_path( 'inc/bloques.php' );
 	require_once get_theme_file_path( 'inc/promos.php' );
+	require_once get_theme_file_path( 'inc/slider.php' );
 	require_once get_theme_file_path( 'inc/pago.php' );
 	require_once get_theme_file_path( 'inc/carrito.php' );
 	require_once get_theme_file_path( 'inc/cuenta.php' );

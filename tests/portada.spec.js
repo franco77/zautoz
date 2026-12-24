@@ -10,14 +10,14 @@ for ( const ancho of [ 320, 800, 1400 ] ) {
 		await expect( page.locator( '.marcas a' ) ).toHaveCount( 12 );
 		await expect( page.locator( '.promo' ) ).toHaveCount( 2 );
 		// Nada se corta dentro de su caja.
-		const cortes = await page.evaluate( () => [ ...document.querySelectorAll( '.portada :is(h1, h2, .categoria strong, .wp-block-button__link, .medidas a, .marcas a, .promo__boton)' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle( e ).display !== 'inline' ).map( ( e ) => e.textContent ) );
+		const cortes = await page.evaluate( () => [ ...document.querySelectorAll( '.portada :is(h1:not(.screen-reader-text), h2, .categoria strong, .wp-element-button, .medidas a, .marcas a, .promo__boton)' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle( e ).display !== 'inline' ).map( ( e ) => e.textContent ) );
 		expect( cortes ).toEqual( [] );
 	} );
 }
 
 test( 'los enlaces de la portada llevan a productos', async ( { page, request } ) => {
 	await page.goto( '/' );
-	const enlaces = await page.locator( '.medidas a, .categoria, .marcas a, .apertura .wp-block-button__link, .promo a' ).evaluateAll( ( lista ) => [ ...new Set( lista.map( ( a ) => a.href ) ) ] );
+	const enlaces = await page.locator( '.medidas a, .categoria, .marcas a, .slide a, .promo a' ).evaluateAll( ( lista ) => [ ...new Set( lista.map( ( a ) => a.href ) ) ] );
 	expect( enlaces.length ).toBeGreaterThan( 20 );
 	const vacios = [];
 	for ( let i = 0; i < enlaces.length; i += 6 ) {
@@ -50,6 +50,6 @@ test( 'portada: la foto principal va primero y nada se mueve al cargar', async (
 	await page.goto( '/', { waitUntil: 'networkidle' } );
 	const medida = await page.evaluate( () => ( { ...window.medida, bytes: performance.getEntriesByType( 'resource' ).reduce( ( s, r ) => s + r.transferSize, 0 ), peticiones: performance.getEntriesByType( 'resource' ).length } ) );
 	console.log( 'MEDIDA', JSON.stringify( medida ) );
-	await expect( page.locator( '.apertura img' ) ).toHaveAttribute( 'fetchpriority', 'high' );
+	await expect( page.locator( '.slide img' ).first() ).toHaveAttribute( 'fetchpriority', 'high' );
 	expect( medida.cls ).toBeLessThan( 0.1 );
 } );

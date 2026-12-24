@@ -28,6 +28,14 @@ function zautoz_register_blocks(): void {
 	);
 
 	$blocks = array(
+		'slider'     => array(
+			'title'       => __( 'Slider', 'zautoz' ),
+			'description' => __( 'Los slides del menú Slider del panel. Sin slides, muestra el buscador de cauchos por medida.', 'zautoz' ),
+			'icon'        => 'slides',
+			'attributes'  => array(
+				'segundos' => $number( __( 'Segundos por slide, de 4 a 30. Con 0 no avanza solo', 'zautoz' ), 7 ),
+			),
+		),
 		'medidas'    => array(
 			'title'       => __( 'Medidas de cauchos', 'zautoz' ),
 			'description' => __( 'Enlaces a las medidas con más cauchos disponibles, o a las que escribas.', 'zautoz' ),
@@ -131,6 +139,9 @@ function zautoz_render_block( string $name, array $attributes ): string {
 	$class = "bloque-{$name}";
 
 	switch ( $name ) {
+		case 'slider':
+			$content = zautoz_block_slider( (int) $attributes['segundos'] );
+			break;
 		case 'medidas':
 			$content = zautoz_block_measures( (string) $attributes['medidas'], $count );
 			break;
