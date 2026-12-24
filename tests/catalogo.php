@@ -55,7 +55,7 @@ foreach ( array(
 }
 foreach ( array(
 	'CAUCHO 90-90-18 TT' => '90/90-18', 'CAUCHO 275-18 TT' => '2.75-18', 'TRIPA 130*70*13' => '130/70-13', 'CAUCHO 195/70R/14' => '195/70 R14',
-	'CAUCHO 31X10.5R15' => '31x10.5 R15', 'ACEITE 20W50' => '20W-50', 'FILTRO AIRE 01-04 7MA' => '', 'RADIADOR 90/90-18' => '', 'CAUCHO' => '',
+	'CAUCHO 31X10.5R15' => '31x10.5 R15', 'Caucho 31x10.50 R15' => '31x10.50 R15', 'Caucho 90.90-18 TT' => '90/90-18', 'Caucho 110.90.16 TT' => '110/90-16', 'Caucho 90/90/-18 TT' => '90/90-18', 'Caucho Cross 80-100x21' => '80/100-21', 'Caucho 5-00-12TT' => '5.00-12', 'Caucho 4.10-18 TT DS-33' => '4.10-18', 'Caucho 3.50-10 TL' => '3.50-10', 'ACEITE 20W50' => '20W-50', 'FILTRO AIRE 01-04 7MA' => '', 'RADIADOR 90/90-18' => '', 'CAUCHO' => '',
 ) as $de => $a ) {
 	$ok( "medida «{$de}»", zautoz_measure( $de ), $a );
 }

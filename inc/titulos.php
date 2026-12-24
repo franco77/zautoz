@@ -63,7 +63,7 @@ function zautoz_soften( string $text ): string {
  * Medida principal del producto, o una cadena vacía.
  *
  * Caucho y tripa: 90/90-18, 2.75-18, 185/65 R14, 31x10.5 R15. Aceite: 20W-50.
- * Las distintas formas de escribirla (90-90-18, 275-18, 130*70*13) dan el mismo texto.
+ * Las distintas formas de escribirla (90-90-18, 90.90-18, 275-18, 130*70*13) dan el mismo texto.
  *
  * @param string $title Título del producto.
  */
@@ -72,13 +72,13 @@ function zautoz_measure( string $title ): string {
 		// El aro va de 8 a 24: así no se confunde con otras cifras.
 		$rim = '(0?[89]|1\d|2[0-4])(?!\d)';
 
-		if ( preg_match( "~(?<![\d.])(\d{2,3})\s*[-/*]\s*(\d{2,3})(?:\s*[-/*]\s*|[-/ ]*(R)[-/ ]*|\s+){$rim}~i", $title, $m ) ) {
+		if ( preg_match( "~(?<![\d.xX])(\d{2,3})\s*[-/*.]\s*(\d{2,3})(?:\s*[-/*.x]{1,2}\s*|[-/ ]*(R)[-/ ]*|\s+){$rim}~i", $title, $m ) ) {
 			return "{$m[1]}/{$m[2]}" . ( '' !== $m[3] ? ' R' : '-' ) . $m[4];
 		}
 		if ( preg_match( "~(?<!\d)(\d{2})\s*X\s*(\d{1,2}(?:[.,]\d{1,2})?)\s*R\s*{$rim}~i", $title, $m ) ) {
 			return "{$m[1]}x{$m[2]} R{$m[3]}";
 		}
-		if ( preg_match( "~(?<![\d.,/])(\d)[.,]?(\d{2})\s*[-/ ]\s*{$rim}~", $title, $m ) ) {
+		if ( preg_match( "~(?<![\d.,/])(\d)[-.,]?(\d{2})\s*[-/ ]\s*{$rim}~", $title, $m ) ) {
 			return "{$m[1]}.{$m[2]}-{$m[3]}";
 		}
 		return '';
