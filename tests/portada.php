@@ -1,0 +1,41 @@
+<?php
+/**
+ * Pruebas de los bloques de la portada. No modifica productos ni páginas.
+ *
+ * Uso: php tests/portada.php
+ */
+if ( PHP_SAPI !== 'cli' ) {
+	exit;
+}
+$_SERVER['HTTP_HOST']      = 'zzexpress.test';
+$_SERVER['REQUEST_SCHEME'] = 'http';
+require dirname( __DIR__, 4 ) . '/wp-load.php';
+global $wpdb;
+
+$fallos = 0;
+$ok     = static function ( $que, $da, $espera = true ) use ( &$fallos ) {
+	$fallos += $da === $espera ? 0 : 1;
+	echo ( $da === $espera ? 'OK    ' : 'FALLA ' ) . $que . ( $da === $espera ? '' : ' ' . wp_json_encode( $da ) ) . "\n";
+};
+$pinta  = static fn( string $bloque, array $datos = array() ): string => render_block( array( 'blockName' => "zautoz/{$bloque}", 'attrs' => $datos, 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) );
+$mal    = '"><script>x</script>';
+
+$ok( 'el título y las medidas se escapan', str_contains( $pinta( 'medidas', array( 'medidas' => $mal ) ) . $pinta( 'marcas', array( 'titulo' => $mal ) ), '<script>' ), false );
+$ok( 'medidas escritas a mano', substr_count( $pinta( 'medidas', array( 'medidas' => '90/90-18, ,2.75-18' ) ), '<li>' ), 2 );
+$ok( 'una categoría que no existe no muestra nada', $pinta( 'productos', array( 'categoria' => 'no-existe' ) ), '' );
+$ok( 'cantidad con límite', substr_count( $pinta( 'productos', array( 'mostrar' => 'recientes', 'cantidad' => 9999 ) ), 'class="tarjeta__pie"' ), 24 );
+$ofertas = $pinta( 'productos', array( 'mostrar' => 'ofertas', 'cantidad' => 24 ) );
+$ok( 'ofertas: solo rebajados disponibles', substr_count( $ofertas, 'class="tarjeta__pie"' ), (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN {$wpdb->posts} p ON p.ID = l.product_id AND p.post_status = 'publish' WHERE onsale = 1 AND stock_status = 'instock'" ) );
+$ok( 'sin agotados', str_contains( $ofertas . $pinta( 'productos' ), 'Agotado' ), false );
+$ok( 'ofertas se repiten aunque ya salieran', '' !== $pinta( 'productos', array( 'mostrar' => 'ofertas' ) ) );
+$ok( 'ayuda oculta sin WhatsApp', $pinta( 'ayuda' ), '' );
+add_filter( 'pre_option_zautoz_sucursal', static fn() => array( 'whatsapp' => '584240000000' ) );
+$ok( 'ayuda visible con WhatsApp', str_contains( $pinta( 'ayuda' ), 'https://wa.me/584240000000' ) );
+
+$pinta( 'marcas' );
+$pinta( 'medidas' );
+$antes = $wpdb->num_queries;
+$pinta( 'marcas' );
+$pinta( 'medidas' );
+$ok( 'marcas y medidas no repiten sus consultas', $wpdb->num_queries - $antes <= 2 );
+exit( $fallos ? 1 : 0 );

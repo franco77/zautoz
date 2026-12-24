@@ -30,7 +30,7 @@
 				{
 					"slug": "archivo",
 					"name": "Archivo",
-					"fontFamily": "Archivo, \"Helvetica Neue\", Arial, sans-serif",
+					"fontFamily": "Archivo, \"Archivo respaldo\", \"Helvetica Neue\", Arial, sans-serif",
 					"fontFace": [
 						{
 							"fontFamily": "Archivo",

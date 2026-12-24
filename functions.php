@@ -23,4 +23,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once get_theme_file_path( 'inc/ficha.php' );
 	require_once get_theme_file_path( 'inc/filtros.php' );
 	require_once get_theme_file_path( 'inc/catalogo.php' );
+	require_once get_theme_file_path( 'inc/bloques.php' );
 }

@@ -130,7 +130,7 @@ function zautoz_card_title(): void {
 	global $product;
 
 	// Una medida como 90/90-18 no debe partirse en dos líneas.
-	$title = preg_replace( '~[^\s<>&;]*\d-\d[^\s<>&;]*~', '<span class="junto">$0</span>', esc_html( zautoz_plain_text( get_the_title( $product->get_id() ) ) ) );
+	$title = preg_replace( '~[^\s<>&;]*\d-\d[^\s<>&;]*~', '<span class="junto">$0</span>', esc_html( zautoz_soften( zautoz_plain_text( get_the_title( $product->get_id() ) ) ) ) );
 
 	// En los recomendados, la sección ya tiene un título de nivel 2.
 	$tag = in_array( wc_get_loop_prop( 'name' ), array( 'related', 'up-sells', 'cross-sells' ), true ) ? 'h3' : 'h2';

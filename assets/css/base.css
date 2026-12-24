@@ -1,4 +1,11 @@
 /* Base común. Colores, letra y medidas salen de theme.json. */
+
+/* Letra del sistema con el ancho de Archivo: al llegar la fuente, el texto no salta. */
+@font-face { font-family: "Archivo respaldo"; font-weight: 400 550; font-stretch: 62% 105%; size-adjust: 98%; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"); }
+@font-face { font-family: "Archivo respaldo"; font-weight: 551 800; font-stretch: 62% 105%; size-adjust: 98%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); }
+@font-face { font-family: "Archivo respaldo"; font-weight: 551 800; font-stretch: 106% 115%; size-adjust: 113%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); }
+@font-face { font-family: "Archivo respaldo"; font-weight: 551 800; font-stretch: 116% 125%; size-adjust: 122%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }

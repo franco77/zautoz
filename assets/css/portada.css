@@ -1,0 +1,99 @@
+/* Portada y sus bloques. También se carga en el editor. */
+.portada > * { width: min(100% - 2rem, 48rem); margin-inline: auto; }
+.portada > .alignwide { width: min(100% - 2rem, 80rem); }
+.portada > .alignfull { width: 100%; }
+.portada > *, .promos { margin-block: var(--wp--preset--spacing--70) 0; }
+.portada > :first-child { margin-top: 0; }
+.portada > :last-child { margin-bottom: var(--wp--preset--spacing--80); }
+[class*="wp-block-zautoz-"] > h2 { margin: 0 0 var(--wp--preset--spacing--50); }
+[class*="wp-block-zautoz-"] > ul { margin: 0; padding: 0; list-style: none; }
+
+/* Apertura */
+.wp-block-media-text.apertura { grid-template-columns: 1.15fr 1fr !important; min-height: 29rem; padding-inline: max(1rem, (100% - 80rem) / 2); overflow: hidden; background: var(--wp--preset--color--fondo); }
+.apertura > .wp-block-media-text__content { position: relative; z-index: 1; padding: var(--wp--preset--spacing--70) 0; }
+.apertura h1 { margin: 0; font-weight: 800; font-stretch: 122%; line-height: 0.98; letter-spacing: -0.03em; }
+.apertura p { max-width: 30rem; margin: var(--wp--preset--spacing--40) 0 0; font-size: 1.1rem; }
+.apertura > .wp-block-media-text__media { position: relative; align-self: stretch; margin: 0; }
+.apertura > .wp-block-media-text__media img { position: absolute; top: 50%; left: 50%; width: 46rem; max-width: none; transform: translate(-50%, -50%) rotate(14deg); mix-blend-mode: multiply; }
+.wp-block-media-text > .wp-block-media-text__media:empty { display: none; }
+.medidas { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--20); max-width: 35rem; }
+.apertura .medidas { margin-block: var(--wp--preset--spacing--50); }
+.medidas a { display: grid; place-items: center; min-height: 3rem; padding-inline: var(--wp--preset--spacing--40); border: 2px solid var(--wp--preset--color--tinta); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--tinta); font-size: 1.1rem; font-weight: 700; font-stretch: 108%; text-decoration: none; }
+.medidas a:hover { background: var(--wp--preset--color--tinta); color: var(--wp--preset--color--blanco); }
+.apertura .wp-block-button__link { padding: 0.9rem var(--wp--preset--spacing--50); font-size: 1.1rem; }
+
+/* Categorías: las dos primeras, más anchas */
+.categorias { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--30); }
+.categorias li { flex: 1 1 30%; display: flex; }
+.categorias li:nth-child(-n+2) { flex-basis: 45%; }
+.categoria { display: flex; flex: 1; justify-content: space-between; min-height: 11rem; padding: var(--wp--preset--spacing--40); overflow: hidden; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); color: inherit; text-decoration: none; }
+.categorias li:nth-child(-n+2) .categoria { min-height: 14rem; }
+.categoria strong { font-size: 1.2rem; font-stretch: 106%; line-height: 1.2; }
+.categoria:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+.categoria img { align-self: center; width: 50%; max-height: 12rem; object-fit: contain; mix-blend-mode: multiply; }
+
+/* Beneficios */
+.wp-block-columns.beneficios { gap: var(--wp--preset--spacing--50); padding-block: var(--wp--preset--spacing--50); border-block: 1px solid var(--wp--preset--color--linea); }
+.con-icono { display: flex; gap: var(--wp--preset--spacing--30); }
+.con-icono p { margin: 0; font-size: 0.95rem; line-height: 1.35; }
+.con-icono::before { content: ""; flex: none; width: 1.75rem; height: 1.75rem; background: currentColor; -webkit-mask: var(--icono) center / contain no-repeat; mask: var(--icono) center / contain no-repeat; }
+.con-icono--tienda { --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M4 10v10h16V10M3 9l2-5h14l2 5c0 3-4.5 3-4.5 0 0 3-4.5 3-4.5 0 0 3-4.5 3-4.5 0C7.5 12 3 12 3 9Z'/%3E%3C/svg%3E"); }
+.con-icono--escudo { --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Zm-3 8.5 2.2 2.200L15.2 10'/%3E%3C/svg%3E"); }
+.con-icono--punto { --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='m12 7.5 1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4Z'/%3E%3C/svg%3E"); }
+.con-icono--chat { --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.3-4A8 8 0 1 1 8.3 19Z'/%3E%3C/svg%3E"); }
+
+/* Promociones */
+.wp-block-columns.promos { gap: var(--wp--preset--spacing--40); }
+.wp-block-media-text.promo { height: 100%; min-height: 16rem; overflow: hidden; border-radius: var(--wp--custom--radio); }
+.promo > .wp-block-media-text__content { padding: var(--wp--preset--spacing--50); }
+.promo h2 { margin: 0; }
+.promo p { margin: var(--wp--preset--spacing--20) 0 var(--wp--preset--spacing--40); }
+.promo > .wp-block-media-text__media { align-self: stretch; margin: 0; background: var(--wp--preset--color--blanco); }
+.promo > .wp-block-media-text__media img { display: block; width: 100%; height: 100%; padding: var(--wp--preset--spacing--30); object-fit: contain; }
+.promo.has-fondo-background-color > .wp-block-media-text__media { background: none; }
+.promo.has-fondo-background-color > .wp-block-media-text__media img { mix-blend-mode: multiply; }
+.is-style-outline > .wp-block-button__link { padding: 0.65rem var(--wp--preset--spacing--40); border: 2px solid currentColor; background: none; color: inherit; }
+.is-style-outline > .wp-block-button__link:hover { border-color: var(--wp--preset--color--tinta); background: var(--wp--preset--color--tinta); color: var(--wp--preset--color--blanco); }
+.has-negro-background-color .is-style-outline > .wp-block-button__link:hover { border-color: var(--wp--preset--color--blanco); background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); }
+
+/* Ofertas: la misma tarjeta, tumbada */
+.bloque-productos--ofertas .rejilla.rejilla.products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wp--preset--spacing--40); }
+.bloque-productos--ofertas .rejilla.rejilla.products > li.product { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-content: center; column-gap: var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--40); border: 1px solid var(--wp--preset--color--linea); border-radius: var(--wp--custom--radio); container-type: normal; }
+.bloque-productos--ofertas .product > * { grid-column: 2; }
+.bloque-productos--ofertas .product > .tarjeta__foto { grid-column: 1; grid-row: 1 / span 5; align-self: center; }
+.bloque-productos--ofertas .product > .tarjeta__datos { margin-top: 0; }
+.bloque-productos--ofertas .product > .etiqueta { position: static; order: -1; justify-self: start; margin-bottom: var(--wp--preset--spacing--20); }
+.bloque-productos--ofertas .product > button { display: none; }
+
+/* Marcas */
+.marcas { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--60); }
+.marcas a { display: block; padding-block: var(--wp--preset--spacing--10); color: var(--wp--preset--color--gris); font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem); font-weight: 750; font-stretch: 118%; letter-spacing: -0.02em; text-decoration: none; }
+.marcas a:hover { color: var(--wp--preset--color--negro); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.wp-block-zautoz-ayuda .ayuda { margin-top: 0; }
+
+@media (max-width: 64rem) {
+	.bloque-productos--ofertas .rejilla.rejilla.products { grid-template-columns: minmax(0, 1fr); }
+	.wp-block-columns.beneficios:not(.is-not-stacked-on-mobile) { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 48rem) {
+	.portada > *, .promos { margin-top: var(--wp--preset--spacing--60); }
+	.wp-block-media-text.apertura { display: block; min-height: 0; }
+	.apertura > .wp-block-media-text__content { padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40); }
+	.apertura > .wp-block-media-text__media { height: 13rem; }
+	.apertura > .wp-block-media-text__media img { top: 0; width: 27rem; transform: translate(-50%, 0) rotate(14deg); }
+	.categorias li, .categorias li:nth-child(2) { flex-basis: 40%; }
+	.categorias li:first-child { flex-basis: 100%; }
+	.categorias li:not(:first-child) .categoria { flex-direction: column; min-height: 11rem; padding: var(--wp--preset--spacing--30); }
+	.categorias li:first-child .categoria { min-height: 11rem; }
+	.categoria strong { font-size: 1.05rem; overflow-wrap: anywhere; }
+	.categorias li:not(:first-child) img { align-self: end; width: 6.5rem; }
+	.wp-block-media-text.promo { grid-template-columns: 1.35fr 1fr !important; min-height: 12rem; }
+	.promo > .wp-block-media-text__content { padding: var(--wp--preset--spacing--40); }
+	.promo h2 { font-size: var(--wp--preset--font-size--medio); }
+	.promo .wp-block-button__link { white-space: nowrap; }
+	.wp-block-columns.promos { display: grid; }
+	.bloque-productos--ofertas .rejilla.rejilla.products > li.product { grid-template-columns: 6.5rem minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+	.con-icono { flex-direction: column; gap: var(--wp--preset--spacing--20); }
+}

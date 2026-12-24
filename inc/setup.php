@@ -18,6 +18,8 @@ function zautoz_setup(): void {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( array( 'assets/css/base.css', 'assets/css/catalogo.css', 'assets/css/portada.css' ) );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support(
 		'custom-logo',

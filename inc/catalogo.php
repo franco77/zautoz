@@ -26,12 +26,12 @@ function zautoz_is_catalog(): bool {
 }
 
 /**
- * En el catálogo y la ficha el tema trae todos sus estilos: los de WooCommerce sobran.
+ * En la portada, el catálogo y la ficha el tema trae todos sus estilos: los de WooCommerce sobran.
  *
  * @param array<string, array<string, string>> $styles Hojas de WooCommerce.
  */
 function zautoz_catalog_styles( $styles ) {
-	return zautoz_is_catalog() || is_product() ? array() : $styles;
+	return zautoz_is_catalog() || is_product() || is_front_page() ? array() : $styles;
 }
 
 /**
@@ -84,11 +84,25 @@ function zautoz_catalog_end(): void {
 
 	echo '</div></div>';
 
-	if ( ! did_action( 'woocommerce_no_products_found' ) && '' !== zautoz_whatsapp_url() ) {
-		echo '<section class="ayuda"><div><h2>' . esc_html__( '¿No encuentras tu repuesto?', 'zautoz' ) . '</h2><p>' . esc_html__( 'Escríbenos el nombre, la medida o el código y te decimos si lo tenemos.', 'zautoz' ) . '</p></div>';
-		zautoz_help_button();
-		echo '</section>';
+	if ( ! did_action( 'woocommerce_no_products_found' ) ) {
+		echo zautoz_help_section(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función.
 	}
+}
+
+/**
+ * Franja de ayuda, o nada si la sucursal no tiene WhatsApp.
+ */
+function zautoz_help_section(): string {
+	if ( '' === zautoz_whatsapp_url() ) {
+		return '';
+	}
+
+	ob_start();
+	echo '<section class="ayuda"><div><h2>' . esc_html__( '¿No encuentras tu repuesto?', 'zautoz' ) . '</h2><p>' . esc_html__( 'Escríbenos el nombre, la medida o el código y te decimos si lo tenemos.', 'zautoz' ) . '</p></div>';
+	zautoz_help_button();
+	echo '</section>';
+
+	return (string) ob_get_clean();
 }
 
 /**

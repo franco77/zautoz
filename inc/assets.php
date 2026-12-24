@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_styles' );
+add_filter( 'wp_preload_resources', 'zautoz_preload_font' );
 add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_search' );
 add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_shop' );
 
@@ -30,9 +31,29 @@ function zautoz_enqueue_styles(): void {
 		zautoz_enqueue_style( 'catalogo', array( 'zautoz-base' ) );
 	}
 
+	if ( is_front_page() && ! is_home() ) {
+		zautoz_enqueue_style( 'portada', array( 'zautoz-catalogo' ) );
+	}
+
 	if ( is_product() ) {
 		zautoz_enqueue_style( 'ficha', array( 'zautoz-catalogo' ) );
 	}
+}
+
+/**
+ * Pide la letra desde el principio, sin esperar a los estilos.
+ *
+ * @param array<int, array<string, string>> $resources Archivos que se piden antes.
+ */
+function zautoz_preload_font( $resources ) {
+	$resources[] = array(
+		'href'        => get_theme_file_uri( 'assets/fonts/archivo.woff2' ),
+		'as'          => 'font',
+		'type'        => 'font/woff2',
+		'crossorigin' => 'anonymous',
+	);
+
+	return $resources;
 }
 
 /**
