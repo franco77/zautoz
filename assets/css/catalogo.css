@@ -1,0 +1,132 @@
+/* Tarjetas y catálogo. También se cargan en la ficha y el carrito, por los recomendados. */
+.junto { white-space: nowrap; }
+
+.boton, .rejilla.rejilla.products .product a.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--20);
+	min-height: 2.75rem;
+	margin: 0;
+	padding: 0 var(--wp--preset--spacing--40);
+	border: 2px solid transparent;
+	border-radius: var(--wp--custom--radio);
+	background: var(--wp--preset--color--naranja);
+	color: var(--wp--preset--color--negro);
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+.boton:hover, .rejilla.rejilla.products .product a.button:hover { background: var(--wp--custom--naranja-activo); }
+.boton--negro { background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.boton--negro:hover { background: var(--wp--preset--color--gris); }
+.boton--borde { border-color: var(--wp--preset--color--tinta); background: none; color: var(--wp--preset--color--tinta); }
+.boton--borde:hover { background: var(--wp--preset--color--tinta); color: var(--wp--preset--color--blanco); }
+
+/* Rejilla. Las clases repetidas ganan a los estilos de WooCommerce en la ficha y el carrito. */
+.rejilla.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40); margin: 0; padding: 0; list-style: none; }
+.rejilla.rejilla.products::before, .rejilla.rejilla.products::after { content: none; }
+.rejilla.rejilla.products > li.product { position: relative; display: flex; flex-direction: column; float: none; width: auto; margin: 0; padding: 0; }
+
+.tarjeta__foto { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); color: inherit; text-decoration: none; }
+.rejilla.rejilla.products li.product .tarjeta__foto img { display: block; width: 100%; height: 100%; margin: 0; padding: 7%; object-fit: contain; mix-blend-mode: multiply; }
+.sin-foto { display: grid; align-content: center; justify-items: center; gap: var(--wp--preset--spacing--20); height: 100%; padding: var(--wp--preset--spacing--30); container-type: inline-size; text-align: center; line-height: 1.25; }
+.sin-foto b { font-size: 17cqi; font-weight: 800; font-stretch: 105%; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.sin-foto .icono { width: 34cqi; height: 34cqi; stroke-width: 1.1; }
+.sin-foto span { color: var(--wp--preset--color--gris); font-size: 0.95rem; }
+.etiqueta { position: absolute; top: var(--wp--preset--spacing--30); left: var(--wp--preset--spacing--30); padding: 0.15rem 0.55rem; border-radius: 2px; background: var(--wp--preset--color--tinta); color: var(--wp--preset--color--blanco); font-size: 0.85rem; font-weight: 700; }
+
+.tarjeta__datos { display: flex; justify-content: space-between; gap: 0 var(--wp--preset--spacing--20); margin: var(--wp--preset--spacing--30) 0 0; color: var(--wp--preset--color--gris); font-size: 0.85rem; }
+.tarjeta__datos b { color: var(--wp--preset--color--tinta); }
+.tarjeta__datos span { overflow-wrap: anywhere; }
+.tarjeta__titulo { display: -webkit-box; min-height: 2.6em; margin: var(--wp--preset--spacing--10) 0 0; overflow: hidden; font-size: 1rem; font-weight: 500; font-stretch: 100%; line-height: 1.3; letter-spacing: 0; text-wrap: pretty; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.tarjeta__titulo a { color: inherit; text-decoration: none; }
+.tarjeta__titulo a:hover { text-decoration: underline; }
+.tarjeta__titulo:has(:focus-visible) { outline: 3px solid var(--wp--custom--foco); outline-offset: 2px; }
+.existencias { display: flex; align-items: center; gap: 0.4rem; margin: var(--wp--preset--spacing--20) 0 0; color: var(--wp--custom--bien); font-size: 0.88rem; font-weight: 600; }
+.existencias::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+.existencias--no { color: var(--wp--preset--color--gris); }
+.existencias--no::before { border: 2px solid; background: none; }
+
+.tarjeta__pie { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--wp--preset--spacing--20); margin-top: auto; padding-top: var(--wp--preset--spacing--30); }
+.precio { font-size: 1.35rem; font-weight: 750; font-stretch: 104%; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.precio del { display: block; color: var(--wp--preset--color--gris); font-size: 0.9rem; font-weight: 400; }
+.precio ins { text-decoration: none; }
+.precio__consultar { font-size: 1rem; font-weight: 600; }
+/* Puntos de WC Rewards: una línea discreta, sin su icono. */
+.precio .wc-rewards-loop-product { display: block; margin: 0.2rem 0 0; padding: 0; border: 0; background: none; color: var(--wp--preset--color--gris); font-size: 0.85rem; font-weight: 400; font-stretch: 100%; opacity: 1; animation: none; }
+.precio .wc-rewards-loop-product .wc-rewards-icon { display: none; }
+.precio .wc-rewards-loop-product :is(span, strong) { color: inherit; font-size: inherit; opacity: 1; }
+.rejilla.products .product a.button.loading { opacity: 0.6; pointer-events: none; }
+.rejilla.products .product a.button::after { content: none; }
+.added_to_cart { flex-basis: 100%; padding-block: var(--wp--preset--spacing--20); font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Página */
+.contenido > .woocommerce-breadcrumb { margin: 0 0 var(--wp--preset--spacing--40); color: var(--wp--preset--color--gris); font-size: 0.9rem; }
+.woocommerce-products-header h1 { margin: 0; }
+.woocommerce-products-header .term-description { max-width: 48rem; }
+.catalogo { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--wp--preset--spacing--60); margin-top: var(--wp--preset--spacing--50); }
+.catalogo .rejilla.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catalogo__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--30); margin-bottom: var(--wp--preset--spacing--50); padding-block: var(--wp--preset--spacing--30); border-block: 1px solid var(--wp--preset--color--linea); }
+.catalogo__barra :is(p, form) { margin: 0; }
+.catalogo__barra select, .filtros [type="number"] { width: 100%; min-height: 2.9rem; padding: 0 var(--wp--preset--spacing--30); border: 1px solid var(--wp--custom--borde-campo); border-radius: var(--wp--custom--radio); background-color: var(--wp--preset--color--blanco); color: inherit; }
+
+.filtros { position: static; display: block; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+.filtros__titulo, .abrir-filtros { display: none; }
+.filtros fieldset { min-width: 0; margin: 0; padding: var(--wp--preset--spacing--40) 0; border: 0; border-top: 1px solid var(--wp--preset--color--linea); }
+.filtros legend { float: left; width: 100%; margin-bottom: var(--wp--preset--spacing--20); padding: 0; font-weight: 700; }
+.filtros legend + * { clear: both; }
+/* La altura corta una fila por la mitad: se nota que hay más. */
+.filtros__marcas { max-height: 21.3rem; overflow-y: auto; }
+.opcion { display: flex; align-items: center; gap: var(--wp--preset--spacing--30); min-height: 2.25rem; padding-inline: 4px var(--wp--preset--spacing--20); cursor: pointer; }
+.opcion input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--wp--preset--color--negro); }
+.opcion__total { margin-left: auto; color: var(--wp--preset--color--gris); font-size: 0.85rem; }
+.filtros__precios { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wp--preset--spacing--30); }
+.filtros__precios span { display: block; margin-bottom: var(--wp--preset--spacing--10); font-size: 0.92rem; }
+.filtros .boton { width: 100%; }
+
+.activos { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--20); margin: 0 0 var(--wp--preset--spacing--40); padding: 0; list-style: none; }
+.activos a { display: flex; align-items: center; gap: var(--wp--preset--spacing--20); min-height: 2.75rem; padding-inline: var(--wp--preset--spacing--30); border: 1px solid var(--wp--custom--borde-campo); border-radius: var(--wp--custom--radio); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.activos a:hover { background: var(--wp--preset--color--fondo); }
+.activos .icono { width: 1rem; height: 1rem; }
+.activos .activos__todos { border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.catalogo .woocommerce-pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--wp--preset--spacing--20); margin: var(--wp--preset--spacing--70) 0 0; padding: 0; list-style: none; }
+.catalogo .page-numbers:is(a, span) { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding: 0 var(--wp--preset--spacing--30); border: 1px solid var(--wp--preset--color--linea); border-radius: var(--wp--custom--radio); font-weight: 600; text-decoration: none; }
+.catalogo a.page-numbers:hover { border-color: var(--wp--preset--color--negro); }
+.catalogo .page-numbers.current { border-color: var(--wp--preset--color--negro); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.catalogo .page-numbers.dots { border-color: transparent; }
+
+.vacio { padding: var(--wp--preset--spacing--70) var(--wp--preset--spacing--50); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); text-align: center; }
+.vacio h2, .ayuda h2 { margin: 0; }
+.vacio__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--wp--preset--spacing--30); margin-top: var(--wp--preset--spacing--50); }
+.ayuda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--50); margin-top: var(--wp--preset--spacing--80); padding: var(--wp--preset--spacing--60); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); }
+.ayuda p { max-width: 38rem; margin: var(--wp--preset--spacing--20) 0 0; }
+
+.catalogo :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--30); margin: 0 0 var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); border-left: 4px solid var(--wp--custom--bien); background: var(--wp--preset--color--fondo); list-style: none; }
+.catalogo .woocommerce-error { border-color: var(--wp--custom--mal); }
+
+@media (max-width: 64rem) {
+	.rejilla.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.catalogo .rejilla.products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 48rem) {
+	.rejilla.products, .catalogo .rejilla.products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--50) var(--wp--preset--spacing--30); }
+	.tarjeta__datos { flex-direction: column; }
+	.tarjeta__pie { flex-direction: column; align-items: stretch; }
+	.catalogo { display: block; }
+	.catalogo__barra > * { flex: 1 1 100%; }
+	.abrir-filtros { display: flex; width: 100%; margin-bottom: var(--wp--preset--spacing--40); }
+	.filtros { position: fixed; inset: 0 0 0 auto; width: min(24rem, 100%); height: 100dvh; max-height: none; padding: var(--wp--preset--spacing--50); overflow-y: auto; background: var(--wp--preset--color--blanco); }
+	.filtros:not(:popover-open) { display: none; }
+	.filtros::backdrop { background: rgb(0 0 0 / 0.6); }
+	.filtros__marcas { max-height: 45dvh; }
+	.opcion { min-height: 2.75rem; }
+	.filtros__titulo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--wp--preset--spacing--40); }
+	.filtros__titulo h2 { margin: 0; }
+	.filtros__titulo button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+}

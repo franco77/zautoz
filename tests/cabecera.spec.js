@@ -33,7 +33,7 @@ test( 'buscar un código lleva al producto', async ( { page } ) => {
 	await page.locator( '.cabecera [type=search]' ).fill( '5BS3' );
 	await page.locator( '.cabecera .buscador button' ).click();
 	await expect( page ).toHaveURL( /\/producto\// );
-	await expect( page.locator( 'h1' ) ).toContainText( 'AVEO' );
+	await expect( page.locator( 'h1' ) ).toContainText( 'Aveo' );
 } );
 
 test( 'una respuesta con HTML se muestra como texto', async ( { page } ) => {

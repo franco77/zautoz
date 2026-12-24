@@ -14,12 +14,21 @@ defined( 'ABSPATH' ) || exit;
  */
 function zautoz_icon( string $name ): void {
 	$paths = array(
-		'buscar' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-		'carro'  => '<path d="M3 4h2.5l2.2 11h10.6L20.5 7.5H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
-		'cerrar' => '<path d="m6 6 12 12M18 6 6 18"/>',
-		'cuenta' => '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/>',
-		'inicio' => '<path d="m4 11 8-7 8 7v9h-5.500v-6h-5v6H4Z"/>',
-		'menu'   => '<path d="M4 6h16M4 12h16M4 18h10"/>',
+		'bateria'  => '<path d="M3 8h18v11H3zM6 8V5.500h3V8M15 8V5.500h3V8M6.500 13h3M14.500 13h3M16 11.500v3"/>',
+		'buscar'   => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+		'carro'    => '<path d="M3 4h2.5l2.2 11h10.6L20.5 7.5H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+		'caucho'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.500"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>',
+		'cerrar'   => '<path d="m6 6 12 12M18 6 6 18"/>',
+		'cuenta'   => '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/>',
+		'filtrar'  => '<path d="M4 7h16M7 12h10M10 17h4"/>',
+		'filtro'   => '<path d="M4 7h16v11H4zM8 7v11M12 7v11M16 7v11M4 4.500h16"/>',
+		'freno'    => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.500v.01M17.600 8.800v.01M17.600 15.200v.01M12 18.500v.01M6.400 15.200v.01M6.400 8.800v.01"/>',
+		'inicio'   => '<path d="m4 11 8-7 8 7v9h-5.500v-6h-5v6H4Z"/>',
+		'liquido'  => '<path d="M12 3.500c3.500 4.200 5.500 7 5.500 10a5.500 5.500 0 0 1-11 0c0-3 2-5.800 5.500-10ZM9.500 14a2.500 2.500 0 0 0 2.500 2.500"/>',
+		'menu'     => '<path d="M4 6h16M4 12h16M4 18h10"/>',
+		'radiador' => '<path d="M4 6h16v12H4zM8 6v12M12 6v12M16 6v12M7 3.500V6M17 18v2.500"/>',
+		'spray'    => '<path d="M8 10h8v10.500H8zM9.500 10V7h5v3M11 7V4.500h2V7M17 4v.01M19.500 3v.01M19.500 5.500v.01M8 14h8"/>',
+		'tuerca'   => '<path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9Z"/><circle cx="12" cy="12" r="3.500"/>',
 	);
 
 	if ( isset( $paths[ $name ] ) ) {

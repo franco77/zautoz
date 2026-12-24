@@ -16,8 +16,17 @@ add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_search' );
 function zautoz_enqueue_styles(): void {
 	zautoz_enqueue_style( 'base' );
 
-	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
+
+	if ( is_product() || is_cart() || is_checkout() || is_account_page() ) {
 		zautoz_enqueue_style( 'tienda', array( 'zautoz-base' ) );
+	}
+
+	// La ficha y el carrito también muestran tarjetas de productos recomendados.
+	if ( zautoz_is_catalog() || is_product() || is_cart() ) {
+		zautoz_enqueue_style( 'catalogo', array( 'zautoz-base' ) );
 	}
 }
 

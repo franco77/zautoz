@@ -57,7 +57,7 @@ function zautoz_categories_list(): void {
 			'<li><a href="%s"%s>%s</a></li>',
 			esc_url( get_term_link( $category ) ),
 			is_tax( 'product_cat', $category->term_id ) ? ' aria-current="page"' : '',
-			esc_html( $category->name )
+			esc_html( zautoz_soften( $category->name ) )
 		);
 	}
 	echo '</ul>';
