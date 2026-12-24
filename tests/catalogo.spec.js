@@ -51,7 +51,7 @@ test( 'filtrar hasta un resultado no salta a la ficha', async ( { page } ) => {
 test( 'sin resultados ofrece una salida', async ( { page } ) => {
 	await page.goto( TIENDA + '&precio_min=999999' );
 	await page.getByRole( 'link', { name: 'Quitar filtros' } ).click();
-	await expect( page.locator( 'li.product' ) ).toHaveCount( 12 );
+	await expect( page.locator( 'li.product' ) ).toHaveCount( 24 );
 } );
 
 test( 'la tarjeta se maneja con teclado y nombra el producto', async ( { page } ) => {

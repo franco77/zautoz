@@ -23,6 +23,16 @@ $mal    = '"><script>x</script>';
 $ok( 'el título y las medidas se escapan', str_contains( $pinta( 'medidas', array( 'medidas' => $mal ) ) . $pinta( 'marcas', array( 'titulo' => $mal ) ), '<script>' ), false );
 $ok( 'medidas escritas a mano', substr_count( $pinta( 'medidas', array( 'medidas' => '90/90-18, ,2.75-18' ) ), '<li>' ), 2 );
 $ok( 'una categoría que no existe no muestra nada', $pinta( 'productos', array( 'categoria' => 'no-existe' ) ), '' );
+// La tienda local no tiene ventas: se simula un solo más vendido. El resto debe salir de los recientes.
+$buenos  = static fn( array $mas ): array => wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'stock_status' => 'instock', 'return' => 'ids' ) + $mas );
+$fijos   = $buenos( array( 'featured' => true, 'limit' => -1 ) );
+$vendido = $buenos( array( 'featured' => false, 'orderby' => 'date', 'order' => 'ASC', 'limit' => 1 ) )[0];
+$simula  = static fn() => array( 'version' => WC_Cache_Helper::get_transient_version( 'product' ), 'datos' => array( (string) $vendido ) );
+add_filter( 'pre_transient_zautoz_vendidos', $simula );
+preg_match_all( '/data-vista="(\d+)"/', $pinta( 'productos', array( 'cantidad' => count( $fijos ) + 2 ) ), $vistos );
+remove_filter( 'pre_transient_zautoz_vendidos', $simula );
+$ok( 'destacados: los agotados se completan, sin repetir', count( array_unique( $vistos[1] ) ), count( $fijos ) + 2 );
+$ok( 'destacados: primero completa con el más vendido', (int) $vistos[1][ count( $fijos ) ], $vendido );
 $ok( 'cantidad con límite', substr_count( $pinta( 'productos', array( 'mostrar' => 'recientes', 'cantidad' => 9999 ) ), 'class="tarjeta__pie"' ), 24 );
 $ofertas = $pinta( 'productos', array( 'mostrar' => 'ofertas', 'cantidad' => 24 ) );
 $ok( 'ofertas: solo rebajados disponibles', substr_count( $ofertas, 'class="tarjeta__pie"' ), (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN {$wpdb->posts} p ON p.ID = l.product_id AND p.post_status = 'publish' WHERE onsale = 1 AND stock_status = 'instock'" ) );

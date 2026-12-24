@@ -137,3 +137,11 @@ test( 'teléfono táctil: los botones no tapan la medida ni la etiqueta', async 
 	await page.screenshot( { path: 'test-results/tarjetas-movil.png' } );
 	await contexto.close();
 } );
+
+test( 'puntos: se ofrecen solo si el producto se puede comprar', async ( { page } ) => {
+	await page.goto( '/?p=139' );
+	await expect( page.locator( '.summary .existencias--no' ) ).toHaveText( 'Agotado' );
+	await expect( page.locator( '.summary' ) ).not.toContainText( 'puntos' );
+	await page.goto( '/?p=593' );
+	await expect( page.locator( '.summary' ) ).toContainText( 'puntos' );
+} );

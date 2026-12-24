@@ -275,6 +275,7 @@ function zautoz_block_categories( int $count ): string {
  * Tarjetas de productos disponibles. Lo ya mostrado en la página no se repite, salvo en las ofertas.
  *
  * Se prefieren los que tienen foto; si no alcanzan, se completa con los demás.
+ * Si hay destacados agotados, su lugar lo toman los más vendidos o, sin ventas, los recientes.
  *
  * @param string $show     destacados, vendidos, ofertas o recientes.
  * @param string $category Slug de la categoría, o vacío.
@@ -329,6 +330,33 @@ function zautoz_block_products( string $show, string $category, int $count ): st
 	}
 	if ( ! $ids ) {
 		return '';
+	}
+	if ( 'destacados' === $show && count( $ids ) < $count ) {
+		unset( $args['featured'] );
+		$best = array_diff( array_map( 'intval', zautoz_cached( 'vendidos', 'zautoz_best_sellers' ) ), $shown, $ids );
+		if ( $best ) {
+			$ids = array_merge(
+				$ids,
+				wc_get_products(
+					array_merge(
+						$args,
+						array(
+							'include' => $best,
+							'exclude' => array(),
+							'orderby' => 'include',
+							'order'   => 'ASC',
+							'limit'   => $count - count( $ids ),
+						)
+					)
+				)
+			);
+		}
+		// Una tienda nueva todavía no tiene ventas.
+		if ( count( $ids ) < $count ) {
+			$args['exclude'] = array_merge( $shown, $ids );
+			$args['limit']   = $count - count( $ids );
+			$ids             = array_merge( $ids, wc_get_products( $args + $with_photo ) );
+		}
 	}
 	$shown = array_values( array_unique( array_merge( $shown, $ids ) ) );
 

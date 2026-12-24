@@ -17,6 +17,7 @@ remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_p
 add_action( 'woocommerce_before_single_product_summary', 'zautoz_product_gallery', 20 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_reference', 4 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_price', 10 );
+add_action( 'woocommerce_single_product_summary', 'zautoz_product_no_points', 14 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_unavailable', 30 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_whatsapp', 32 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_notes', 40 );
@@ -157,6 +158,17 @@ function zautoz_single_button_text( $text, $product ) {
 function zautoz_product_whatsapp_url( WC_Product $product ): string {
 	/* translators: 1: nombre del producto, 2: enlace. */
 	return zautoz_whatsapp_url( sprintf( __( 'Hola, quiero consultar por: %1$s %2$s', 'zautoz' ), zautoz_soften( zautoz_plain_text( $product->get_name() ) ), $product->get_permalink() ) );
+}
+
+/**
+ * No promete puntos por un producto que no se puede comprar. WC Rewards los muestra con prioridad 15.
+ */
+function zautoz_product_no_points(): void {
+	global $product;
+
+	if ( ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		remove_action( 'woocommerce_single_product_summary', array( 'WC_Rewards_Product_Display', 'display_single_product_points' ), 15 );
+	}
 }
 
 /**

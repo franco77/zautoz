@@ -143,7 +143,9 @@ test( 'Mi cuenta: menú, último pedido y secciones de los plugins', async ( { p
 	const menu = page.locator( '.woocommerce-MyAccount-navigation' );
 	await expect( menu ).not.toContainText( /Descargas|Direcciones/ );
 	const enlaces = await menu.locator( 'a:not([href*="logout"])' ).evaluateAll( ( todos ) => todos.map( ( a ) => a.href ) );
-	expect( enlaces.length ).toBeGreaterThan( 5 );
+	for ( const seccion of [ 'orders', 'rewards-points', 'edit-account', 'lista-de-deseos' ] ) {
+		expect( enlaces.some( ( enlace ) => enlace.includes( seccion ) ), seccion ).toBe( true );
+	}
 	for ( const enlace of enlaces ) {
 		expect( ( await page.goto( enlace ) ).status(), enlace ).toBe( 200 );
 		// La lista de deseos abre su propia página.
