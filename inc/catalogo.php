@@ -114,7 +114,7 @@ function zautoz_help_section( string $title = '', string $text = '' ): string {
 	}
 
 	ob_start();
-	echo '<section class="ayuda"><div class="ayuda__huella" aria-hidden="true"></div><div class="ayuda__texto"><h2>' . esc_html( '' !== $title ? $title : zautoz_help_texts()['titulo'] ) . '</h2>';
+	echo '<section class="ayuda"><div class="huella ayuda__huella" aria-hidden="true"></div><div class="ayuda__texto"><h2>' . esc_html( '' !== $title ? $title : zautoz_help_texts()['titulo'] ) . '</h2>';
 	echo '<p>' . esc_html( '' !== $text ? $text : zautoz_help_texts()['texto'] ) . '</p></div><div class="ayuda__acciones">';
 	foreach ( $actions as $index => list( $icon, $url, $label ) ) {
 		echo '<a class="boton ' . ( $index ? 'boton--contorno' : 'boton--blanco' ) . '" href="' . esc_url( $url ) . '">';

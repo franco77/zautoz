@@ -64,7 +64,7 @@ function zautoz_contact_header(): void {
 		}
 		echo '</ul>';
 	}
-	echo '</div><div class="huella" aria-hidden="true"></div></header>';
+	echo '</div><div class="huella cabecera-pagina__huella" aria-hidden="true"></div></header>';
 }
 
 /**

@@ -54,24 +54,27 @@ test( 'portada: la foto principal va primero y nada se mueve al cargar', async (
 	expect( medida.cls ).toBeLessThan( 0.1 );
 } );
 
-for ( const ancho of [ 320, 800, 1100, 1400 ] ) {
-	test( `banner de ayuda a ${ ancho }px: la huella no pisa el texto`, async ( { browser } ) => {
-		const page = await browser.newPage( { viewport: { width: ancho, height: 900 }, reducedMotion: 'reduce' } );
-		await page.goto( '/' );
-		const banner = page.locator( '.ayuda' );
-		await expect( banner.getByRole( 'link', { name: 'Formulario de contacto' } ) ).toHaveAttribute( 'href', /contactanos/ );
-		// Distancia de las esquinas del texto al eje de la huella girada.
-		const libre = await banner.evaluate( ( e ) => {
-			const h = e.querySelector( '.ayuda__huella' );
-			const caja = h.getBoundingClientRect();
-			const [ x0, y0 ] = [ caja.left + caja.width / 2, caja.top + caja.height / 2 ];
-			const m = new DOMMatrix( getComputedStyle( h ).transform );
-			return Math.min( ...[ ...e.querySelectorAll( 'h2, p, a' ) ].flatMap( ( n ) => {
-				const r = n.getBoundingClientRect();
-				return [ [ r.left, r.top ], [ r.left, r.bottom ], [ r.right, r.top ] ].map( ( [ x, y ] ) => Math.abs( ( x - x0 ) * m.a + ( y - y0 ) * m.b ) - h.offsetWidth / 2 );
-			} ) );
-		} );
-		expect( libre ).toBeGreaterThan( 0 );
+for ( const [ sitio, url, caja ] of [ [ 'banner de ayuda', '/', '.ayuda' ], [ 'cabecera de Contacto', '/contactanos/', '.cabecera-pagina' ] ] ) {
+	test( `${ sitio }: la huella no pisa el texto`, async ( { browser } ) => {
+		const page = await browser.newPage( { reducedMotion: 'reduce' } );
+		for ( const ancho of [ 320, 780, 800, 1030, 1100, 1400, 1900 ] ) {
+			await page.setViewportSize( { width: ancho, height: 900 } );
+			await page.goto( url );
+			// Distancia de las esquinas del texto al eje de la huella girada. Se mide el texto, no su caja.
+			const libre = await page.locator( caja ).evaluate( ( e ) => {
+				const h = e.querySelector( '.huella' );
+				const marco = h.getBoundingClientRect();
+				const [ x0, y0 ] = [ marco.left + marco.width / 2, marco.top + marco.height / 2 ];
+				const m = new DOMMatrix( getComputedStyle( h ).transform );
+				return Math.min( ...[ ...e.querySelectorAll( 'h1, h2, p, a' ) ].flatMap( ( n ) => {
+					const rango = document.createRange();
+					rango.selectNodeContents( n );
+					const r = n.matches( '.boton' ) ? n.getBoundingClientRect() : rango.getBoundingClientRect();
+					return [ [ r.left, r.top ], [ r.left, r.bottom ], [ r.right, r.top ], [ r.right, r.bottom ] ].map( ( [ x, y ] ) => Math.abs( ( x - x0 ) * m.a + ( y - y0 ) * m.b ) - h.offsetWidth / 2 );
+				} ) );
+			} );
+			expect.soft( libre, `a ${ ancho }px` ).toBeGreaterThan( 0 );
+		}
 		await page.close();
 	} );
 }

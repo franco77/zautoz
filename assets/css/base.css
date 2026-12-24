@@ -168,6 +168,15 @@ button, input, select, textarea { font: inherit; }
 .pie .placa img { max-width: 12rem; }
 .pie__firma { margin: var(--wp--preset--spacing--60) 0 0; padding-top: var(--wp--preset--spacing--40); border-top: 1px solid #3a3d40; color: #b9bec3; font-size: var(--wp--preset--font-size--chico); }
 
+/* Huella de caucho: cada sitio le da medidas, lugar y giro */
+.huella { --huella: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M0 6L30 0V34L0 40zM0 56L30 50V84L0 90zM200 6L170 0V34L200 40zM200 56L170 50V84L200 90zM38 0L84 -26V8L38 34zM38 50L84 24V58L38 84zM38 100L84 74V108L38 134zM162 0L116 -26V8L162 34zM162 50L116 24V58L162 84zM162 100L116 74V108L162 134zM92 -6L108 6V34L92 22zM92 44L108 56V84L92 72zM92 94L108 106V134L92 122z'/%3E%3C/svg%3E"); position: absolute; background: var(--wp--preset--color--acento); -webkit-mask: var(--huella) 50% 50% / 100% auto repeat-y; mask: var(--huella) 50% 50% / 100% auto repeat-y; }
+@media (prefers-reduced-motion: no-preference) {
+	.huella { animation: marcar 1.1s cubic-bezier(0.3, 0, 0.2, 1) both; }
+	/* Más abajo en la página se marca al llegar a ella, donde el navegador lo permite. */
+	@supports (animation-timeline: view()) { .ayuda__huella { animation: marcar linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; } }
+	@keyframes marcar { from { clip-path: inset(70% 0 0); } to { clip-path: inset(0); } }
+}
+
 /* Panel y barra del móvil */
 .barra-movil { display: none; }
 .panel-menu { inset: 0 0 0 auto; width: min(24rem, 100%); height: 100dvh; max-height: none; margin: 0; padding: var(--wp--preset--spacing--50); border: 0; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--tinta); overflow-y: auto; }
