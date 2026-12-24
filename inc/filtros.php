@@ -1,9 +1,9 @@
 <?php
 /**
- * Filtros del catálogo por marca y precio.
+ * Filtros del catálogo por marca, precio y oferta.
  *
  * Son un formulario GET: funcionan sin JavaScript y sus enlaces se pueden compartir.
- * Parámetros: marca[], precio_min y precio_max.
+ * Parámetros: marca[], precio_min, precio_max y oferta=1.
  *
  * @package Zautoz
  */
@@ -13,11 +13,12 @@ defined( 'ABSPATH' ) || exit;
 add_filter( 'posts_clauses', 'zautoz_filter_clauses', 20, 2 );
 add_filter( 'woocommerce_redirect_single_search_result', 'zautoz_keep_filtered_results' );
 add_filter( 'wp_robots', 'zautoz_filtered_robots' );
+add_filter( 'woocommerce_page_title', 'zautoz_sale_title' );
 
 /**
  * Lee y valida los filtros de la dirección.
  *
- * @return array{marcas: array<string, WP_Term>, min: float|null, max: float|null}
+ * @return array{marcas: array<string, WP_Term>, min: float|null, max: float|null, oferta: bool}
  */
 function zautoz_filters(): array {
 	static $filters = null;
@@ -31,6 +32,7 @@ function zautoz_filters(): array {
 	$slugs = isset( $_GET['marca'] ) ? array_slice( (array) wp_unslash( $_GET['marca'] ), 0, 30 ) : array();
 	$min   = zautoz_price_value( isset( $_GET['precio_min'] ) ? wp_unslash( $_GET['precio_min'] ) : '' );
 	$max   = zautoz_price_value( isset( $_GET['precio_max'] ) ? wp_unslash( $_GET['precio_max'] ) : '' );
+	$sale  = isset( $_GET['oferta'] ) && '1' === $_GET['oferta'];
 	// phpcs:enable
 
 	$slugs  = array_filter( array_map( 'sanitize_title', array_filter( $slugs, 'is_string' ) ) );
@@ -57,6 +59,7 @@ function zautoz_filters(): array {
 		'marcas' => $brands,
 		'min'    => $min,
 		'max'    => $max,
+		'oferta' => $sale,
 	);
 
 	return $filters;
@@ -79,7 +82,7 @@ function zautoz_price_value( $value ): ?float {
 function zautoz_has_filters(): bool {
 	$filters = zautoz_filters();
 
-	return $filters['marcas'] || null !== $filters['min'] || null !== $filters['max'];
+	return $filters['marcas'] || $filters['oferta'] || null !== $filters['min'] || null !== $filters['max'];
 }
 
 /**
@@ -105,6 +108,12 @@ function zautoz_filter_clauses( $clauses, WP_Query $query ) {
 			$filters['min'] ?? 0,
 			$filters['max'] ?? 99999999
 		);
+	}
+
+	if ( $filters['oferta'] ) {
+		$ids = implode( ',', array_map( 'absint', wc_get_product_ids_on_sale() ) );
+
+		$clauses['where'] .= " AND {$wpdb->posts}.ID IN ( " . ( '' === $ids ? '0' : $ids ) . ' )';
 	}
 
 	zautoz_brand_source( "SELECT {$wpdb->posts}.ID FROM {$wpdb->posts} {$clauses['join']} WHERE 1=1 {$clauses['where']}" );
@@ -218,8 +227,9 @@ function zautoz_listing(): array {
  * @param string[]   $brands Marcas.
  * @param float|null $min    Precio mínimo.
  * @param float|null $max    Precio máximo.
+ * @param bool       $sale   Solo ofertas.
  */
-function zautoz_filter_url( array $brands = array(), ?float $min = null, ?float $max = null ): string {
+function zautoz_filter_url( array $brands = array(), ?float $min = null, ?float $max = null, bool $sale = false ): string {
 	list( $url, $args ) = zautoz_listing();
 
 	$args = array_merge(
@@ -229,6 +239,7 @@ function zautoz_filter_url( array $brands = array(), ?float $min = null, ?float 
 				'marca'      => array_values( $brands ),
 				'precio_min' => null === $min ? '' : (string) $min,
 				'precio_max' => null === $max ? '' : (string) $max,
+				'oferta'     => $sale ? '1' : '',
 			),
 			static fn( $value ): bool => array() !== $value && '' !== $value
 		)
@@ -254,6 +265,12 @@ function zautoz_filters_panel(): void {
 			<?php foreach ( $args as $name => $value ) : ?>
 				<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
 			<?php endforeach; ?>
+			<?php if ( $filters['oferta'] || wc_get_product_ids_on_sale() ) : ?>
+				<label class="opcion filtros__oferta">
+					<input type="checkbox" name="oferta" value="1" <?php checked( $filters['oferta'] ); ?>>
+					<span><?php esc_html_e( 'Solo ofertas', 'zautoz' ); ?></span>
+				</label>
+			<?php endif; ?>
 			<?php if ( $brands ) : ?>
 				<fieldset>
 					<legend><?php esc_html_e( 'Marca', 'zautoz' ); ?></legend>
@@ -294,18 +311,23 @@ function zautoz_active_filters(): void {
 	$slugs   = array_map( 'strval', array_keys( $filters['marcas'] ) );
 	$min     = $filters['min'];
 	$max     = $filters['max'];
+	$sale    = $filters['oferta'];
 	$active  = array();
 
+	if ( $sale ) {
+		$active[] = array( __( 'Solo ofertas', 'zautoz' ), zautoz_filter_url( $slugs, $min, $max ) );
+	}
+
 	foreach ( $filters['marcas'] as $slug => $brand ) {
-		$active[] = array( $brand->name, zautoz_filter_url( array_diff( $slugs, array( (string) $slug ) ), $min, $max ) );
+		$active[] = array( $brand->name, zautoz_filter_url( array_diff( $slugs, array( (string) $slug ) ), $min, $max, $sale ) );
 	}
 	if ( null !== $min ) {
 		/* translators: %s: precio. */
-		$active[] = array( sprintf( __( 'Desde %s', 'zautoz' ), zautoz_plain_text( wc_price( $min ) ) ), zautoz_filter_url( $slugs, null, $max ) );
+		$active[] = array( sprintf( __( 'Desde %s', 'zautoz' ), zautoz_plain_text( wc_price( $min ) ) ), zautoz_filter_url( $slugs, null, $max, $sale ) );
 	}
 	if ( null !== $max ) {
 		/* translators: %s: precio. */
-		$active[] = array( sprintf( __( 'Hasta %s', 'zautoz' ), zautoz_plain_text( wc_price( $max ) ) ), zautoz_filter_url( $slugs, $min, null ) );
+		$active[] = array( sprintf( __( 'Hasta %s', 'zautoz' ), zautoz_plain_text( wc_price( $max ) ) ), zautoz_filter_url( $slugs, $min, null, $sale ) );
 	}
 	?>
 	<button class="boton boton--borde abrir-filtros" type="button" popovertarget="filtros">
@@ -332,6 +354,15 @@ function zautoz_active_filters(): void {
  */
 function zautoz_keep_filtered_results( $redirect ) {
 	return zautoz_has_filters() ? false : $redirect;
+}
+
+/**
+ * La tienda filtrada por ofertas se titula "Ofertas".
+ *
+ * @param string $title Título del listado.
+ */
+function zautoz_sale_title( $title ) {
+	return is_shop() && ! is_search() && zautoz_filters()['oferta'] ? __( 'Ofertas', 'zautoz' ) : $title;
 }
 
 /**

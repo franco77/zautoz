@@ -257,11 +257,12 @@ function zautoz_common_measures(): array {
 }
 
 /**
- * Categorías principales con su foto.
+ * Categorías principales con productos, de más a menos.
  *
  * @param int $count Cantidad.
+ * @return WP_Term[]
  */
-function zautoz_block_categories( int $count ): string {
+function zautoz_main_categories( int $count ): array {
 	$terms = get_terms(
 		array(
 			'taxonomy'   => 'product_cat',
@@ -273,9 +274,19 @@ function zautoz_block_categories( int $count ): string {
 			'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
 		)
 	);
-	$html  = '';
 
-	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+	return is_array( $terms ) ? $terms : array();
+}
+
+/**
+ * Categorías principales con su foto.
+ *
+ * @param int $count Cantidad.
+ */
+function zautoz_block_categories( int $count ): string {
+	$html = '';
+
+	foreach ( zautoz_main_categories( $count ) as $term ) {
 		$photo = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
 		$photo = $photo ? $photo : zautoz_category_photo( $term->term_id );
 		$html .= '<li><a class="categoria" href="' . esc_url( get_term_link( $term ) ) . '"><strong>' . esc_html( zautoz_soften( $term->name ) ) . '</strong>';

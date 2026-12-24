@@ -13,7 +13,10 @@
 		return nodo;
 	};
 
-	document.querySelectorAll( '[data-buscador]' ).forEach( ( formulario ) => {
+	const preparar = ( formulario ) => {
+		if ( formulario.querySelector( '.sugerencias' ) ) {
+			return;
+		}
 		const campo = formulario.querySelector( '[type="search"]' );
 		const lista = crear( 'ul', 'sugerencias' );
 		const estado = crear( 'p', 'screen-reader-text' );
@@ -151,5 +154,10 @@
 				abrir( false );
 			}
 		} );
-	} );
+	};
+	const prepararTodos = () => document.querySelectorAll( '[data-buscador]' ).forEach( preparar );
+
+	prepararTodos();
+	// Al quitar lo último del carrito, WooCommerce trae el panel vacío, con su buscador, sin recargar.
+	window.jQuery?.( document.body ).on( 'wc_cart_emptied', prepararTodos );
 } )();

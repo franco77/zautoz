@@ -61,7 +61,43 @@ test( 'al quitar lo último queda el carrito vacío con salida', async ( { page 
 	await llenar( page, [ 1216 ] );
 	await page.getByRole( 'button', { name: /^Quitar Tripa/ } ).click();
 	await expect( page.locator( '#contenido' ) ).toContainText( 'Tu carrito está vacío' );
-	await expect( page.locator( '.return-to-shop a' ) ).toBeVisible();
+	// El panel llega sin recargar: su buscador también da sugerencias, y se puede deshacer.
+	const panel = page.locator( '.carrito-vacio' );
+	await expect( page.getByRole( 'link', { name: 'Ver catálogo' } ) ).toBeVisible();
+	await expect( page.locator( '.return-to-shop' ) ).toBeHidden();
+	await panel.locator( '[type="search"]' ).fill( 'filtro' );
+	await expect( panel.locator( '.sugerencia' ).first() ).toBeVisible();
+	await expect( page.locator( '.cabecera .sugerencias' ) ).toHaveCount( 1 );
+	await page.keyboard.press( 'Escape' );
+	await page.locator( '.restore-item' ).click();
+	await expect( page.locator( '.cart_item' ) ).toHaveCount( 1 );
+} );
+
+test( 'carrito vacío: enlaces que funcionan, un h1 y sin desbordes', async ( { page } ) => {
+	for ( const ancho of [ 320, 390, 768, 1024, 1400 ] ) {
+		await page.setViewportSize( { width: ancho, height: 900 } );
+		await page.goto( CARRITO );
+		await expect( page.locator( 'h1' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.carrito-vacio h2' ) ).toHaveText( 'Tu carrito está vacío' );
+		expect( await page.evaluate( () => document.documentElement.scrollWidth - window.innerWidth ), `a ${ ancho }px` ).toBeLessThanOrEqual( 0 );
+	}
+	for ( const enlace of await page.locator( '.carrito-vacio a' ).evaluateAll( ( a ) => a.map( ( e ) => e.href ) ) ) {
+		expect( ( await page.request.get( enlace ) ).status(), enlace ).toBe( 200 );
+	}
+	await page.getByRole( 'link', { name: 'Ver ofertas' } ).click();
+	await expect( page.locator( 'h1' ) ).toHaveText( 'Ofertas' );
+	const tarjetas = await page.locator( 'li.product' ).count();
+	expect( tarjetas ).toBeGreaterThan( 0 );
+	await expect( page.locator( 'li.product del' ) ).toHaveCount( tarjetas );
+	await expect( page.locator( 'meta[name="robots"]' ) ).toHaveAttribute( 'content', /noindex/ );
+	// La oferta se conserva al combinar con una marca y se quita con su enlace.
+	await page.locator( '.filtros__marcas input' ).first().check();
+	await page.getByRole( 'button', { name: 'Aplicar filtros' } ).click();
+	await expect( page ).toHaveURL( /oferta=1.*marca/ );
+	await page.locator( '.activos a', { hasText: 'Solo ofertas' } ).click();
+	await expect( page ).not.toHaveURL( /oferta/ );
+	await expect( page ).toHaveURL( /marca/ );
+	expect( ( await page.request.get( '/tienda/?oferta[]=1' ) ).status() ).toBe( 200 );
 } );
 
 test( 'más de lo que hay: avisa y no deja pagar', async ( { page } ) => {

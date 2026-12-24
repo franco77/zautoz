@@ -59,7 +59,7 @@ test( 'portada: la foto principal va primero y nada se mueve al cargar', async (
 	expect( medida.cls ).toBeLessThan( 0.1 );
 } );
 
-for ( const [ sitio, url, caja ] of [ [ 'banner de ayuda', '/', '.ayuda' ], [ 'cabecera de Contacto', '/contactanos/', '.cabecera-pagina' ], [ 'cabecera de Nosotros', '/nosotros/', '.cabecera-pagina' ], [ 'cabecera de una búsqueda larga', '/?s=aceite+semi+sintetico+para+motor+20w50&post_type=product', '.cabecera-pagina' ] ] ) {
+for ( const [ sitio, url, caja ] of [ [ 'banner de ayuda', '/', '.ayuda' ], [ 'cabecera de Contacto', '/contactanos/', '.cabecera-pagina' ], [ 'carrito vacío', '/carrito/', '.carrito-vacio' ], [ 'cabecera de Nosotros', '/nosotros/', '.cabecera-pagina' ], [ 'cabecera de una búsqueda larga', '/?s=aceite+semi+sintetico+para+motor+20w50&post_type=product', '.cabecera-pagina' ] ] ) {
 	test( `${ sitio }: la huella no pisa el texto`, async ( { browser } ) => {
 		const page = await browser.newPage( { reducedMotion: 'reduce' } );
 		for ( const ancho of [ 320, 780, 800, 1030, 1100, 1400, 1900 ] ) {
@@ -74,10 +74,10 @@ for ( const [ sitio, url, caja ] of [ [ 'banner de ayuda', '/', '.ayuda' ], [ 'c
 					return Infinity;
 				}
 				const m = new DOMMatrix( getComputedStyle( h ).transform );
-				return Math.min( ...[ ...e.querySelectorAll( 'h1, h2, p, a' ) ].flatMap( ( n ) => {
+				return Math.min( ...[ ...e.querySelectorAll( 'h1, h2, p, a, form' ) ].flatMap( ( n ) => {
 					const rango = document.createRange();
 					rango.selectNodeContents( n );
-					const r = n.matches( '.boton' ) ? n.getBoundingClientRect() : rango.getBoundingClientRect();
+					const r = n.matches( '.boton, form' ) ? n.getBoundingClientRect() : rango.getBoundingClientRect();
 					return [ [ r.left, r.top ], [ r.left, r.bottom ], [ r.right, r.top ], [ r.right, r.bottom ] ].map( ( [ x, y ] ) => Math.abs( ( x - x0 ) * m.a + ( y - y0 ) * m.b ) - h.offsetWidth / 2 );
 				} ) );
 			} );

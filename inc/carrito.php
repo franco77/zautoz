@@ -26,7 +26,8 @@ add_action( 'woocommerce_cart_totals_before_order_total', 'zautoz_review_pickup_
 
 // Avisos y carrito vacío.
 add_filter( 'woocommerce_add_success', 'zautoz_quiet_cart_update' );
-add_action( 'woocommerce_cart_is_empty', 'zautoz_empty_cart_help', 20 );
+remove_action( 'woocommerce_cart_is_empty', 'wc_empty_cart_message', 10 );
+add_action( 'woocommerce_cart_is_empty', 'zautoz_empty_cart', 10 );
 
 /**
  * Abre las dos columnas.
@@ -142,10 +143,51 @@ function zautoz_quiet_cart_update( $message ) {
 }
 
 /**
- * Ayuda con el carrito vacío.
+ * Carrito vacío: buscador, catálogo, ofertas y categorías.
+ *
+ * La clase wc-empty-cart-message la usa cart.js al quitar el último producto sin recargar.
+ * El botón de la plantilla de WooCommerce, que no tiene hook, se oculta en carrito.css: aquí ya está el del catálogo.
  */
-function zautoz_empty_cart_help(): void {
-	echo '<p class="carrito-vacio">' . esc_html__( 'Busca por nombre, medida o código, o recorre el catálogo.', 'zautoz' ) . '</p>';
+function zautoz_empty_cart(): void {
+	$title = zautoz_plain_text( (string) apply_filters( 'wc_empty_cart_message', __( 'Tu carrito está vacío', 'zautoz' ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Filtro de WooCommerce.
+	$shop  = wc_get_page_permalink( 'shop' );
+	$sale  = wc_get_product_ids_on_sale();
+	$sale  = $sale ? wc_get_products(
+		array(
+			'status'       => 'publish',
+			'visibility'   => 'catalog',
+			'stock_status' => 'instock',
+			'include'      => $sale,
+			'limit'        => 1,
+			'return'       => 'ids',
+		)
+	) : array();
+	$terms = zautoz_main_categories( 4 );
+	?>
+	<section class="carrito-vacio wc-empty-cart-message" aria-labelledby="carrito-vacio-titulo">
+		<div class="carrito-vacio__fondo" aria-hidden="true"><div class="huella carrito-vacio__huella"></div></div>
+		<div class="carrito-vacio__texto">
+			<h2 id="carrito-vacio-titulo"><?php zautoz_icon( 'carro' ); ?><?php echo esc_html( $title ); ?></h2>
+			<p><?php esc_html_e( 'Dinos qué pieza buscas o entra por una categoría.', 'zautoz' ); ?></p>
+			<?php echo zautoz_search_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
+			<div class="carrito-vacio__acciones">
+				<a class="boton boton--blanco" href="<?php echo esc_url( $shop ); ?>"><?php esc_html_e( 'Ver catálogo', 'zautoz' ); ?></a>
+				<?php if ( $sale ) : ?>
+					<a class="boton boton--contorno" href="<?php echo esc_url( add_query_arg( 'oferta', '1', $shop ) ); ?>"><?php esc_html_e( 'Ver ofertas', 'zautoz' ); ?></a>
+				<?php endif; ?>
+			</div>
+			<?php if ( $terms ) : ?>
+				<nav aria-label="<?php esc_attr_e( 'Categorías', 'zautoz' ); ?>">
+					<ul class="carrito-vacio__categorias">
+						<?php foreach ( $terms as $term ) : ?>
+							<li><a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo esc_html( zautoz_soften( zautoz_plain_text( $term->name ) ) ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
 }
 
 /**
