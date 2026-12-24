@@ -124,7 +124,7 @@
 		}, 600 );
 	} );
 	// El contador del encabezado queda fuera de lo que WooCommerce actualiza en el carrito.
-	$?.( document.body ).on( 'updated_wc_div wc_cart_emptied', async () => {
+	const contar = async () => {
 		try {
 			const { fragments } = await ( await fetch( contador, { method: 'POST' } ) ).json();
 			[ 'a.carrito-cabecera', 'a.carrito-barra' ].forEach( ( uno ) => {
@@ -135,7 +135,16 @@
 		} catch {
 			// Sin conexión, el número se corrige al cargar la siguiente página.
 		}
-	} );
+	};
+	$?.( document.body ).on( 'updated_wc_div wc_cart_emptied', contar );
+	// Una página guardada en la caché del servidor trae el contador vacío. WooCommerce avisa con esta cookie.
+	const hayProductos = () => /(?:^|; )woocommerce_items_in_cart=[1-9]/.test( document.cookie );
+	const cabecera = document.querySelector( 'a.carrito-cabecera' );
+	if ( $ && cabecera && hayProductos() !== !! cabecera.querySelector( '.acceso__cuenta' ) ) {
+		contar();
+	}
+	// Al volver atrás, el navegador muestra la página como estaba.
+	window.addEventListener( 'pageshow', ( evento ) => evento.persisted && $ && contar() );
 	$?.( document.body ).on( 'updated_wc_div', () => {
 		prepararCantidad( document );
 		if ( ! enfocado ) {

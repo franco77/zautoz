@@ -39,7 +39,7 @@
 .sin-foto span { color: var(--wp--preset--color--gris); font-size: 0.95rem; }
 .etiqueta { position: absolute; top: var(--wp--preset--spacing--30); left: var(--wp--preset--spacing--30); padding: 0.15rem 0.55rem; border-radius: 2px; background: var(--wp--preset--color--tinta); color: var(--wp--preset--color--blanco); font-size: 0.85rem; font-weight: 700; }
 
-.tarjeta__datos { display: flex; justify-content: space-between; gap: 0 var(--wp--preset--spacing--20); margin: var(--wp--preset--spacing--30) 0 0; color: var(--wp--preset--color--gris); font-size: 0.85rem; }
+.tarjeta__datos { display: flex; min-height: 1.5em; justify-content: space-between; gap: 0 var(--wp--preset--spacing--20); margin: var(--wp--preset--spacing--30) 0 0; color: var(--wp--preset--color--gris); font-size: 0.85rem; }
 .tarjeta__datos b { color: var(--wp--preset--color--tinta); }
 .tarjeta__datos span { overflow-wrap: anywhere; }
 .tarjeta__titulo { display: -webkit-box; min-height: 2.6em; margin: var(--wp--preset--spacing--10) 0 0; overflow: hidden; font-size: 1rem; font-weight: 500; font-stretch: 100%; line-height: 1.3; letter-spacing: 0; text-wrap: pretty; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

@@ -96,3 +96,21 @@ test( 'el pie se reparte en columnas en computadora', async ( { page } ) => {
 	expect( cajas.length ).toBeGreaterThan( 2 );
 	expect( new Set( cajas.map( ( c ) => c.y ) ).size ).toBe( 1 );
 } );
+
+test( 'con una página de la caché, el contador muestra lo que hay en el carrito', async ( { page } ) => {
+	await page.goto( '/tienda/' );
+	await page.locator( '.add_to_cart_button' ).first().click();
+	await expect( page.locator( 'a.carrito-cabecera .acceso__cuenta' ) ).toHaveText( '1' );
+	// La caché del servidor entrega el encabezado sin contador: se quita antes de que corran los scripts.
+	await page.addInitScript( () => {
+		document.addEventListener( 'readystatechange', () => {
+			if ( 'interactive' === document.readyState ) {
+				document.querySelectorAll( '.acceso__cuenta:not([data-zz-deseos-total])' ).forEach( ( uno ) => uno.remove() );
+				window.quitado = true;
+			}
+		} );
+	} );
+	await page.goto( '/' );
+	await expect( page.locator( 'a.carrito-cabecera .acceso__cuenta' ) ).toHaveText( '1' );
+	expect( await page.evaluate( () => window.quitado ) ).toBe( true );
+} );
