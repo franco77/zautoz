@@ -74,6 +74,12 @@ test( 'móvil: barra inferior, menú y Escape', async ( { page } ) => {
 	await boton.click();
 	await expect( page.locator( '#panel-menu' ) ).toBeVisible();
 	await expect( page.locator( '#panel-menu a' ).first() ).toBeVisible();
+	await expect( page.locator( '#panel-menu h3' ) ).toHaveText( 'Categorías' );
+	for ( const enlace of await page.locator( '#panel-menu a[href*="product"]' ).all() ) {
+		expect( ( await enlace.boundingBox() ).height ).toBeGreaterThanOrEqual( 44 );
+		expect( ( await page.request.get( await enlace.getAttribute( 'href' ) ) ).status() ).toBe( 200 );
+	}
+	await expect( page.locator( '.panel-menu__contacto' ) ).toHaveAttribute( 'href', /^(https:\/\/wa\.me\/\d+|tel:)/ );
 	await page.keyboard.press( 'Escape' );
 	await expect( page.locator( '#panel-menu' ) ).toBeHidden();
 	await expect( boton ).toBeFocused();

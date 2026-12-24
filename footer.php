@@ -63,6 +63,13 @@ if ( ! $zautoz_tienda || ! zautoz_is_paying() ) :
 		<button type="button" popovertarget="panel-menu" popovertargetaction="hide" aria-label="<?php esc_attr_e( 'Cerrar', 'zautoz' ); ?>"><?php zautoz_icon( 'cerrar' ); ?></button>
 	</div>
 	<nav aria-label="<?php esc_attr_e( 'Menú móvil', 'zautoz' ); ?>"><?php zautoz_menu( 'primary', 2 ); ?></nav>
+	<?php if ( $zautoz_tienda && has_nav_menu( 'primary' ) ) : // Sin menú asignado, la lista de arriba ya son las categorías. ?>
+		<nav aria-labelledby="panel-categorias">
+			<h3 id="panel-categorias"><?php esc_html_e( 'Categorías', 'zautoz' ); ?></h3>
+			<?php zautoz_categories_list(); ?>
+		</nav>
+	<?php endif; ?>
+	<?php zautoz_menu_contact(); ?>
 </div>
 <nav class="barra-movil" aria-label="<?php esc_attr_e( 'Accesos rápidos', 'zautoz' ); ?>">
 	<a class="acceso" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php zautoz_icon( 'inicio' ); ?><span class="acceso__texto"><?php esc_html_e( 'Inicio', 'zautoz' ); ?></span></a>

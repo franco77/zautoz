@@ -29,6 +29,22 @@ function zautoz_menu( string $location, int $depth = 1 ): void {
 }
 
 /**
+ * Botón al final del panel del menú: WhatsApp o, si no hay, el teléfono.
+ */
+function zautoz_menu_contact(): void {
+	$chat  = zautoz_whatsapp_url( __( 'Hola, estoy buscando un repuesto:', 'zautoz' ) );
+	$phone = zautoz_sucursal( 'telefono' );
+	if ( '' === $chat && '' === $phone ) {
+		return;
+	}
+
+	echo '<a class="panel-menu__contacto" href="' . esc_url( '' !== $chat ? $chat : zautoz_phone_url( $phone ) ) . '">';
+	zautoz_icon( '' !== $chat ? 'chat' : 'telefono' );
+	/* translators: %s: teléfono. */
+	echo esc_html( '' !== $chat ? __( 'Escríbenos por WhatsApp', 'zautoz' ) : sprintf( __( 'Llamar al %s', 'zautoz' ), $phone ) ) . '</a>';
+}
+
+/**
  * Lista las categorías principales con más productos.
  */
 function zautoz_categories_list(): void {

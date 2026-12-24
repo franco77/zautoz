@@ -198,6 +198,9 @@ button, input, select, textarea { font: inherit; }
 .panel-menu button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .panel-menu ul { margin: 0; padding: 0; list-style: none; }
 .panel-menu a { display: block; padding-block: var(--wp--preset--spacing--40); border-bottom: 1px solid var(--wp--preset--color--linea); color: inherit; font-size: 1.1rem; font-weight: 600; text-decoration: none; }
+.panel-menu h3 { margin: var(--wp--preset--spacing--60) 0 var(--wp--preset--spacing--20); font-size: 1rem; }
+.panel-menu h3 + ul a { padding-block: var(--wp--preset--spacing--30); font-size: 1rem; font-weight: 400; }
+.panel-menu .panel-menu__contacto { display: flex; align-items: center; justify-content: center; gap: var(--wp--preset--spacing--20); min-height: 3.25rem; margin-top: var(--wp--preset--spacing--50); padding: 0 var(--wp--preset--spacing--20); border: 0; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); font-size: 1rem; font-weight: 700; }
 .panel-menu .sub-menu a { padding: var(--wp--preset--spacing--30) 0 var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); font-size: 1rem; font-weight: 400; }
 
 @media (max-width: 64rem) {
