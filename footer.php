@@ -31,7 +31,7 @@ $zautoz_tienda    = class_exists( 'WooCommerce' );
 					<h2><?php esc_html_e( 'Contacto', 'zautoz' ); ?></h2>
 					<ul>
 						<?php foreach ( $zautoz_telefonos as $zautoz_telefono ) : ?>
-							<li><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^\d+]/', '', $zautoz_telefono ) ); ?>"><?php echo esc_html( $zautoz_telefono ); ?></a></li>
+							<li><a href="<?php echo esc_url( zautoz_phone_url( $zautoz_telefono ) ); ?>"><?php echo esc_html( $zautoz_telefono ); ?></a></li>
 						<?php endforeach; ?>
 						<?php if ( $zautoz_whatsapp ) : ?>
 							<li><a href="<?php echo esc_url( $zautoz_whatsapp ); ?>"><?php esc_html_e( 'Escribir por WhatsApp', 'zautoz' ); ?></a></li>

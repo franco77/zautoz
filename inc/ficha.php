@@ -15,12 +15,9 @@ remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_singl
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
 
 add_action( 'woocommerce_before_single_product_summary', 'zautoz_product_gallery', 20 );
-add_action( 'woocommerce_single_product_summary', 'zautoz_product_reference', 4 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_price', 10 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_no_points', 14 );
 add_action( 'woocommerce_single_product_summary', 'zautoz_product_unavailable', 30 );
-add_action( 'woocommerce_single_product_summary', 'zautoz_product_whatsapp', 32 );
-add_action( 'woocommerce_single_product_summary', 'zautoz_product_notes', 40 );
 add_action( 'woocommerce_after_single_product_summary', 'zautoz_product_details', 10 );
 
 add_filter( 'woocommerce_get_availability', 'zautoz_availability', 10, 2 );
@@ -58,7 +55,7 @@ function zautoz_product_gallery(): void {
 	}
 
 	$several = count( $photos ) > 1;
-	echo '<div class="ficha__fotos"' . ( $several ? ' tabindex="0" role="group" aria-label="' . esc_attr__( 'Fotos del producto', 'zautoz' ) . '"' : '' ) . '>';
+	echo '<div class="ficha__visor"><div class="ficha__fotos"' . ( $several ? ' tabindex="0" role="group" aria-label="' . esc_attr__( 'Fotos del producto', 'zautoz' ) . '"' : '' ) . '>';
 	foreach ( $photos as $index => $photo ) {
 		echo '<div class="ficha__foto" id="foto-' . absint( $index + 1 ) . '">' . wp_get_attachment_image(
 			$photo,
@@ -71,16 +68,20 @@ function zautoz_product_gallery(): void {
 				'loading'       => $index ? 'lazy' : 'eager',
 				'fetchpriority' => $index ? 'auto' : 'high',
 			)
-		) . '</div>';
+		);
+		// Sin JavaScript, abre la foto original.
+		echo '<a class="ficha__ampliar" href="' . esc_url( (string) wp_get_attachment_image_url( $photo, 'full' ) ) . '" aria-label="' . esc_attr__( 'Ampliar la foto', 'zautoz' ) . '">';
+		zautoz_icon( 'ampliar' );
+		echo '</a></div>';
 	}
-	echo '</div>';
+	echo '</div></div>';
 
 	if ( $several ) {
 		echo '<ul class="ficha__miniaturas">';
 		foreach ( $photos as $index => $photo ) {
 			/* translators: %d: número de foto. */
 			$label = sprintf( __( 'Ver foto %d', 'zautoz' ), $index + 1 );
-			echo '<li><a href="#foto-' . absint( $index + 1 ) . '" aria-label="' . esc_attr( $label ) . '">' . wp_get_attachment_image( $photo, 'woocommerce_gallery_thumbnail', false, array( 'alt' => '' ) ) . '</a></li>';
+			echo '<li><a href="#foto-' . absint( $index + 1 ) . '"' . ( $index ? '' : ' aria-current="true"' ) . ' aria-label="' . esc_attr( $label ) . '">' . wp_get_attachment_image( $photo, 'woocommerce_gallery_thumbnail', false, array( 'alt' => '' ) ) . '</a></li>';
 		}
 		echo '</ul>';
 	}
@@ -200,34 +201,6 @@ function zautoz_product_whatsapp(): void {
 		zautoz_icon( 'chat' );
 		echo esc_html__( 'Preguntar por WhatsApp', 'zautoz' ) . '</a>';
 	}
-}
-
-/**
- * Retiro en tienda y garantía.
- */
-function zautoz_product_notes(): void {
-	global $product;
-
-	$branch = zautoz_sucursal( 'nombre' );
-	$pickup = '' === $branch ? __( 'Retiro en tienda', 'zautoz' ) : sprintf(
-		/* translators: %s: nombre de la sucursal. */
-		__( 'Retiro en la sucursal %s', 'zautoz' ),
-		$branch
-	);
-	$pickup = implode( '. ', array_filter( array( $pickup, zautoz_sucursal( 'direccion' ), zautoz_sucursal( 'horario' ) ) ) );
-
-	echo '<ul class="ficha__notas"><li>';
-	zautoz_icon( 'tienda' );
-	echo '<span>' . esc_html( $pickup ) . '</span></li>';
-
-	$months = zautoz_warranty_months( $product->get_id() );
-	if ( $months ) {
-		echo '<li>';
-		zautoz_icon( 'escudo' );
-		/* translators: %d: meses de garantía. */
-		echo '<span>' . esc_html( sprintf( _n( 'Garantía de %d mes. Regístrala desde tu cuenta', 'Garantía de %d meses. Regístrala desde tu cuenta', $months, 'zautoz' ), $months ) ) . '</span></li>';
-	}
-	echo '</ul>';
 }
 
 /**

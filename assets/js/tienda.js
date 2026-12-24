@@ -1,5 +1,5 @@
 /**
- * Vista rápida, cantidad, agregar sin recargar, panel de deseos y avisos.
+ * Vista rápida, fotos, cantidad, agregar sin recargar, panel de deseos y avisos.
  * Sin este archivo se puede comprar igual: los formularios y enlaces son normales.
  */
 ( () => {
@@ -175,9 +175,70 @@
 		const miniatura = evento.target.closest( '.ficha__miniaturas a' );
 		if ( miniatura ) {
 			evento.preventDefault();
-			const foto = document.querySelector( miniatura.hash );
-			foto.parentElement.scrollTo( { left: foto.offsetLeft - foto.parentElement.offsetLeft } );
+			irAFoto( fotos.indexOf( document.querySelector( miniatura.hash ) ) );
+			return;
 		}
+		const ampliar = evento.target.closest( '.ficha__ampliar' );
+		if ( ampliar && ! evento.ctrlKey && ! evento.metaKey && ! evento.shiftKey ) {
+			evento.preventDefault();
+			abrirFoto( fotos.indexOf( ampliar.parentElement ) );
+			return;
+		}
+		const copiar = evento.target.closest( '[data-copiar]' );
+		if ( copiar ) {
+			navigator.clipboard.writeText( copiar.dataset.copiar ).then( () => avisar( textos.copiado ), () => avisar( textos.error ) );
+		}
+	} );
+
+	/* Fotos de la ficha: flechas, miniatura activa y ampliación */
+	const tira = document.querySelector( '.ficha__fotos' );
+	const fotos = tira ? [ ...tira.children ] : [];
+	let actual = 0;
+	let ampliada;
+	const irAFoto = ( cual ) => tira.scrollTo( { left: fotos[ cual ].offsetLeft - fotos[ 0 ].offsetLeft } );
+	const flechas = ( zona, mover ) => [ [ 'anterior', -1, 'm15 5-7 7 7 7' ], [ 'siguiente', 1, 'm9 5 7 7-7 7' ] ].forEach( ( [ nombre, paso, trazo ] ) => {
+		const boton = crear( 'button', `flecha flecha--${ nombre }` );
+		boton.type = 'button';
+		boton.setAttribute( 'aria-label', textos[ nombre ] );
+		boton.innerHTML = `<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="${ trazo }"/></svg>`;
+		boton.addEventListener( 'click', () => mover( paso ) );
+		zona.append( boton );
+	} );
+	const mostrarFoto = ( cual ) => {
+		actual = ( cual + fotos.length ) % fotos.length;
+		const imagen = crear( 'img', '' );
+		imagen.src = fotos[ actual ].querySelector( '.ficha__ampliar' ).href;
+		imagen.alt = fotos[ actual ].querySelector( 'img' ).alt;
+		ampliada.dentro.replaceChildren( imagen );
+	};
+	const abrirFoto = ( cual ) => {
+		if ( ! ampliada ) {
+			ampliada = dialogo( 'ampliada', textos.foto );
+			if ( fotos.length > 1 ) {
+				flechas( ampliada.caja, ( paso ) => mostrarFoto( actual + paso ) );
+				ampliada.caja.addEventListener( 'keydown', ( evento ) => {
+					const paso = { ArrowLeft: -1, ArrowRight: 1 }[ evento.key ];
+					if ( paso ) {
+						mostrarFoto( actual + paso );
+					}
+				} );
+			}
+			ampliada.caja.addEventListener( 'close', () => irAFoto( actual ) );
+		}
+		mostrarFoto( cual );
+		ampliada.caja.showModal();
+	};
+	if ( fotos.length > 1 ) {
+		const miniaturas = [ ...document.querySelectorAll( '.ficha__miniaturas a' ) ];
+		flechas( tira.parentElement, ( paso ) => irAFoto( ( actual + paso + fotos.length ) % fotos.length ) );
+		tira.addEventListener( 'scroll', () => {
+			actual = Math.min( fotos.length - 1, Math.round( tira.scrollLeft / tira.clientWidth ) );
+			miniaturas.forEach( ( una, i ) => ( i === actual ? una.setAttribute( 'aria-current', 'true' ) : una.removeAttribute( 'aria-current' ) ) );
+		}, { passive: true } );
+	}
+	// Copiar solo funciona en páginas seguras (https).
+	document.querySelectorAll( '[data-copiar]' ).forEach( ( boton ) => {
+		boton.hidden = ! navigator.clipboard;
 	} );
 
 	/* Agregar sin recargar. Solo productos simples; el resto usa el formulario normal. */

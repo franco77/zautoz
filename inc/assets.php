@@ -147,6 +147,10 @@ function zautoz_enqueue_shop(): void {
 			'menos'        => __( 'Quitar uno', 'zautoz' ),
 			'carritoListo' => __( 'Carrito actualizado', 'zautoz' ),
 			'mas'          => __( 'Agregar uno', 'zautoz' ),
+			'anterior'     => __( 'Foto anterior', 'zautoz' ),
+			'siguiente'    => __( 'Foto siguiente', 'zautoz' ),
+			'foto'         => __( 'Foto ampliada', 'zautoz' ),
+			'copiado'      => __( 'Enlace copiado', 'zautoz' ),
 		),
 	);
 	wp_add_inline_script( 'zautoz-tienda', 'window.zautozTienda = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );

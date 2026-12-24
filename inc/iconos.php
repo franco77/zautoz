@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function zautoz_icon( string $name ): void {
 	$paths = array(
+		'ampliar'  => '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
 		'bateria'  => '<path d="M3 8h18v11H3zM6 8V5.500h3V8M15 8V5.500h3V8M6.500 13h3M14.500 13h3M16 11.500v3"/>',
 		'buscar'   => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 		'carro'    => '<path d="M3 4h2.5l2.2 11h10.6L20.5 7.5H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
@@ -30,6 +31,7 @@ function zautoz_icon( string $name ): void {
 		'liquido'  => '<path d="M12 3.500c3.500 4.200 5.500 7 5.500 10a5.500 5.500 0 0 1-11 0c0-3 2-5.800 5.500-10ZM9.500 14a2.500 2.500 0 0 0 2.500 2.500"/>',
 		'menu'     => '<path d="M4 6h16M4 12h16M4 18h10"/>',
 		'ojo'      => '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/>',
+		'pago'     => '<path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.800"/><path d="M6 9v.01M18 15v.01"/>',
 		'radiador' => '<path d="M4 6h16v12H4zM8 6v12M12 6v12M16 6v12M7 3.500V6M17 18v2.500"/>',
 		'spray'    => '<path d="M8 10h8v10.500H8zM9.500 10V7h5v3M11 7V4.500h2V7M17 4v.01M19.500 3v.01M19.500 5.500v.01M8 14h8"/>',
 		'tienda'   => '<path d="M4 10v10h16V10M3 9l2-5h14l2 5c0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0C7.500 12 3 12 3 9Z"/>',

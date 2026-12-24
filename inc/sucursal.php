@@ -73,3 +73,12 @@ function zautoz_whatsapp_url( string $message = '' ): string {
 
 	return 'https://wa.me/' . $number . ( '' === $message ? '' : '?text=' . rawurlencode( $message ) );
 }
+
+/**
+ * Enlace para llamar a un número escrito con cualquier formato.
+ *
+ * @param string $phone Número.
+ */
+function zautoz_phone_url( string $phone ): string {
+	return 'tel:' . preg_replace( '/[^\d+]/', '', $phone );
+}

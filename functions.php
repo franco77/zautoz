@@ -21,6 +21,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once get_theme_file_path( 'inc/titulos.php' );
 	require_once get_theme_file_path( 'inc/tarjeta.php' );
 	require_once get_theme_file_path( 'inc/ficha.php' );
+	require_once get_theme_file_path( 'inc/ficha-compra.php' );
 	require_once get_theme_file_path( 'inc/valoraciones.php' );
 	require_once get_theme_file_path( 'inc/filtros.php' );
 	require_once get_theme_file_path( 'inc/catalogo.php' );

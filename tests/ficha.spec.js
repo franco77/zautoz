@@ -121,6 +121,7 @@ test( 'ficha: miniaturas, datos estructurados y pestañas', async ( { page } ) =
 	await page.goto( '/?p=593' );
 	await page.locator( '.ficha__miniaturas a' ).nth( 1 ).click();
 	await expect.poll( () => page.locator( '.ficha__fotos' ).evaluate( ( e ) => Math.round( e.scrollLeft / e.clientWidth ) ) ).toBe( 1 );
+	await expect( page.locator( '.ficha__miniaturas a' ).nth( 1 ) ).toHaveAttribute( 'aria-current', 'true' );
 	const datos = ( await page.locator( 'script[type="application/ld+json"]' ).allTextContents() ).join();
 	expect( datos ).toContain( '"Product"' );
 	await expect( page.locator( '#review_form' ) ).toBeHidden();
@@ -133,6 +134,37 @@ test( 'ficha: miniaturas, datos estructurados y pestañas', async ( { page } ) =
 	await expect( page.locator( '.datos' ) ).toBeHidden();
 	await page.locator( '.stars .star-4' ).click();
 	await expect( page.locator( '#rating' ) ).toHaveValue( '4' );
+} );
+
+test( 'ficha: flechas, foto ampliada con teclado y copiar enlace', async ( { page, context } ) => {
+	await context.grantPermissions( [ 'clipboard-read', 'clipboard-write' ] );
+	await page.goto( '/?p=593' );
+	const mini = page.locator( '.ficha__miniaturas a' );
+	await page.locator( '.ficha__visor' ).getByRole( 'button', { name: 'Foto siguiente' } ).click();
+	await expect( mini.nth( 1 ) ).toHaveAttribute( 'aria-current', 'true' );
+	await page.locator( '.ficha__ampliar' ).nth( 1 ).click();
+	const grande = page.locator( 'dialog.ampliada img' );
+	const segunda = await page.locator( '.ficha__ampliar' ).nth( 1 ).evaluate( ( a ) => a.href );
+	await expect( grande ).toHaveJSProperty( 'src', segunda );
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( grande ).not.toHaveJSProperty( 'src', segunda );
+	expect( await grande.evaluate( ( i ) => i.decode().then( () => i.naturalWidth ) ) ).toBeGreaterThan( 0 );
+	await page.keyboard.press( 'Escape' );
+	await expect( page.locator( 'dialog.ampliada' ) ).toBeHidden();
+	await expect( mini.nth( 0 ) ).toHaveAttribute( 'aria-current', 'true' );
+	await expect( page.locator( '.summary .existencias' ) ).toHaveCount( 1 );
+	// La etiqueta de rebaja no queda debajo de la foto.
+	expect( await page.locator( '.ficha__galeria > .etiqueta' ).evaluate( ( e ) => {
+		e.scrollIntoView( { block: 'center' } );
+		const { x, y } = e.getBoundingClientRect();
+		return e.contains( document.elementFromPoint( x + 5, y + 5 ) );
+	} ) ).toBe( true );
+	await expect( page.locator( '.ficha__ventajas' ) ).toContainText( 'Paga al retirar' );
+	const copiar = page.getByRole( 'button', { name: 'Copiar enlace' } );
+	if ( await copiar.isVisible() ) {
+		await copiar.click();
+		await expect( page.locator( '.aviso' ) ).toContainText( 'Enlace copiado' );
+	}
 } );
 
 test( 'teléfono táctil: los botones no tapan la medida ni la etiqueta', async ( { browser, baseURL } ) => {
