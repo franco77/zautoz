@@ -4,6 +4,9 @@ for ( const width of [ 320, 800, 1366 ] ) {
 	test( `contacto a ${ width } px: columnas sin desbordes`, async ( { page } ) => {
 		await page.setViewportSize( { width, height: 900 } );
 		await page.goto( '/contactanos/' );
+		await expect( page.locator( '.cabecera-pagina h1' ) ).toHaveText( 'Contáctanos' );
+		await expect( page.locator( 'h1' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.cabecera-pagina__acciones a' ).first() ).toHaveAttribute( 'href', /^(tel:|https:\/\/wa\.me)/ );
 		const izquierda = await page.locator( '.contacto__formulario' ).boundingBox();
 		const derecha = await page.locator( '.contacto__datos' ).boundingBox();
 		if ( width > 1100 ) {

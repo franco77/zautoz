@@ -7,7 +7,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
+add_action( 'init', 'zautoz_page_excerpt' );
 add_action( 'wp_head', 'zautoz_contact_schema' );
+
+/**
+ * Permite escribir el extracto de las páginas: es el texto de la cabecera de Contacto.
+ */
+function zautoz_page_excerpt(): void {
+	add_post_type_support( 'page', 'excerpt' );
+}
 
 /**
  * Enlace al mapa: el que escribió la tienda o, si no, una búsqueda de su dirección.
@@ -24,6 +32,42 @@ function zautoz_map_url(): string {
 }
 
 /**
+ * Cabecera: ruta, título, texto y las formas rápidas de contacto que la sucursal tenga.
+ */
+function zautoz_contact_header(): void {
+	$phone   = zautoz_sucursal( 'telefono' );
+	$email   = zautoz_sucursal( 'correo' );
+	$actions = array_filter(
+		array(
+			array( 'chat', zautoz_whatsapp_url( __( 'Hola, tengo una consulta:', 'zautoz' ) ), __( 'Escribir por WhatsApp', 'zautoz' ) ),
+			/* translators: %s: teléfono. */
+			array( 'telefono', '' === $phone ? '' : zautoz_phone_url( $phone ), sprintf( __( 'Llamar al %s', 'zautoz' ), $phone ) ),
+			array( 'sobre', is_email( $email ) ? 'mailto:' . $email : '', __( 'Enviar un correo', 'zautoz' ) ),
+		),
+		static fn( array $action ): bool => '' !== $action[1]
+	);
+
+	echo '<header class="cabecera-pagina"><div class="marco">';
+	if ( function_exists( 'woocommerce_breadcrumb' ) ) {
+		woocommerce_breadcrumb();
+	}
+	echo '<h1>' . esc_html( get_the_title() ) . '</h1>';
+	if ( has_excerpt() ) {
+		echo '<p class="cabecera-pagina__texto">' . esc_html( get_the_excerpt() ) . '</p>';
+	}
+	if ( $actions ) {
+		echo '<ul class="cabecera-pagina__acciones">';
+		foreach ( array_values( $actions ) as $index => list( $icon, $url, $text ) ) {
+			echo '<li><a class="boton ' . ( $index ? 'boton--borde' : 'boton--negro' ) . '" href="' . esc_url( $url ) . '">';
+			zautoz_icon( $icon );
+			echo esc_html( $text ) . '</a></li>';
+		}
+		echo '</ul>';
+	}
+	echo '</div><div class="huella" aria-hidden="true"></div></header>';
+}
+
+/**
  * Tarjeta con los datos de la sucursal. Un dato vacío no sale; sin ninguno, no hay tarjeta.
  */
 function zautoz_contact_card(): void {
@@ -33,7 +77,6 @@ function zautoz_contact_card(): void {
 	$email = zautoz_sucursal( 'correo' );
 	$place = zautoz_sucursal( 'direccion' );
 	$hours = zautoz_sucursal( 'horario' );
-	$chat  = zautoz_whatsapp_url( __( 'Hola, tengo una consulta:', 'zautoz' ) );
 
 	if ( $phone ) {
 		$rows[] = array( 'telefono', __( 'Teléfono', 'zautoz' ), implode( '', array_map( static fn( string $number ): string => $link( zautoz_phone_url( $number ), $number ), $phone ) ) );
@@ -47,7 +90,7 @@ function zautoz_contact_card(): void {
 	if ( '' !== $hours ) {
 		$rows[] = array( 'reloj', __( 'Horario', 'zautoz' ), '<span>' . esc_html( $hours ) . '</span>' );
 	}
-	if ( ! $rows && '' === $chat ) {
+	if ( ! $rows ) {
 		return;
 	}
 	if ( class_exists( 'WooCommerce' ) ) {
@@ -59,11 +102,6 @@ function zautoz_contact_card(): void {
 	$title = '' === $branch ? get_bloginfo( 'name' ) : sprintf( __( 'Sucursal %s', 'zautoz' ), $branch );
 
 	echo '<aside class="contacto__datos" aria-labelledby="contacto-titulo"><h2 id="contacto-titulo">' . esc_html( $title ) . '</h2>';
-	if ( '' !== $chat ) {
-		echo '<a class="contacto__chat" href="' . esc_url( $chat ) . '">';
-		zautoz_icon( 'chat' );
-		echo esc_html__( 'Escribir por WhatsApp', 'zautoz' ) . '</a>';
-	}
 	echo '<ul>';
 	foreach ( $rows as list( $icon, $label, $html ) ) {
 		echo '<li>';

@@ -65,7 +65,7 @@
 .added_to_cart { flex-basis: 100%; padding-block: var(--wp--preset--spacing--20); font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Página */
-.contenido > .woocommerce-breadcrumb { margin: 0 0 var(--wp--preset--spacing--40); color: var(--wp--preset--color--gris); font-size: 0.9rem; }
+:is(.contenido, .cabecera-pagina > .marco) > .woocommerce-breadcrumb { margin: 0 0 var(--wp--preset--spacing--40); color: var(--wp--preset--color--gris); font-size: 0.9rem; }
 .woocommerce-products-header h1 { margin: 0; }
 .woocommerce-products-header .term-description { max-width: 48rem; }
 .catalogo { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--wp--preset--spacing--60); margin-top: var(--wp--preset--spacing--50); }
