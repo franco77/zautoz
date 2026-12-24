@@ -59,7 +59,7 @@ test( 'portada: la foto principal va primero y nada se mueve al cargar', async (
 	expect( medida.cls ).toBeLessThan( 0.1 );
 } );
 
-for ( const [ sitio, url, caja ] of [ [ 'banner de ayuda', '/', '.ayuda' ], [ 'cabecera de Contacto', '/contactanos/', '.cabecera-pagina' ], [ 'cabecera de una búsqueda larga', '/?s=aceite+semi+sintetico+para+motor+20w50&post_type=product', '.cabecera-pagina' ] ] ) {
+for ( const [ sitio, url, caja ] of [ [ 'banner de ayuda', '/', '.ayuda' ], [ 'cabecera de Contacto', '/contactanos/', '.cabecera-pagina' ], [ 'cabecera de Nosotros', '/nosotros/', '.cabecera-pagina' ], [ 'cabecera de una búsqueda larga', '/?s=aceite+semi+sintetico+para+motor+20w50&post_type=product', '.cabecera-pagina' ] ] ) {
 	test( `${ sitio }: la huella no pisa el texto`, async ( { browser } ) => {
 		const page = await browser.newPage( { reducedMotion: 'reduce' } );
 		for ( const ancho of [ 320, 780, 800, 1030, 1100, 1400, 1900 ] ) {

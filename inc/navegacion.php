@@ -157,3 +157,47 @@ function zautoz_branch_label(): void {
 		printf( '<p class="sucursal">%s</p>', esc_html( sprintf( __( 'Sucursal %s', 'zautoz' ), $name ) ) );
 	}
 }
+
+/**
+ * Cabecera de página: ruta, título, texto y una foto; si no hay foto, la huella.
+ *
+ * @param string $title Título, o vacío para no mostrarlo.
+ * @param string $text  Texto en HTML ya limpio, o vacío.
+ * @param string $photo Etiqueta de zautoz_header_photo(), o vacío.
+ */
+function zautoz_page_header( string $title, string $text, string $photo ): void {
+	echo '<header class="cabecera-pagina cabecera-pagina--catalogo' . ( '' === $photo ? ' con-huella' : '' ) . '"><div class="marco"><div>';
+	if ( function_exists( 'woocommerce_breadcrumb' ) ) {
+		woocommerce_breadcrumb();
+	}
+	if ( '' !== $title ) {
+		echo '<h1>' . esc_html( html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES, 'UTF-8' ) ) . '</h1>';
+	}
+	if ( '' !== $text ) {
+		echo '<div class="cabecera-pagina__texto">' . wp_kses_post( $text ) . '</div>';
+	}
+	echo '</div>' . $photo . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Etiqueta creada por wp_get_attachment_image().
+	if ( '' === $photo ) {
+		echo '<div class="huella cabecera-pagina__huella--catalogo" aria-hidden="true"></div>';
+	}
+	echo '</header>';
+}
+
+/**
+ * Foto para la cabecera de página, o una cadena vacía.
+ *
+ * @param int $photo Imagen.
+ */
+function zautoz_header_photo( int $photo ): string {
+	return $photo ? wp_get_attachment_image(
+		$photo,
+		class_exists( 'WooCommerce' ) ? 'woocommerce_thumbnail' : 'medium',
+		false,
+		array(
+			'class'   => 'cabecera-pagina__foto',
+			'alt'     => '',
+			'sizes'   => '(max-width: 48rem) 7rem, 13rem',
+			'loading' => false,
+		)
+	) : '';
+}

@@ -63,8 +63,6 @@ function zautoz_catalog_own_header(): void {
 function zautoz_catalog_header(): void {
 	global $wp_query;
 
-	$photo = zautoz_catalog_photo();
-
 	ob_start();
 	do_action( 'woocommerce_archive_description' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook de WooCommerce: descripción de la categoría o de la tienda.
 	$text = trim( (string) ob_get_clean() );
@@ -76,19 +74,8 @@ function zautoz_catalog_header(): void {
 		$text = '<p>' . esc_html( zautoz_pickup_only() ? $text . '. ' . __( 'Compra aquí y retira en la tienda.', 'zautoz' ) : $text ) . '</p>';
 	}
 
-	echo '<header class="cabecera-pagina cabecera-pagina--catalogo' . ( '' === $photo ? ' con-huella' : '' ) . '"><div class="marco"><div>';
-	woocommerce_breadcrumb();
-	if ( apply_filters( 'woocommerce_show_page_title', true ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook de WooCommerce.
-		echo '<h1>' . esc_html( zautoz_plain_text( woocommerce_page_title( false ) ) ) . '</h1>';
-	}
-	if ( '' !== $text ) {
-		echo '<div class="cabecera-pagina__texto">' . $text . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce limpia la descripción; el otro texto ya está escapado.
-	}
-	echo '</div>' . $photo . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Etiqueta creada por wp_get_attachment_image().
-	if ( '' === $photo ) {
-		echo '<div class="huella cabecera-pagina__huella--catalogo" aria-hidden="true"></div>';
-	}
-	echo '</header>';
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook de WooCommerce.
+	zautoz_page_header( apply_filters( 'woocommerce_show_page_title', true ) ? woocommerce_page_title( false ) : '', $text, zautoz_catalog_photo() );
 }
 
 /**
@@ -105,17 +92,7 @@ function zautoz_catalog_photo(): string {
 		$photo = zautoz_category_photo( $term->term_id );
 	}
 
-	return $photo ? wp_get_attachment_image(
-		$photo,
-		'woocommerce_thumbnail',
-		false,
-		array(
-			'class'   => 'cabecera-pagina__foto',
-			'alt'     => '',
-			'sizes'   => '(max-width: 48rem) 7rem, 13rem',
-			'loading' => false,
-		)
-	) : '';
+	return zautoz_header_photo( $photo );
 }
 
 /**
