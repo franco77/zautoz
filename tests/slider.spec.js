@@ -2,11 +2,14 @@ const { test, expect } = require( '@playwright/test' );
 
 // Necesita al menos dos slides publicados.
 const actual = ( page ) => page.locator( '.slide:not([inert]) h2' );
+// El script ya marcó cuál se ve.
+const listo = ( page ) => expect( page.locator( '.slider__punto[aria-current]' ) ).toHaveCount( 1 );
 
 test( 'slider: flechas, puntos y vuelta al principio', async ( { page } ) => {
 	await page.goto( '/' );
 	const titulos = await page.locator( '.slide h2' ).allTextContents();
 	expect( titulos.length ).toBeGreaterThan( 1 );
+	await listo( page );
 	await expect( actual( page ) ).toHaveText( titulos[ 0 ] );
 	await page.getByRole( 'button', { name: 'Slide siguiente' } ).click();
 	await expect( actual( page ) ).toHaveText( titulos[ 1 ] );
@@ -23,6 +26,7 @@ test( 'slider: avanza solo, se detiene con el ratón encima y con el botón', as
 	await page.clock.install();
 	await page.goto( '/' );
 	const titulos = await page.locator( '.slide h2' ).allTextContents();
+	await listo( page );
 	await expect( page.locator( '.slider--corre' ) ).toBeVisible();
 	await page.clock.runFor( 7500 );
 	await expect( actual( page ) ).toHaveText( titulos[ 1 ] );

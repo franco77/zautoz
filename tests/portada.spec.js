@@ -1,6 +1,6 @@
 const { test, expect } = require( '@playwright/test' );
 
-for ( const ancho of [ 320, 800, 1400 ] ) {
+for ( const ancho of [ 320, 800, 1100, 1400 ] ) {
 	test( `portada completa a ${ ancho }px`, async ( { page } ) => {
 		await page.setViewportSize( { width: ancho, height: 900 } );
 		await page.goto( '/' );
@@ -8,7 +8,12 @@ for ( const ancho of [ 320, 800, 1400 ] ) {
 		expect( await page.locator( '.categoria' ).count() ).toBeGreaterThan( 2 );
 		await expect( page.locator( '.bloque-productos' ) ).toHaveCount( 3 );
 		await expect( page.locator( '.marcas a' ) ).toHaveCount( 12 );
-		await expect( page.locator( '.promo' ) ).toHaveCount( 2 );
+		// La tienda elige cuántos banners.
+		expect( await page.locator( '.promo' ).count() ).toBeGreaterThan( 0 );
+		const partidas = await page.locator( '.promo h2' ).evaluateAll( ( lista ) => lista.filter( ( h ) => ! /\s/.test( h.textContent.trim() ) && h.offsetHeight > parseFloat( getComputedStyle( h ).lineHeight ) * 1.5 ).map( ( h ) => h.textContent ) );
+		expect( partidas ).toEqual( [] );
+		// El último banner llega al borde: no queda un hueco.
+		expect( await page.locator( '.promos' ).evaluate( ( u ) => Math.abs( u.lastElementChild.getBoundingClientRect().right - u.getBoundingClientRect().right ) ) ).toBeLessThan( 2 );
 		// Nada se corta dentro de su caja.
 		const cortes = await page.evaluate( () => [ ...document.querySelectorAll( '.portada :is(h1:not(.screen-reader-text), h2, .categoria strong, .wp-element-button, .medidas a, .marcas a, .promo__boton)' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle( e ).display !== 'inline' ).map( ( e ) => e.textContent ) );
 		expect( cortes ).toEqual( [] );

@@ -57,7 +57,7 @@ function zautoz_is_paying(): bool {
 }
 
 /**
- * Marca la página de pago, que no lleva pie ni barra móvil.
+ * Marca la página de pago, que no lleva pie.
  *
  * @param string[] $classes Clases del body.
  */

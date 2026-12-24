@@ -7,8 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$zautoz_tienda  = class_exists( 'WooCommerce' );
-$zautoz_pagando = $zautoz_tienda && zautoz_is_paying();
+$zautoz_tienda = class_exists( 'WooCommerce' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -20,12 +19,10 @@ $zautoz_pagando = $zautoz_tienda && zautoz_is_paying();
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="saltar" href="#contenido"><?php esc_html_e( 'Ir al contenido', 'zautoz' ); ?></a>
-<header class="cabecera<?php echo $zautoz_pagando ? ' cabecera--pago' : ''; ?>">
+<header class="cabecera">
 	<div class="marco cabecera__marco">
 		<?php zautoz_logo(); ?>
-		<?php if ( $zautoz_pagando ) : ?>
-			<a class="acceso" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php zautoz_icon( 'volver' ); ?><?php esc_html_e( 'Volver al carrito', 'zautoz' ); ?></a>
-		<?php elseif ( $zautoz_tienda ) : ?>
+		<?php if ( $zautoz_tienda ) : ?>
 			<?php echo zautoz_search_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
 			<div class="accesos">
 				<a class="acceso" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php esc_attr_e( 'Mi cuenta', 'zautoz' ); ?>">
@@ -36,9 +33,7 @@ $zautoz_pagando = $zautoz_tienda && zautoz_is_paying();
 				<?php echo zautoz_cart_link( 'cabecera' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
 			</div>
 		<?php endif; ?>
-		<?php if ( ! $zautoz_pagando ) : ?>
 		<nav class="menu" aria-label="<?php esc_attr_e( 'Principal', 'zautoz' ); ?>"><?php zautoz_menu( 'primary' ); ?></nav>
-			<?php zautoz_branch_label(); ?>
-		<?php endif; ?>
+		<?php zautoz_branch_label(); ?>
 	</div>
 </header>

@@ -7,18 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Al pagar no hay pie ni barra: nada distrae del formulario.
-if ( class_exists( 'WooCommerce' ) && zautoz_is_paying() ) {
-	wp_footer();
-	echo '</body></html>';
-	return;
-}
-
 $zautoz_telefonos = array_filter( array( zautoz_sucursal( 'telefono' ), zautoz_sucursal( 'telefono_2' ) ) );
 $zautoz_textos    = array_filter( array( zautoz_sucursal( 'horario' ), zautoz_sucursal( 'direccion' ) ) );
 $zautoz_whatsapp  = zautoz_whatsapp_url();
 $zautoz_tienda    = class_exists( 'WooCommerce' );
-?>
+
+// Al pagar no hay pie: la página termina en el formulario.
+if ( ! $zautoz_tienda || ! zautoz_is_paying() ) :
+	?>
 <footer class="pie">
 	<div class="marco">
 		<div class="pie__columnas">
@@ -59,6 +55,7 @@ $zautoz_tienda    = class_exists( 'WooCommerce' );
 		<p class="pie__firma"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
 	</div>
 </footer>
+<?php endif; ?>
 
 <div class="panel-menu" id="panel-menu" popover>
 	<div class="panel-menu__titulo">

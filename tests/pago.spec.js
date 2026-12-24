@@ -51,7 +51,18 @@ for ( const ancho of [ 320, 390, 768, 1024, 1400 ] ) {
 		await expect( page.locator( '#place_order' ) ).toHaveCount( 1 );
 		await expect( page.locator( '#place_order' ) ).toHaveText( 'Confirmar pedido' );
 		await expect( page.locator( '.resumen .cart_item' ) ).toHaveCount( 3 );
-		await expect( page.locator( '.pie, .barra-movil, .buscador' ) ).toHaveCount( 0 );
+		// La misma cabecera que en el resto de la tienda, y el menú también en el teléfono.
+		await expect( page.locator( '.cabecera .buscador' ) ).toBeVisible();
+		await expect( page.locator( ancho > 768 ? '.cabecera .menu' : '.barra-movil' ) ).toBeVisible();
+		if ( ancho <= 768 ) {
+			await page.locator( '.barra-movil button' ).click();
+			await expect( page.locator( '#panel-menu a' ).first() ).toBeVisible();
+			await page.keyboard.press( 'Escape' );
+			// La barra no tapa el botón de confirmar.
+			await page.evaluate( () => window.scrollTo( 0, document.body.scrollHeight ) );
+			const [ boton, barra ] = await Promise.all( [ '#place_order', '.barra-movil' ].map( ( s ) => page.locator( s ).boundingBox() ) );
+			expect( boton.y + boton.height ).toBeLessThanOrEqual( barra.y );
+		}
 		await expect( page.getByLabel( /Dirección|Ciudad|País/ ) ).toHaveCount( 0 );
 		expect( errores ).toEqual( [] );
 	} );

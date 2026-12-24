@@ -1,10 +1,4 @@
 /* Pago y confirmación del pedido. */
-.pagando { padding-bottom: 0; }
-.cabecera--pago .cabecera__marco { width: min(100% - 2rem, 80rem); grid-template: "logo volver" auto / auto 1fr; }
-.cabecera--pago .acceso { grid-area: volver; justify-self: end; }
-.cabecera--pago .placa { margin-left: 0; }
-.cabecera--pago .placa img { max-width: 8rem; max-height: 4rem; }
-.cabecera--pago .acceso:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 
 :is(.woocommerce-checkout, .woocommerce-order-received) h1 { margin: 0 0 var(--wp--preset--spacing--50); }
 .woocommerce #place_order { width: 100%; min-height: 3.5rem; font-size: 1.15rem; }
