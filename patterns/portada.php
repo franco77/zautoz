@@ -44,7 +44,7 @@ $zautoz_tienda = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permal
 
 <!-- wp:column {"className":"con-icono con-icono--escudo"} -->
 <div class="wp-block-column con-icono con-icono--escudo"><!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'Garantía', 'zautoz' ); ?></strong><br><?php esc_html_e( 'En productos seleccionados. Regístrala desde tu cuenta', 'zautoz' ); ?></p>
+<p><strong><?php esc_html_e( 'Paga al retirar', 'zautoz' ); ?></strong><br><?php esc_html_e( 'También por transferencia o cheque', 'zautoz' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

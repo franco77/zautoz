@@ -41,7 +41,21 @@ function zautoz_account_texts(): void {
  * @param string $text        Texto original.
  */
 function zautoz_account_intro( $translation, $text ) {
-	return str_starts_with( $text, 'From your account dashboard' ) ? __( 'Aquí tienes tus pedidos, tus puntos y tus garantías.', 'zautoz' ) : $translation;
+	if ( ! str_starts_with( $text, 'From your account dashboard' ) ) {
+		return $translation;
+	}
+
+	// Solo se nombra lo que la tienda tiene.
+	$parts = array( __( 'tus pedidos', 'zautoz' ) );
+	if ( class_exists( 'WC_Rewards_DB' ) ) {
+		$parts[] = __( 'tus puntos', 'zautoz' );
+	}
+	if ( function_exists( 'wc_garantias_product_has_warranty' ) ) {
+		$parts[] = __( 'tus garantías', 'zautoz' );
+	}
+
+	/* translators: %s: lista de secciones, por ejemplo "tus pedidos y tus puntos". */
+	return sprintf( __( 'Aquí tienes %s.', 'zautoz' ), wp_sprintf( '%l', $parts ) );
 }
 
 /**
