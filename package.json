@@ -1,0 +1,7 @@
+{
+  "name": "zautoz",
+  "private": true,
+  "description": "Pruebas del tema en navegador. No se usan en la tienda.",
+  "scripts": { "probar": "playwright test" },
+  "devDependencies": { "@playwright/test": "^1.50.0" }
+}
