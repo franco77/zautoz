@@ -2,7 +2,7 @@
 /**
  * Apoyo para tests/pago.spec.js: crea el cliente de prueba y borra lo que dejan las pruebas.
  *
- * Uso: php tests/apoyo/pago-datos.php crear | pedido NUMERO | borrar
+ * Uso: php tests/apoyo/pago-datos.php crear | nombre | pendiente [CLIENTE] | pedido NUMERO | borrar
  * Solo toca pedidos y usuarios con el correo de prueba.
  *
  * @package Zautoz
@@ -25,6 +25,9 @@ if ( 'crear' === $accion ) {
 	update_user_meta( $id, 'wc_rewards_points', 500 );
 	$fin = time() + HOUR_IN_SECONDS;
 	echo wp_json_encode( array( 'name' => LOGGED_IN_COOKIE, 'value' => rawurlencode( wp_generate_auth_cookie( $id, $fin, 'logged_in' ) ), 'id' => $id ) );
+} elseif ( 'nombre' === $accion ) {
+	// WooCommerce limpia el nombre al guardar un pedido: se pone justo antes de probar el escape del tema.
+	update_user_meta( email_exists( CORREO ), 'first_name', 'Carmen <img src=x>' );
 } elseif ( 'pendiente' === $accion ) {
 	$pedido = wc_create_order();
 	$pedido->add_product( wc_get_product( 1216 ), 1 );

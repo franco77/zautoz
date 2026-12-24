@@ -163,7 +163,27 @@ test( 'Mi cuenta: menú, último pedido y secciones de los plugins', async ( { p
 		await expect( page.locator( '.woocommerce-MyAccount-content, .zz-deseos' ).first() ).toBeVisible();
 		await expect( page.locator( 'body' ) ).not.toContainText( /Fatal error|Warning:/ );
 	}
+	// Resumen: saludo escapado, cifras, un solo enlace para salir y ningún desborde.
+	for ( const ancho of [ 320, 390, 768, 1024, 1400 ] ) {
+		await page.setViewportSize( { width: ancho, height: 900 } );
+		datos( 'nombre' );
+		await page.goto( '/mi-cuenta/' );
+		await expect( page.locator( 'h1' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.cuenta__saludo h2' ) ).toHaveText( 'Hola, Carmen <img src=x>' );
+		await expect( page.locator( '.cuenta__saludo img' ) ).toHaveCount( 0 );
+		await expect( page.locator( '.cuenta__cifras li' ) ).toHaveCount( 3 );
+		await expect( page.locator( 'main a[href*="logout"]' ) ).toHaveCount( 1 );
+		expect( await page.evaluate( () => document.documentElement.scrollWidth - innerWidth ), `a ${ ancho }px` ).toBeLessThanOrEqual( 0 );
+	}
+	await page.goto( '/mi-cuenta/rewards-points/' );
+	await expect( page.locator( 'h1' ) ).toHaveText( 'Mis Puntos' );
+	const colores = await page.locator( '.wcr-balance .wcr-button--primary' ).evaluateAll( ( b ) => b.map( ( e ) => [ getComputedStyle( e ).color, getComputedStyle( e ).backgroundColor ] ) );
+	colores.forEach( ( [ letra, fondo ] ) => expect( letra ).not.toBe( fondo ) );
+	await page.goto( '/mi-cuenta/edit-account/' );
+	await expect( page.locator( 'h1' ) ).toHaveText( 'Mis datos' );
 	await page.goto( '/mi-cuenta/orders/' );
+	await expect( page.locator( '.woocommerce-orders-table__row .estado' ).first() ).toBeVisible();
+	await expect( page.locator( 'main' ) ).not.toContainText( 'Confirm your' );
 	await page.locator( '.woocommerce-orders-table__row a.view' ).first().click();
 	await expect( page.locator( '.woocommerce-order-details' ) ).toBeVisible();
 } );

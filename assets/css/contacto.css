@@ -32,6 +32,6 @@
 .contacto__datos li a { width: fit-content; padding-block: 0.3rem; }
 .contacto__datos li a:hover { text-decoration-thickness: 2px; }
 
-@media (max-width: 64rem) { .cabecera-pagina__texto { max-width: 32rem; } .cabecera-pagina__huella--contacto { right: 1.5rem; width: 9rem; } .contacto { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--wp--preset--spacing--60); } }
+@media (max-width: 64rem) { .cabecera-pagina__texto, .cabecera-pagina__acciones { max-width: 32rem; } .cabecera-pagina__huella--contacto { right: 1.5rem; width: 9rem; } .contacto { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--wp--preset--spacing--60); } }
 @media (max-width: 48rem) { .cabecera-pagina--contacto > .marco { padding-bottom: 9rem; } .cabecera-pagina__huella--contacto { top: auto; right: 50%; bottom: 3.4rem; width: 6.5rem; margin: 0 -3.25rem -30rem 0; transform: rotate(76deg); } .contacto { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 30rem) { .contacto .campos { grid-template-columns: minmax(0, 1fr); } }
