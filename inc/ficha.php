@@ -291,42 +291,75 @@ function zautoz_description_parts( WC_Product $product ): ?array {
 }
 
 /**
- * Descripción, datos del producto y pestañas de los plugins.
+ * Pestañas: descripción con los datos, valoraciones y las que añadan los plugins.
+ *
+ * Usa las clases de WooCommerce, cuyo script las maneja. Sin JavaScript se ven todas seguidas.
  */
 function zautoz_product_details(): void {
 	global $product;
 
 	$parts = zautoz_description_parts( $product );
 	$tabs  = apply_filters( 'woocommerce_product_tabs', array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook de WooCommerce.
+	$text  = null === $parts || $parts['texto'];
 
-	echo '<div class="detalles">';
-	if ( null === $parts || $parts['texto'] ) {
-		echo '<section><h2>' . esc_html__( 'Descripción', 'zautoz' ) . '</h2>';
+	unset( $tabs['description'], $tabs['additional_information'] );
+	$tabs = array_filter( $tabs, static fn( $tab ): bool => ! empty( $tab['title'] ) && is_callable( $tab['callback'] ?? null ) );
+	$tabs = array(
+		'description' => array(
+			'title'    => $text ? __( 'Descripción', 'zautoz' ) : __( 'Datos del producto', 'zautoz' ),
+			'callback' => static fn() => zautoz_product_description( $parts ),
+		),
+	) + $tabs;
+
+	echo '<div class="woocommerce-tabs wc-tabs-wrapper pestanas"><ul class="tabs wc-tabs" role="tablist">';
+	foreach ( $tabs as $key => $tab ) {
+		$first = 'description' === $key;
+		printf(
+			'<li role="presentation" class="%1$s_tab%2$s" id="tab-title-%1$s"><a href="#tab-%1$s" role="tab" aria-controls="tab-%1$s" aria-selected="%3$s">%4$s</a></li>',
+			esc_attr( $key ),
+			$first ? ' active' : '',
+			$first ? 'true' : 'false',
+			wp_kses_post( $tab['title'] )
+		);
+	}
+	echo '</ul>';
+	foreach ( $tabs as $key => $tab ) {
+		printf( '<div class="panel wc-tab" id="tab-%1$s" role="tabpanel" aria-labelledby="tab-title-%1$s">', esc_attr( $key ) );
+		call_user_func( $tab['callback'], $key, $tab );
+		echo '</div>';
+	}
+	do_action( 'woocommerce_product_after_tabs' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook de WooCommerce.
+	echo '</div>';
+}
+
+/**
+ * Contenido de la primera pestaña: el texto, si lo hay, y la tabla de datos.
+ *
+ * @param array{texto: string[], referencias: string[]}|null $parts Partes de la descripción, o nada si tiene formato propio.
+ */
+function zautoz_product_description( ?array $parts ): void {
+	global $product;
+
+	$text = null === $parts || $parts['texto'];
+
+	echo '<div class="detalles' . ( $text ? '' : ' detalles--datos' ) . '">';
+	if ( $text ) {
+		echo '<section><h2 class="screen-reader-text">' . esc_html__( 'Descripción', 'zautoz' ) . '</h2>';
 		if ( null === $parts ) {
 			the_content();
 		} else {
-			foreach ( $parts['texto'] as $text ) {
-				echo '<p>' . esc_html( $text ) . '</p>';
+			foreach ( $parts['texto'] as $line ) {
+				echo '<p>' . esc_html( $line ) . '</p>';
 			}
 		}
 		echo '</section>';
 	}
 
-	echo '<section><h2>' . esc_html__( 'Datos del producto', 'zautoz' ) . '</h2><table class="datos"><tbody>';
+	echo '<section><h2' . ( $text ? '' : ' class="screen-reader-text"' ) . '>' . esc_html__( 'Datos del producto', 'zautoz' ) . '</h2><table class="datos"><tbody>';
 	foreach ( zautoz_product_data( $product, $parts['referencias'] ?? array() ) as $label => $value ) {
 		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . wp_kses_post( $value ) . '</td></tr>';
 	}
 	echo '</tbody></table></section></div>';
-
-	unset( $tabs['description'], $tabs['additional_information'] );
-	foreach ( $tabs as $key => $tab ) {
-		if ( empty( $tab['callback'] ) || ! is_callable( $tab['callback'] ) ) {
-			continue;
-		}
-		echo '<details class="plegable"' . ( 'reviews' === $key && $product->get_review_count() ? ' open' : '' ) . '><summary>' . wp_kses_post( $tab['title'] ) . '</summary>';
-		call_user_func( $tab['callback'], $key, $tab );
-		echo '</details>';
-	}
 }
 
 /**

@@ -1,3 +1,5 @@
+const { execFileSync } = require( 'child_process' );
+const path = require( 'path' );
 const { test, expect } = require( '@playwright/test' );
 
 const TIENDA = '/?post_type=product';
@@ -108,20 +110,29 @@ test( 'sin JavaScript se compra y se ven las fotos', async ( { browser, baseURL 
 	await page.goto( '/?p=593' );
 	await expect( page.locator( '.ficha__foto img' ).first() ).toBeVisible();
 	await expect( page.locator( '.zz-deseo' ).first() ).toBeHidden();
+	await expect( page.locator( '.datos' ) ).toBeVisible();
+	await expect( page.locator( '#review_form #rating' ) ).toBeVisible();
 	await page.locator( 'form.cart button[type=submit]' ).click();
 	await expect( page.locator( '.carrito-cabecera .acceso__cuenta' ) ).toHaveText( '1' );
 	await contexto.close();
 } );
 
-test( 'ficha: miniaturas, datos estructurados y valoraciones plegadas', async ( { page } ) => {
+test( 'ficha: miniaturas, datos estructurados y pestañas', async ( { page } ) => {
 	await page.goto( '/?p=593' );
 	await page.locator( '.ficha__miniaturas a' ).nth( 1 ).click();
 	await expect.poll( () => page.locator( '.ficha__fotos' ).evaluate( ( e ) => Math.round( e.scrollLeft / e.clientWidth ) ) ).toBe( 1 );
 	const datos = ( await page.locator( 'script[type="application/ld+json"]' ).allTextContents() ).join();
 	expect( datos ).toContain( '"Product"' );
 	await expect( page.locator( '#review_form' ) ).toBeHidden();
-	await page.locator( '.plegable summary' ).click();
-	await expect( page.locator( '#reviews' ) ).toBeVisible();
+	const pestana = page.getByRole( 'tab', { name: /Valoraciones/ } );
+	await page.getByRole( 'tab' ).first().focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await page.keyboard.press( 'Enter' );
+	await expect( pestana ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( page.locator( '#review_form' ) ).toBeVisible();
+	await expect( page.locator( '.datos' ) ).toBeHidden();
+	await page.locator( '.stars .star-4' ).click();
+	await expect( page.locator( '#rating' ) ).toHaveValue( '4' );
 } );
 
 test( 'teléfono táctil: los botones no tapan la medida ni la etiqueta', async ( { browser, baseURL } ) => {
@@ -144,4 +155,29 @@ test( 'puntos: se ofrecen solo si el producto se puede comprar', async ( { page 
 	await expect( page.locator( '.summary' ) ).not.toContainText( 'puntos' );
 	await page.goto( '/?p=593' );
 	await expect( page.locator( '.summary' ) ).toContainText( 'puntos' );
+} );
+
+test.describe( 'con valoraciones', () => {
+	const apoyo = ( accion ) => execFileSync( 'php', [ path.join( __dirname, 'apoyo/valoraciones.php' ), accion ] );
+	test.describe.configure( { mode: 'serial' } );
+	test.beforeAll( () => apoyo( 'crear' ) );
+	test.afterAll( () => apoyo( 'borrar' ) );
+
+	for ( const width of [ 360, 1366 ] ) {
+		test( `resumen y opiniones a ${ width } px`, async ( { page } ) => {
+			await page.setViewportSize( { width, height: 900 } );
+			await page.goto( '/?p=593' );
+			await page.locator( '.summary .woocommerce-review-link' ).click();
+			await expect( page.locator( '.opiniones__media' ) ).toContainText( '4,7' );
+			await expect( page.locator( '.opiniones__notas li' ).first() ).toContainText( '2' );
+			await expect( page.locator( '.commentlist > li' ) ).toHaveCount( 3 );
+			await expect( page.locator( '.commentlist script' ) ).toHaveCount( 0 );
+			expect( await page.evaluate( () => document.documentElement.scrollWidth <= innerWidth ) ).toBe( true );
+			if ( process.env.FOTOS ) {
+				await page.locator( '.stars .star-3' ).click();
+				await page.mouse.move( 0, 0 );
+				await page.locator( '.pestanas' ).screenshot( { path: `${ process.env.FOTOS }/val-${ width }.png` } );
+			}
+		} );
+	}
 } );
