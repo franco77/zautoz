@@ -52,7 +52,7 @@ function zautoz_register_blocks(): void {
 			'icon'        => 'products',
 			'attributes'  => array(
 				'titulo'    => $text( __( 'Título', 'zautoz' ), __( 'Productos destacados', 'zautoz' ) ),
-				'mostrar'   => $text( __( 'Mostrar', 'zautoz' ), 'destacados' ) + array( 'enum' => array( 'destacados', 'ofertas', 'recientes' ) ),
+				'mostrar'   => $text( __( 'Mostrar', 'zautoz' ), 'destacados' ) + array( 'enum' => array( 'destacados', 'vendidos', 'ofertas', 'recientes' ) ),
 				'categoria' => $text( __( 'Solo de esta categoría (su slug). Vacío: todas', 'zautoz' ) ),
 				'cantidad'  => $number( __( 'Cantidad', 'zautoz' ), 8 ),
 			),
@@ -251,6 +251,7 @@ function zautoz_block_categories( int $count ): string {
 
 	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
 		$photo = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+		$photo = $photo ? $photo : zautoz_category_photo( $term->term_id );
 		$html .= '<li><a class="categoria" href="' . esc_url( get_term_link( $term ) ) . '"><strong>' . esc_html( zautoz_soften( $term->name ) ) . '</strong>';
 		if ( $photo ) {
 			$html .= wp_get_attachment_image(
@@ -273,7 +274,9 @@ function zautoz_block_categories( int $count ): string {
 /**
  * Tarjetas de productos disponibles. Lo ya mostrado en la página no se repite, salvo en las ofertas.
  *
- * @param string $show     destacados, ofertas o recientes.
+ * Se prefieren los que tienen foto; si no alcanzan, se completa con los demás.
+ *
+ * @param string $show     destacados, vendidos, ofertas o recientes.
  * @param string $category Slug de la categoría, o vacío.
  * @param int    $count    Cantidad.
  */
@@ -297,6 +300,14 @@ function zautoz_block_products( string $show, string $category, int $count ): st
 	}
 	if ( 'destacados' === $show ) {
 		$args['featured'] = true;
+	} elseif ( 'vendidos' === $show ) {
+		$args['include'] = array_diff( array_map( 'intval', zautoz_cached( 'vendidos', 'zautoz_best_sellers' ) ), $shown );
+		$args['orderby'] = 'include';
+		$args['order']   = 'ASC';
+		unset( $args['exclude'] );
+		if ( ! $args['include'] ) {
+			return '';
+		}
 	} elseif ( 'ofertas' === $show ) {
 		$args['include'] = wc_get_product_ids_on_sale();
 		unset( $args['exclude'] );
@@ -305,13 +316,71 @@ function zautoz_block_products( string $show, string $category, int $count ): st
 		}
 	}
 
-	$ids = wc_get_products( $args );
+	$with_photo = array(
+		'meta_key'     => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Pocas filas, y solo en la portada.
+		'meta_value'   => 0, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		'meta_compare' => '>',
+		'meta_type'    => 'NUMERIC',
+	);
+
+	$ids = wc_get_products( $args + $with_photo );
+	if ( count( $ids ) < $count ) {
+		$ids = array_slice( array_unique( array_merge( $ids, wc_get_products( $args ) ) ), 0, $count );
+	}
 	if ( ! $ids ) {
 		return '';
 	}
 	$shown = array_values( array_unique( array_merge( $shown, $ids ) ) );
 
 	return zautoz_products_list( $ids, 'zautoz' );
+}
+
+/**
+ * Productos disponibles más vendidos, con foto. Cuenta todas las ventas que registra WooCommerce.
+ *
+ * @return string[]
+ */
+function zautoz_best_sellers(): array {
+	global $wpdb;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Una sola lectura; el resultado se guarda en zautoz_cached().
+	return (array) $wpdb->get_col(
+		"SELECT datos.product_id FROM {$wpdb->prefix}wc_product_meta_lookup AS datos
+		INNER JOIN {$wpdb->posts} AS productos ON productos.ID = datos.product_id AND productos.post_type = 'product' AND productos.post_status = 'publish'
+		INNER JOIN {$wpdb->postmeta} AS fotos ON fotos.post_id = datos.product_id AND fotos.meta_key = '_thumbnail_id' AND fotos.meta_value > 0
+		WHERE datos.stock_status = 'instock' AND datos.total_sales > 0
+		ORDER BY datos.total_sales DESC, datos.product_id DESC
+		LIMIT 60"
+	);
+}
+
+/**
+ * Foto para una categoría que no tiene: la de su producto más vendido.
+ *
+ * @param int $category ID de la categoría.
+ */
+function zautoz_category_photo( int $category ): int {
+	$found = zautoz_cached(
+		"foto_{$category}",
+		static function () use ( $category ): array {
+			global $wpdb;
+
+			$children = get_term_children( $category, 'product_cat' );
+			$terms    = implode( ',', array_map( 'absint', array_merge( array( $category ), is_array( $children ) ? $children : array() ) ) );
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Una sola lectura; el resultado se guarda en zautoz_cached().
+			return (array) $wpdb->get_col(
+				"SELECT fotos.meta_value FROM {$wpdb->prefix}wc_product_meta_lookup AS datos
+				INNER JOIN {$wpdb->posts} AS productos ON productos.ID = datos.product_id AND productos.post_type = 'product' AND productos.post_status = 'publish'
+				INNER JOIN {$wpdb->postmeta} AS fotos ON fotos.post_id = datos.product_id AND fotos.meta_key = '_thumbnail_id' AND fotos.meta_value > 0
+				INNER JOIN {$wpdb->term_relationships} AS relaciones ON relaciones.object_id = datos.product_id
+				INNER JOIN {$wpdb->term_taxonomy} AS taxonomias ON taxonomias.term_taxonomy_id = relaciones.term_taxonomy_id AND taxonomias.term_id IN ( {$terms} )" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Solo números enteros.
+				. ' ORDER BY datos.total_sales DESC, datos.product_id DESC LIMIT 1'
+			);
+		}
+	);
+
+	return (int) ( $found[0] ?? 0 );
 }
 
 /**

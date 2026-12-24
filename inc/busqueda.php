@@ -202,7 +202,7 @@ function zautoz_search_suggestions( WP_REST_Request $request ): WP_REST_Response
 		$products[] = array(
 			'nombre'     => zautoz_soften( zautoz_plain_text( $product->get_name() ) ),
 			'url'        => $product->get_permalink(),
-			'codigo'     => $product->get_sku(),
+			'codigo'     => zautoz_code( $product ),
 			'precio'     => zautoz_plain_price( $product ),
 			'imagen'     => $image ? $image : '',
 			'disponible' => $product->is_in_stock(),

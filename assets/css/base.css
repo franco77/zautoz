@@ -210,3 +210,11 @@ button, input, select, textarea { font: inherit; }
 	.barra-movil .acceso__cuenta { position: absolute; top: 0.3rem; left: calc(50% + 0.4rem); }
 	.barra-movil :focus-visible { outline-color: var(--wp--preset--color--blanco); outline-offset: -3px; }
 }
+
+/* Contact Form 7 */
+.wpcf7-form { max-width: 34rem; margin-top: var(--wp--preset--spacing--50); }
+.wpcf7-form label { font-weight: 600; }
+.wpcf7-form :is(input:not([type="submit"], [type="checkbox"], [type="radio"], [type="file"]), select, textarea) { box-sizing: border-box; width: 100%; min-height: 3rem; margin-top: 0.35rem; padding: 0.6rem 0.8rem; border: 1px solid #8a9096; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--blanco); color: inherit; }
+.wpcf7-form textarea { max-height: 10rem; resize: vertical; }
+.wpcf7-form [type="submit"] { min-height: 3rem; padding: 0.6rem 1.6rem; border: 0; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); font-weight: 700; cursor: pointer; }
+.wpcf7 form .wpcf7-response-output { margin-inline: 0; padding: var(--wp--preset--spacing--30); }

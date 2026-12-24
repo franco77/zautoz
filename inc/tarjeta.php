@@ -116,6 +116,25 @@ function zautoz_card_reference(): void {
 }
 
 /**
+ * Código del producto, o una cadena vacía si solo repite el nombre ("caucho-110-90-16-sp329-speedway").
+ *
+ * Solo afecta a lo que se muestra: el buscador sigue encontrando el SKU completo.
+ *
+ * @param WC_Product $product Producto.
+ */
+function zautoz_code( WC_Product $product ): string {
+	$sku   = trim( (string) $product->get_sku() );
+	$plain = static fn( string $text ): string => str_replace( '-', '', sanitize_title( $text ) );
+
+	// Un código real no empieza por una palabra en minúsculas y un guion ("cornetas-zz-h1").
+	if ( mb_strlen( $sku ) > 24 || preg_match( '/^\p{Ll}{4,}-/u', $sku ) || ( mb_strlen( $sku ) > 9 && str_contains( $plain( $product->get_name() ), $plain( $sku ) ) ) ) {
+		return '';
+	}
+
+	return $sku;
+}
+
+/**
  * Imprime la marca y el código de un producto.
  *
  * @param WC_Product $product Producto.
@@ -123,7 +142,7 @@ function zautoz_card_reference(): void {
 function zautoz_reference( WC_Product $product ): void {
 	$brands = get_the_terms( $product->get_parent_id() ? $product->get_parent_id() : $product->get_id(), 'product_brand' );
 	$brand  = is_array( $brands ) ? $brands[0]->name : '';
-	$sku    = $product->get_sku();
+	$sku    = zautoz_code( $product );
 
 	echo '<p class="tarjeta__datos"><b>' . esc_html( $brand ) . '</b>';
 	if ( '' !== $sku ) {

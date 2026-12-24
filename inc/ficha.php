@@ -98,7 +98,7 @@ function zautoz_product_reference(): void {
 	foreach ( is_array( $brands ) ? $brands : array() as $brand ) {
 		echo '<a href="' . esc_url( get_term_link( $brand ) ) . '">' . esc_html( $brand->name ) . '</a>';
 	}
-	if ( '' !== $product->get_sku() ) {
+	if ( '' !== zautoz_code( $product ) ) {
 		/* translators: %s: código del producto. */
 		echo '<span>' . wp_kses_post( sprintf( __( 'Código %s', 'zautoz' ), '<span class="sku">' . esc_html( trim( $product->get_sku() ) ) . '</span>' ) ) . '</span>';
 	}
@@ -329,7 +329,7 @@ function zautoz_product_data( WC_Product $product, array $references ): array {
 	$rows = array(
 		__( 'Medida', 'zautoz' )      => esc_html( zautoz_measure( $product->get_name() ) ),
 		__( 'Marca', 'zautoz' )       => (string) get_the_term_list( $id, 'product_brand', '', ', ' ),
-		__( 'Código', 'zautoz' )      => esc_html( trim( $product->get_sku() ) ),
+		__( 'Código', 'zautoz' )      => esc_html( zautoz_code( $product ) ),
 		__( 'Referencias', 'zautoz' ) => esc_html( implode( ', ', $references ) ),
 	);
 

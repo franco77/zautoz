@@ -192,5 +192,7 @@ dialog .cerrar { position: absolute; top: var(--wp--preset--spacing--30); right:
 	.rejilla.rejilla.products > li.product { container-type: inline-size; }
 	.ver-rapido { top: 0.5rem; right: 3.5rem; }
 	.rejilla .sin-foto { align-content: end; }
+	.rejilla .product:has(.etiqueta) .sin-foto { padding-bottom: 2.75rem; }
+	.rejilla .sin-foto .icono { width: 26cqi; height: 26cqi; }
 	.rejilla .etiqueta { top: calc(100cqi - 2.25rem); left: 0.5rem; }
 }

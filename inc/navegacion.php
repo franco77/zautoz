@@ -21,6 +21,7 @@ function zautoz_menu( string $location, int $depth = 1 ): void {
 			'theme_location' => $location,
 			'container'      => false,
 			'depth'          => $depth,
+			'menu_class'     => 'menu-lista',
 			'menu_id'        => wp_unique_id( "menu-{$location}-" ),
 			'fallback_cb'    => 'zautoz_categories_list',
 		)
