@@ -59,11 +59,11 @@ function zautoz_register_blocks(): void {
 		),
 		'promos'     => array(
 			'title'       => __( 'Banners de productos', 'zautoz' ),
-			'description' => __( 'Tipos de producto con su foto, marcas y precio. Salen de los más vendidos y cambian cada semana, o son los que escribas.', 'zautoz' ),
+			'description' => __( 'Tipos de producto o productos con su foto, marca y precio. Salen de los más vendidos y cambian cada semana, o son los que escribas.', 'zautoz' ),
 			'icon'        => 'megaphone',
 			'attributes'  => array(
-				'productos' => $text( __( 'Tipos en singular, separados por comas. Por ejemplo: radiador, filtro de aceite. Vacío: automáticos', 'zautoz' ) ),
-				'cantidad'  => $number( __( 'Cantidad', 'zautoz' ), 2 ),
+				'productos' => $text( __( 'Tipos en singular (radiador, filtro de aceite), nombres completos de productos o códigos, separados por comas. Vacío: automáticos', 'zautoz' ) ),
+				'cantidad'  => $number( __( 'Cantidad, si son automáticos', 'zautoz' ), 2 ),
 			),
 		),
 		'marcas'     => array(

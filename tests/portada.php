@@ -45,6 +45,12 @@ $ok( 'banners escritos: escapa y omite lo que no existe', substr_count( $pinta( 
 $ok( 'banners: comodines y SQL no coinciden con todo', $pinta( 'promos', array( 'productos' => "%, _, ' OR 1=1 --, {$mal}" ) ), '' );
 $desde = (float) $wpdb->get_var( "SELECT MIN(min_price) FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN {$wpdb->posts} p ON p.ID = l.product_id AND p.post_status = 'publish' WHERE p.post_title LIKE 'radiador%' AND stock_status = 'instock' AND min_price > 0" );
 $ok( 'banner: el precio es el más bajo disponible', str_contains( $pinta( 'promos', array( 'productos' => 'radiador' ) ), zautoz_plain_text( wc_price( $desde ) ) ) );
+$uno = wc_get_product( $buenos( array( 'featured' => true, 'limit' => 1 ) )[0] );
+foreach ( array( 'nombre' => mb_strtolower( $uno->get_name() ), 'código' => $uno->get_sku() ) as $por => $texto ) {
+	$html = $pinta( 'promos', array( 'productos' => $texto ) );
+	$ok( "banner de un producto por su {$por}", array( str_contains( $html, esc_url( $uno->get_permalink() ) ), str_contains( $html, 'Desde' ) ), array( true, false ) );
+}
+$ok( 'el aviso de lo que falta no sale en la tienda', str_contains( $pinta( 'promos', array( 'productos' => 'radiador, no-existe' ) ), 'No sale' ), false );
 $semanas = array_map( static fn( int $s ): array => zautoz_weekly_types( array( 'a', 'b', 'c', 'd', 'e' ), 2, $s ), array( 0, 1, 2, 53 ) );
 $ok( 'banners: rotan y dan la vuelta', $semanas, array( array( 'a', 'b' ), array( 'c', 'd' ), array( 'e', 'a' ), array( 'b', 'c' ) ) );
 $ok( 'plurales', array_map( 'zautoz_plural_type', array( 'radiador', 'filtro de aceite', 'luz', 'pastillas', 'tensión' ) ), array( 'Radiadores', 'Filtros de aceite', 'Luces', 'Pastillas', 'Tensiones' ) );
