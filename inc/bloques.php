@@ -57,6 +57,15 @@ function zautoz_register_blocks(): void {
 				'cantidad'  => $number( __( 'Cantidad', 'zautoz' ), 8 ),
 			),
 		),
+		'promos'     => array(
+			'title'       => __( 'Banners de productos', 'zautoz' ),
+			'description' => __( 'Tipos de producto con su foto, marcas y precio. Salen de los más vendidos y cambian cada semana, o son los que escribas.', 'zautoz' ),
+			'icon'        => 'megaphone',
+			'attributes'  => array(
+				'productos' => $text( __( 'Tipos en singular, separados por comas. Por ejemplo: radiador, filtro de aceite. Vacío: automáticos', 'zautoz' ) ),
+				'cantidad'  => $number( __( 'Cantidad', 'zautoz' ), 2 ),
+			),
+		),
 		'marcas'     => array(
 			'title'       => __( 'Marcas', 'zautoz' ),
 			'description' => __( 'Las marcas con más productos disponibles.', 'zautoz' ),
@@ -131,6 +140,9 @@ function zautoz_render_block( string $name, array $attributes ): string {
 		case 'productos':
 			$content = zautoz_block_products( (string) $attributes['mostrar'], (string) $attributes['categoria'], $count );
 			$class  .= ' bloque-productos--' . sanitize_html_class( (string) $attributes['mostrar'] );
+			break;
+		case 'promos':
+			$content = zautoz_block_promos( (string) $attributes['productos'], $count );
 			break;
 		case 'marcas':
 			$content = zautoz_block_brands( $count );

@@ -38,6 +38,16 @@ $ofertas = $pinta( 'productos', array( 'mostrar' => 'ofertas', 'cantidad' => 24 
 $ok( 'ofertas: solo rebajados disponibles', substr_count( $ofertas, 'class="tarjeta__pie"' ), (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN {$wpdb->posts} p ON p.ID = l.product_id AND p.post_status = 'publish' WHERE onsale = 1 AND stock_status = 'instock'" ) );
 $ok( 'sin agotados', str_contains( $ofertas . $pinta( 'productos' ), 'Agotado' ), false );
 $ok( 'ofertas se repiten aunque ya salieran', '' !== $pinta( 'productos', array( 'mostrar' => 'ofertas' ) ) );
+$promos = $pinta( 'promos' );
+$ok( 'banners automáticos', substr_count( $promos, 'class="promo__boton"' ), 2 );
+$ok( 'banners con foto y precio', array( substr_count( $promos, '<img' ), substr_count( $promos, 'promo__precio' ) ), array( 2, 2 ) );
+$ok( 'banners escritos: escapa y omite lo que no existe', substr_count( $pinta( 'promos', array( 'productos' => 'no-existe, radiador' ) ), 'promo__boton' ), 1 );
+$ok( 'banners: comodines y SQL no coinciden con todo', $pinta( 'promos', array( 'productos' => "%, _, ' OR 1=1 --, {$mal}" ) ), '' );
+$desde = (float) $wpdb->get_var( "SELECT MIN(min_price) FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN {$wpdb->posts} p ON p.ID = l.product_id AND p.post_status = 'publish' WHERE p.post_title LIKE 'radiador%' AND stock_status = 'instock' AND min_price > 0" );
+$ok( 'banner: el precio es el más bajo disponible', str_contains( $pinta( 'promos', array( 'productos' => 'radiador' ) ), zautoz_plain_text( wc_price( $desde ) ) ) );
+$semanas = array_map( static fn( int $s ): array => zautoz_weekly_types( array( 'a', 'b', 'c', 'd', 'e' ), 2, $s ), array( 0, 1, 2, 53 ) );
+$ok( 'banners: rotan y dan la vuelta', $semanas, array( array( 'a', 'b' ), array( 'c', 'd' ), array( 'e', 'a' ), array( 'b', 'c' ) ) );
+$ok( 'plurales', array_map( 'zautoz_plural_type', array( 'radiador', 'filtro de aceite', 'luz', 'pastillas', 'tensión' ) ), array( 'Radiadores', 'Filtros de aceite', 'Luces', 'Pastillas', 'Tensiones' ) );
 $ok( 'ayuda oculta sin WhatsApp', $pinta( 'ayuda' ), '' );
 add_filter( 'pre_option_zautoz_sucursal', static fn() => array( 'whatsapp' => '584240000000' ) );
 $ok( 'ayuda visible con WhatsApp', str_contains( $pinta( 'ayuda' ), 'https://wa.me/584240000000' ) );

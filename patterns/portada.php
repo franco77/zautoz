@@ -63,43 +63,7 @@ $zautoz_tienda = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permal
 
 <!-- wp:zautoz/productos {"align":"wide"} /-->
 
-<!-- wp:columns {"align":"wide","className":"promos"} -->
-<div class="wp-block-columns alignwide promos"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:media-text {"mediaPosition":"right","isStackedOnMobile":false,"className":"promo","backgroundColor":"negro","textColor":"blanco"} -->
-<div class="wp-block-media-text has-media-on-the-right promo has-blanco-color has-negro-background-color has-text-color has-background"><div class="wp-block-media-text__content"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Radiadores para tu carro', 'zautoz' ); ?></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Aveo, Optra, Spark, Civic y más.', 'zautoz' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/?s=radiador&post_type=product' ) ); ?>"><?php esc_html_e( 'Ver radiadores', 'zautoz' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div><figure class="wp-block-media-text__media"></figure></div>
-<!-- /wp:media-text --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:media-text {"mediaPosition":"right","isStackedOnMobile":false,"className":"promo","backgroundColor":"fondo"} -->
-<div class="wp-block-media-text has-media-on-the-right promo has-fondo-background-color has-background"><div class="wp-block-media-text__content"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Aceite para cada motor', 'zautoz' ); ?></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Mineral, semisintético y sintético.', 'zautoz' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/?s=aceite&post_type=product' ) ); ?>"><?php esc_html_e( 'Ver aceites', 'zautoz' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div><figure class="wp-block-media-text__media"></figure></div>
-<!-- /wp:media-text --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<!-- wp:zautoz/promos {"align":"wide"} /-->
 
 <!-- wp:zautoz/productos {"titulo":"<?php esc_html_e( 'Ofertas', 'zautoz' ); ?>","mostrar":"ofertas","cantidad":6,"align":"wide"} /-->
 

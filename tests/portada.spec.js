@@ -8,8 +8,9 @@ for ( const ancho of [ 320, 800, 1400 ] ) {
 		expect( await page.locator( '.categoria' ).count() ).toBeGreaterThan( 2 );
 		await expect( page.locator( '.bloque-productos' ) ).toHaveCount( 3 );
 		await expect( page.locator( '.marcas a' ) ).toHaveCount( 12 );
+		await expect( page.locator( '.promo' ) ).toHaveCount( 2 );
 		// Nada se corta dentro de su caja.
-		const cortes = await page.evaluate( () => [ ...document.querySelectorAll( '.portada :is(h1, h2, .categoria strong, .wp-block-button__link, .medidas a, .marcas a)' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle( e ).display !== 'inline' ).map( ( e ) => e.textContent ) );
+		const cortes = await page.evaluate( () => [ ...document.querySelectorAll( '.portada :is(h1, h2, .categoria strong, .wp-block-button__link, .medidas a, .marcas a, .promo__boton)' ) ].filter( ( e ) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle( e ).display !== 'inline' ).map( ( e ) => e.textContent ) );
 		expect( cortes ).toEqual( [] );
 	} );
 }
