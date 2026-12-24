@@ -58,6 +58,14 @@ $ok( 'ayuda oculta sin WhatsApp', $pinta( 'ayuda' ), '' );
 add_filter( 'pre_option_zautoz_sucursal', static fn() => array( 'whatsapp' => '584240000000' ) );
 $ok( 'ayuda visible con WhatsApp', str_contains( $pinta( 'ayuda' ), 'https://wa.me/584240000000' ) );
 
+$marcas = $pinta( 'marcas' );
+$mayor  = zautoz_common_brands()[0];
+$ok( 'marcas: dice cuántos productos disponibles hay', str_contains( $marcas, ">{$mayor['nombre']}</strong><span>" . number_format_i18n( (int) $mayor['total'] ) . ' productos' ) );
+$foto = (int) wc_get_product( $fijos[0] )->get_image_id();
+$logo = static fn( $valor, $id, $clave ) => 'thumbnail_id' === $clave && (int) $mayor['id'] === (int) $id ? $foto : $valor;
+add_filter( 'get_term_metadata', $logo, 10, 3 );
+$ok( 'marcas: con logo, sale el logo con su nombre', (bool) preg_match( '/<img[^>]*alt="' . preg_quote( $mayor['nombre'], '/' ) . '"/', $pinta( 'marcas' ) ) );
+remove_filter( 'get_term_metadata', $logo, 10 );
 $pinta( 'marcas' );
 $pinta( 'medidas' );
 $antes = $wpdb->num_queries;

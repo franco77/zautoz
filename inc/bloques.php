@@ -68,7 +68,7 @@ function zautoz_register_blocks(): void {
 		),
 		'marcas'     => array(
 			'title'       => __( 'Marcas', 'zautoz' ),
-			'description' => __( 'Las marcas con más productos disponibles.', 'zautoz' ),
+			'description' => __( 'Las marcas con más productos disponibles. El logo se pone en Productos > Marcas.', 'zautoz' ),
 			'icon'        => 'awards',
 			'attributes'  => array(
 				'titulo'   => $text( __( 'Título', 'zautoz' ), __( 'Marcas que trabajamos', 'zautoz' ) ),
@@ -458,20 +458,52 @@ function zautoz_products_list( array $ids, string $name ): string {
 }
 
 /**
- * Marcas con más productos disponibles, por orden alfabético.
+ * Marcas con más productos disponibles, por orden alfabético. Con logo, si la marca lo tiene en WooCommerce.
  *
  * @param int $count Cantidad.
  */
 function zautoz_block_brands( int $count ): string {
-	$brands = array_slice( zautoz_cached( 'marcas', 'zautoz_common_brands' ), 0, $count );
-	$html   = '';
+	$brands = array_slice( zautoz_cached( 'marcas_total', 'zautoz_common_brands' ), 0, $count );
+	if ( ! $brands ) {
+		return '';
+	}
 
+	// Carga las marcas y sus logos en una sola vez.
+	get_terms(
+		array(
+			'taxonomy' => 'product_brand',
+			'include'  => array_map( 'absint', array_column( $brands, 'id' ) ),
+		)
+	);
+	$logos = array();
+	foreach ( $brands as $brand ) {
+		$logos[ $brand['id'] ] = (int) get_term_meta( (int) $brand['id'], 'thumbnail_id', true );
+	}
+	_prime_post_caches( array_filter( $logos ), false );
+
+	$html = '';
 	usort( $brands, static fn( array $a, array $b ): int => strcasecmp( $a['nombre'], $b['nombre'] ) );
 	foreach ( $brands as $brand ) {
 		$url = get_term_link( (int) $brand['id'], 'product_brand' );
-		if ( is_string( $url ) ) {
-			$html .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $brand['nombre'] ) . '</a></li>';
+		if ( ! is_string( $url ) ) {
+			continue;
 		}
+
+		$name = zautoz_plain_text( $brand['nombre'] );
+		$logo = $logos[ $brand['id'] ] ? wp_get_attachment_image(
+			$logos[ $brand['id'] ],
+			'medium',
+			false,
+			array(
+				'alt'     => $name,
+				'sizes'   => '10rem',
+				'loading' => 'lazy',
+			)
+		) : '';
+		// El nombre se ajusta al ancho de la casilla según sus letras.
+		$html .= '<li><a href="' . esc_url( $url ) . '">' . ( $logo ? $logo : '<strong style="--letras:' . max( 1, mb_strlen( $name ) ) . '">' . esc_html( $name ) . '</strong>' );
+		/* translators: %s: cantidad de productos disponibles. */
+		$html .= '<span>' . esc_html( sprintf( _n( '%s producto', '%s productos', (int) $brand['total'], 'zautoz' ), number_format_i18n( (int) $brand['total'] ) ) ) . '</span></a></li>';
 	}
 
 	return '' === $html ? '' : '<ul class="marcas">' . $html . '</ul>';
@@ -480,21 +512,21 @@ function zautoz_block_brands( int $count ): string {
 /**
  * Marcas ordenadas por cantidad de productos disponibles.
  *
- * @return array<int, array{id: string, nombre: string}>
+ * @return array<int, array{id: string, nombre: string, total: string}>
  */
 function zautoz_common_brands(): array {
 	global $wpdb;
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Una sola lectura; el resultado se guarda en zautoz_cached().
 	return (array) $wpdb->get_results(
-		"SELECT terminos.term_id AS id, terminos.name AS nombre
+		"SELECT terminos.term_id AS id, terminos.name AS nombre, COUNT( DISTINCT productos.ID ) AS total
 		FROM {$wpdb->terms} AS terminos
 		INNER JOIN {$wpdb->term_taxonomy} AS taxonomias ON taxonomias.term_id = terminos.term_id AND taxonomias.taxonomy = 'product_brand'
 		INNER JOIN {$wpdb->term_relationships} AS relaciones ON relaciones.term_taxonomy_id = taxonomias.term_taxonomy_id
 		INNER JOIN {$wpdb->posts} AS productos ON productos.ID = relaciones.object_id AND productos.post_type = 'product' AND productos.post_status = 'publish'
 		INNER JOIN {$wpdb->prefix}wc_product_meta_lookup AS datos ON datos.product_id = productos.ID AND datos.stock_status = 'instock'
 		GROUP BY terminos.term_id, terminos.name
-		ORDER BY COUNT( DISTINCT productos.ID ) DESC
+		ORDER BY total DESC
 		LIMIT 24",
 		ARRAY_A
 	);

@@ -70,12 +70,20 @@
 .bloque-productos--ofertas .product > button { display: none; }
 
 /* Marcas */
-.marcas { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--60); }
-.marcas a { display: block; padding-block: var(--wp--preset--spacing--10); color: var(--wp--preset--color--gris); font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem); font-weight: 750; font-stretch: 118%; letter-spacing: -0.02em; text-decoration: none; }
-.marcas a:hover { color: var(--wp--preset--color--negro); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.marcas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 1px 1px 0 !important; }
+.marcas li { margin: 0 -1px -1px 0; border: 1px solid var(--wp--preset--color--linea); container-type: inline-size; }
+.marcas a { display: grid; grid-template-rows: 1fr auto; place-items: center; height: 9rem; padding: var(--wp--preset--spacing--40) 8cqi; color: var(--wp--preset--color--tinta); text-align: center; text-decoration: none; }
+.marcas strong { font-size: clamp(0.85rem, 86cqi / var(--letras), 1.55rem); font-weight: 800; font-stretch: 120%; line-height: 1; letter-spacing: -0.03em; }
+.marcas img { width: auto; max-width: 100%; height: 4rem; object-fit: contain; mix-blend-mode: multiply; }
+.marcas span { color: var(--wp--preset--color--gris); font-size: var(--wp--preset--font-size--chico); }
+.marcas a:hover { background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.marcas a:hover span { color: inherit; }
+.marcas a:has(img):hover { background: var(--wp--preset--color--fondo); color: inherit; }
+.marcas a:focus-visible { position: relative; outline-offset: -3px; }
 .wp-block-zautoz-ayuda .ayuda { margin-top: 0; }
 
 @media (max-width: 64rem) {
+	.marcas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	.bloque-productos--ofertas .rejilla.rejilla.products { grid-template-columns: minmax(0, 1fr); }
 	.wp-block-columns.beneficios:not(.is-not-stacked-on-mobile) { display: grid; grid-template-columns: 1fr 1fr; }
 }
@@ -91,6 +99,8 @@
 	.categorias li:first-child .categoria { min-height: 11rem; }
 	.categoria strong { font-size: 1.05rem; overflow-wrap: anywhere; }
 	.categorias li:not(:first-child) img { align-self: end; width: 6.5rem; }
+	.marcas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.marcas a { height: 6.5rem; padding-block: var(--wp--preset--spacing--30); }
 	.promo { grid-template-columns: 1.35fr 1fr; min-height: 12rem; }
 	.promo__texto { padding: var(--wp--preset--spacing--40); }
 	.promo h2 { font-size: var(--wp--preset--font-size--medio); }
