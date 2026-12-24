@@ -12,7 +12,10 @@ require_once get_theme_file_path( 'inc/assets.php' );
 require_once get_theme_file_path( 'inc/color.php' );
 require_once get_theme_file_path( 'inc/sucursal.php' );
 require_once get_theme_file_path( 'inc/customizer.php' );
+require_once get_theme_file_path( 'inc/iconos.php' );
+require_once get_theme_file_path( 'inc/navegacion.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once get_theme_file_path( 'inc/woocommerce.php' );
+	require_once get_theme_file_path( 'inc/busqueda.php' );
 }

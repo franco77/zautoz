@@ -33,7 +33,7 @@ function zautoz_setup(): void {
 	register_nav_menus(
 		array(
 			'primary' => __( 'Menú principal', 'zautoz' ),
-			'footer'  => __( 'Menú del pie', 'zautoz' ),
+			'footer'  => __( 'Pie: Comprar', 'zautoz' ),
 		)
 	);
 }

@@ -1,13 +1,13 @@
 <?php
 /**
- * Encabezado. Versión básica: el buscador y los accesos llegan en la fase 3.
+ * Encabezado.
  *
  * @package Zautoz
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$zautoz_nombre = zautoz_sucursal( 'nombre' );
+$zautoz_tienda = class_exists( 'WooCommerce' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -21,31 +21,18 @@ $zautoz_nombre = zautoz_sucursal( 'nombre' );
 <a class="saltar" href="#contenido"><?php esc_html_e( 'Ir al contenido', 'zautoz' ); ?></a>
 <header class="cabecera">
 	<div class="marco cabecera__marco">
-		<?php if ( has_custom_logo() ) : ?>
-			<div class="placa"><?php the_custom_logo(); ?></div>
-		<?php else : ?>
-			<a class="cabecera__nombre" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+		<?php zautoz_logo(); ?>
+		<?php if ( $zautoz_tienda ) : ?>
+			<?php echo zautoz_search_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
+			<div class="accesos">
+				<a class="acceso" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php esc_attr_e( 'Mi cuenta', 'zautoz' ); ?>">
+					<?php zautoz_icon( 'cuenta' ); ?>
+					<span class="acceso__texto"><?php esc_html_e( 'Mi cuenta', 'zautoz' ); ?></span>
+				</a>
+				<?php echo zautoz_cart_link( 'cabecera' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
+			</div>
 		<?php endif; ?>
-		<?php if ( has_nav_menu( 'primary' ) ) : ?>
-			<nav class="menu" aria-label="<?php esc_attr_e( 'Principal', 'zautoz' ); ?>">
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => false,
-						'depth'          => 1,
-					)
-				);
-				?>
-			</nav>
-		<?php endif; ?>
-		<?php if ( '' !== $zautoz_nombre ) : ?>
-			<p class="sucursal">
-				<?php
-				/* translators: %s: nombre de la sucursal. */
-				echo esc_html( sprintf( __( 'Sucursal %s', 'zautoz' ), $zautoz_nombre ) );
-				?>
-			</p>
-		<?php endif; ?>
+		<nav class="menu" aria-label="<?php esc_attr_e( 'Principal', 'zautoz' ); ?>"><?php zautoz_menu( 'primary' ); ?></nav>
+		<?php zautoz_branch_label(); ?>
 	</div>
 </header>

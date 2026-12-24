@@ -33,6 +33,8 @@ button, input, select, textarea { font: inherit; }
 }
 .saltar:focus { left: 1rem; top: 1rem; }
 
+.icono { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Encabezado */
 .cabecera {
 	background: var(--wp--preset--color--negro);
@@ -40,21 +42,140 @@ button, input, select, textarea { font: inherit; }
 	border-bottom: 4px solid var(--wp--preset--color--acento);
 }
 .cabecera a { color: inherit; text-decoration: none; }
-.cabecera__marco { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--wp--preset--spacing--60); }
-.cabecera__nombre { padding-block: var(--wp--preset--spacing--50); font-size: var(--wp--preset--font-size--medio); font-weight: 750; font-stretch: 112%; }
-.placa { padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); background: var(--wp--preset--color--blanco); }
+.cabecera__marco {
+	display: grid;
+	grid-template: "logo buscador accesos" auto "logo menu sucursal" auto / auto minmax(0, 1fr) auto;
+	column-gap: var(--wp--preset--spacing--60);
+	align-items: center;
+}
+.cabecera .placa, .cabecera .nombre-tienda { grid-area: logo; }
+.nombre-tienda { font-size: var(--wp--preset--font-size--medio); font-weight: 750; font-stretch: 112%; }
+.placa { display: grid; place-items: center; align-self: stretch; padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); background: var(--wp--preset--color--blanco); }
 .placa img { display: block; width: auto; max-width: 11.5rem; max-height: 5.5rem; }
+
+.buscador { position: relative; display: flex; }
+.cabecera .buscador { grid-area: buscador; margin-top: var(--wp--preset--spacing--40); }
+.buscador [type="search"] {
+	flex: 1;
+	min-width: 0;
+	height: 3rem;
+	padding-inline: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--custom--borde-campo);
+	border-right: 0;
+	border-radius: var(--wp--custom--radio) 0 0 var(--wp--custom--radio);
+	background: var(--wp--preset--color--blanco);
+	color: var(--wp--preset--color--negro);
+	appearance: none;
+}
+.buscador [type="search"]::placeholder { color: var(--wp--preset--color--gris); opacity: 1; }
+.cabecera .buscador [type="search"] { border-color: transparent; }
+.cabecera .buscador [type="search"]:focus-visible { outline-color: var(--wp--preset--color--naranja); outline-offset: 0; }
+.buscador button {
+	display: grid;
+	place-items: center;
+	width: 3.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0 var(--wp--custom--radio) var(--wp--custom--radio) 0;
+	background: var(--wp--preset--color--naranja);
+	color: var(--wp--preset--color--negro);
+	cursor: pointer;
+}
+.buscador button:hover { background: var(--wp--custom--naranja-activo); }
+
+.sugerencias {
+	position: absolute;
+	inset: calc(100% + 0.25rem) 0 auto;
+	z-index: 50;
+	max-height: min(32rem, 65vh);
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+	background: var(--wp--preset--color--blanco);
+	color: var(--wp--preset--color--tinta);
+	border: 1px solid var(--wp--preset--color--linea);
+	border-radius: var(--wp--custom--radio);
+	box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.25);
+}
+.sugerencia + .sugerencia { border-top: 1px solid var(--wp--preset--color--linea); }
+.sugerencia__enlace { display: flex; align-items: center; gap: var(--wp--preset--spacing--30); min-height: 2.75rem; padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30); color: inherit; text-decoration: none; }
+.sugerencia__enlace:hover, .sugerencia[aria-selected="true"] { background: var(--wp--preset--color--fondo); }
+.sugerencia[aria-selected="true"] { box-shadow: inset 4px 0 var(--wp--preset--color--negro); }
+.sugerencia__foto { flex: none; width: 3rem; height: 3rem; background: var(--wp--preset--color--fondo); }
+.sugerencia__foto img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.sugerencia__datos { flex: 1; min-width: 0; line-height: 1.3; }
+.sugerencia__nombre { display: block; font-size: 0.95rem; }
+.sugerencia__codigo { color: var(--wp--preset--color--gris); font-size: var(--wp--preset--font-size--chico); }
+.sugerencia__precio { font-weight: 750; white-space: nowrap; }
+.sugerencia__todos { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.accesos { grid-area: accesos; display: flex; gap: var(--wp--preset--spacing--20); margin-top: var(--wp--preset--spacing--40); }
+.acceso { display: flex; align-items: center; gap: var(--wp--preset--spacing--20); min-height: 2.75rem; padding-inline: var(--wp--preset--spacing--20); font-size: 0.95rem; font-weight: 600; }
+.accesos .acceso:hover .acceso__texto { text-decoration: underline; text-underline-offset: 0.3em; }
+.acceso__cuenta { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding-inline: 0.3rem; border-radius: 1rem; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); font-size: 0.78rem; font-weight: 750; }
+
+.menu { grid-area: menu; }
 .menu ul { display: flex; flex-wrap: wrap; gap: 0 var(--wp--preset--spacing--50); margin: 0; padding: 0; list-style: none; }
-.menu a { display: block; padding-block: var(--wp--preset--spacing--30); font-weight: 550; }
+.menu a { display: block; padding-block: var(--wp--preset--spacing--30); font-size: 0.95rem; font-weight: 550; }
 .menu a:hover, .menu [aria-current="page"] { box-shadow: inset 0 -3px var(--wp--preset--color--acento); }
-.sucursal { display: flex; align-items: center; gap: var(--wp--preset--spacing--20); margin: 0 0 0 auto; font-size: 0.9rem; }
-.sucursal::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--wp--preset--color--acento); }
+.sucursal { display: flex; align-items: center; gap: var(--wp--preset--spacing--20); margin: 0; font-size: 0.9rem; }
+.cabecera .sucursal { grid-area: sucursal; justify-self: end; }
+.sucursal::before { content: ""; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--wp--preset--color--acento); }
 
 /* Pie */
-.pie { padding-block: var(--wp--preset--spacing--70); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
-.pie__marco { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--80); }
-.pie h2 { margin: 0 0 var(--wp--preset--spacing--30); font-size: 1rem; }
+.pie { padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--50); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.pie__columnas { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--60); }
+.pie__columnas > * { flex: 1 1 9rem; }
+.pie__columnas > .pie__marca { flex-grow: 1.5; }
+.pie h2 { margin: 0 0 var(--wp--preset--spacing--30); font-size: 1rem; letter-spacing: 0; }
 .pie ul { margin: 0; padding: 0; list-style: none; }
-.pie li { padding-block: var(--wp--preset--spacing--10); }
-.pie a { color: inherit; text-underline-offset: 0.2em; }
-.pie__firma { flex-basis: 100%; margin: 0; font-size: var(--wp--preset--font-size--chico); }
+.pie li { padding-block: 0.3rem; }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.pie .placa { width: fit-content; margin-bottom: var(--wp--preset--spacing--40); border-bottom: 4px solid var(--wp--preset--color--acento); }
+.pie .placa img { max-width: 9rem; }
+.pie__firma { margin: var(--wp--preset--spacing--60) 0 0; padding-top: var(--wp--preset--spacing--40); border-top: 1px solid #3a3d40; color: #b9bec3; font-size: var(--wp--preset--font-size--chico); }
+
+/* Panel y barra del móvil */
+.barra-movil { display: none; }
+.panel-menu { inset: 0 0 0 auto; width: min(24rem, 100%); height: 100dvh; max-height: none; margin: 0; padding: var(--wp--preset--spacing--50); border: 0; background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--tinta); overflow-y: auto; }
+.panel-menu::backdrop { background: rgb(0 0 0 / 0.6); }
+.panel-menu__titulo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--wp--preset--spacing--40); }
+.panel-menu h2 { margin: 0; }
+.panel-menu button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.panel-menu ul { margin: 0; padding: 0; list-style: none; }
+.panel-menu a { display: block; padding-block: var(--wp--preset--spacing--40); border-bottom: 1px solid var(--wp--preset--color--linea); color: inherit; font-size: 1.1rem; font-weight: 600; text-decoration: none; }
+.panel-menu .sub-menu a { padding: var(--wp--preset--spacing--30) 0 var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); font-size: 1rem; font-weight: 400; }
+
+@media (max-width: 64rem) {
+	.cabecera__marco { column-gap: var(--wp--preset--spacing--40); }
+	.placa img { max-width: 9rem; }
+	.accesos .acceso__texto { display: none; }
+}
+
+@media (max-width: 48rem) {
+	body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+	.cabecera__marco { width: 100%; grid-template: "logo sucursal" auto "buscador buscador" auto / auto 1fr; column-gap: 0; }
+	.cabecera .placa { padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30); }
+	.cabecera .placa img { max-width: 7.5rem; max-height: 3.75rem; }
+	.cabecera .nombre-tienda { padding: var(--wp--preset--spacing--40); }
+	.cabecera .sucursal { margin-right: var(--wp--preset--spacing--40); }
+	.cabecera .buscador { margin: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); }
+	.cabecera .menu, .accesos { display: none; }
+	.pie__columnas > .pie__marca { flex-basis: 100%; }
+	.barra-movil {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 40;
+		display: grid;
+		grid-auto-columns: 1fr;
+		grid-auto-flow: column;
+		padding-bottom: env(safe-area-inset-bottom);
+		background: var(--wp--preset--color--negro);
+		color: var(--wp--preset--color--blanco);
+	}
+	.barra-movil .acceso { position: relative; flex-direction: column; justify-content: center; gap: 1px; min-height: 3.75rem; padding: 0; border: 0; background: none; color: inherit; font-size: 0.78rem; text-decoration: none; cursor: pointer; }
+	.barra-movil .acceso__cuenta { position: absolute; top: 0.3rem; left: calc(50% + 0.4rem); }
+	.barra-movil :focus-visible { outline-color: var(--wp--preset--color--blanco); outline-offset: -3px; }
+}
