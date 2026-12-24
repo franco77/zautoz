@@ -13,7 +13,7 @@
 			"customDuotone": false,
 			"palette": [
 				{ "slug": "naranja", "name": "Naranja, solo para comprar", "color": "#f47b20" },
-				{ "slug": "negro", "name": "Negro", "color": "#000000" },
+				{ "slug": "negro", "name": "Negro", "color": "#16181a" },
 				{ "slug": "tinta", "name": "Tinta", "color": "#1b1d1f" },
 				{ "slug": "gris", "name": "Gris", "color": "#5a6067" },
 				{ "slug": "linea", "name": "Línea", "color": "#d6dade" },

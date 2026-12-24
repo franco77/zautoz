@@ -33,10 +33,12 @@ $parte   = static function ( string $archivo ): string {
 	return ob_get_clean();
 };
 
+$negro = array_column( wp_get_global_settings( array( 'color', 'palette', 'theme' ) ), 'color', 'slug' )['negro'];
+$fondo = zautoz_luminance( array_map( 'hexdec', str_split( substr( $negro, 1 ), 2 ) ) );
 foreach ( array( '#000000', '#0000ff', '#123', '#7a0000', '#19b5a5', '#ffffff', 'rojo', '' ) as $color ) {
 	$final = $con( array( 'acento' => $color ), static fn() => zautoz_sucursal( 'acento' ) );
 	$rgb   = array_map( 'hexdec', str_split( substr( $final, 1 ), 2 ) );
-	$probar( "acento '{$color}' queda {$final}, visible sobre negro", ( zautoz_luminance( $rgb ) + 0.05 ) / 0.05 >= 3 );
+	$probar( "acento '{$color}' queda {$final}, visible sobre negro", ( zautoz_luminance( $rgb ) + 0.05 ) / ( $fondo + 0.05 ) >= 3 );
 }
 $probar( 'un color visible no se altera', '#a78bfa' === $con( array( 'acento' => '#a78bfa' ), static fn() => zautoz_sucursal( 'acento' ) ) );
 $probar( 'el acento llega a la hoja de estilos', str_contains( $con( array( 'acento' => '#a78bfa' ), 'wp_get_global_stylesheet' ), '--wp--preset--color--acento: #a78bfa' ) );

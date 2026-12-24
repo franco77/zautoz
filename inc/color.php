@@ -25,15 +25,15 @@ function zautoz_luminance( array $rgb ): float {
 }
 
 /**
- * Aclara un color hasta que se distinga sobre negro (contraste de 3:1 o más).
+ * Aclara un color hasta que se distinga sobre el negro del tema, #16181a (contraste de 3:1 o más).
  *
  * @param string $hex Color #rrggbb ya saneado.
  */
 function zautoz_visible_on_black( string $hex ): string {
 	$rgb = array_map( 'hexdec', str_split( ltrim( $hex, '#' ), 2 ) );
 
-	// El contraste con negro es (L + 0,05) / 0,05, así que 3:1 equivale a L >= 0,1.
-	while ( zautoz_luminance( $rgb ) < 0.1 ) {
+	// Contraste: (L + 0,05) / (0,009 + 0,05), donde 0,009 es la luminancia de #16181a. 3:1 equivale a L >= 0,1275.
+	while ( zautoz_luminance( $rgb ) < 0.1275 ) {
 		$rgb = array_map( static fn( int $channel ): int => (int) ceil( $channel + ( 255 - $channel ) * 0.08 ), $rgb );
 	}
 
