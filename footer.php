@@ -7,6 +7,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Al pagar no hay pie ni barra: nada distrae del formulario.
+if ( class_exists( 'WooCommerce' ) && zautoz_is_paying() ) {
+	wp_footer();
+	echo '</body></html>';
+	return;
+}
+
 $zautoz_telefonos = array_filter( array( zautoz_sucursal( 'telefono' ), zautoz_sucursal( 'telefono_2' ) ) );
 $zautoz_textos    = array_filter( array( zautoz_sucursal( 'horario' ), zautoz_sucursal( 'direccion' ) ) );
 $zautoz_whatsapp  = zautoz_whatsapp_url();

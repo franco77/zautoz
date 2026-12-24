@@ -64,8 +64,9 @@ function zautoz_card_photo(): void {
  * Imprime la foto, o la medida y el tipo de repuesto si no la tiene.
  *
  * @param WC_Product $product Producto.
+ * @param string     $sizes   Ancho con el que se ve la foto.
  */
-function zautoz_product_photo( WC_Product $product ): void {
+function zautoz_product_photo( WC_Product $product, string $sizes = '(max-width: 48rem) 50vw, 19rem' ): void {
 	$title = $product->get_name();
 
 	if ( $product->get_image_id() && wp_attachment_is_image( (int) $product->get_image_id() ) ) {
@@ -74,7 +75,7 @@ function zautoz_product_photo( WC_Product $product ): void {
 				'woocommerce_thumbnail',
 				array(
 					'alt'   => zautoz_soften( $title ),
-					'sizes' => '(max-width: 48rem) 50vw, 19rem',
+					'sizes' => $sizes,
 				)
 			)
 		);

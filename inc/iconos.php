@@ -33,6 +33,7 @@ function zautoz_icon( string $name ): void {
 		'radiador' => '<path d="M4 6h16v12H4zM8 6v12M12 6v12M16 6v12M7 3.500V6M17 18v2.500"/>',
 		'spray'    => '<path d="M8 10h8v10.500H8zM9.500 10V7h5v3M11 7V4.500h2V7M17 4v.01M19.500 3v.01M19.500 5.500v.01M8 14h8"/>',
 		'tienda'   => '<path d="M4 10v10h16V10M3 9l2-5h14l2 5c0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0C7.500 12 3 12 3 9Z"/>',
+		'volver'   => '<path d="M20 12H4M10 6l-6 6 6 6"/>',
 		'tuerca'   => '<path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9Z"/><circle cx="12" cy="12" r="3.500"/>',
 	);
 

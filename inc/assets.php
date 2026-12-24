@@ -22,7 +22,9 @@ function zautoz_enqueue_styles(): void {
 		return;
 	}
 
-	if ( is_cart() || is_checkout() || is_account_page() ) {
+	if ( is_checkout() ) {
+		zautoz_enqueue_style( 'pago', array( 'zautoz-base' ) );
+	} elseif ( is_cart() || is_account_page() ) {
 		zautoz_enqueue_style( 'tienda', array( 'zautoz-base' ) );
 	}
 
