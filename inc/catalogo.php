@@ -90,28 +90,85 @@ function zautoz_catalog_end(): void {
 }
 
 /**
- * Franja de ayuda, o nada si la sucursal no tiene WhatsApp.
+ * Banner de ayuda con las formas de contacto que la sucursal tenga: WhatsApp o teléfono, y el formulario.
+ *
+ * @param string $title Título, o vacío para el de siempre.
+ * @param string $text  Texto, o vacío para el de siempre.
  */
-function zautoz_help_section(): string {
-	if ( '' === zautoz_whatsapp_url() ) {
+function zautoz_help_section( string $title = '', string $text = '' ): string {
+	$phone   = zautoz_sucursal( 'telefono' );
+	$page    = zautoz_contact_page();
+	$actions = array();
+
+	if ( '' !== zautoz_whatsapp_url() ) {
+		$actions[] = array( 'chat', zautoz_whatsapp_url( zautoz_help_message() ), __( 'Escríbenos por WhatsApp', 'zautoz' ) );
+	} elseif ( '' !== $phone ) {
+		/* translators: %s: teléfono. */
+		$actions[] = array( 'telefono', zautoz_phone_url( $phone ), sprintf( __( 'Llamar al %s', 'zautoz' ), $phone ) );
+	}
+	if ( $page ) {
+		$actions[] = array( 'sobre', (string) get_permalink( $page ), __( 'Formulario de contacto', 'zautoz' ) );
+	}
+	if ( ! $actions ) {
 		return '';
 	}
 
 	ob_start();
-	echo '<section class="ayuda"><div><h2>' . esc_html__( '¿No encuentras tu repuesto?', 'zautoz' ) . '</h2><p>' . esc_html__( 'Escríbenos el nombre, la medida o el código y te decimos si lo tenemos.', 'zautoz' ) . '</p></div>';
-	zautoz_help_button();
-	echo '</section>';
+	echo '<section class="ayuda"><div class="ayuda__huella" aria-hidden="true"></div><div class="ayuda__texto"><h2>' . esc_html( '' !== $title ? $title : zautoz_help_texts()['titulo'] ) . '</h2>';
+	echo '<p>' . esc_html( '' !== $text ? $text : zautoz_help_texts()['texto'] ) . '</p></div><div class="ayuda__acciones">';
+	foreach ( $actions as $index => list( $icon, $url, $label ) ) {
+		echo '<a class="boton ' . ( $index ? 'boton--contorno' : 'boton--blanco' ) . '" href="' . esc_url( $url ) . '">';
+		zautoz_icon( $icon );
+		echo esc_html( $label ) . '</a>';
+	}
+	echo '</div></section>';
 
 	return (string) ob_get_clean();
 }
 
 /**
- * Botón de WhatsApp. Si hay una búsqueda, la incluye en el mensaje.
+ * Textos del banner de ayuda si la tienda no escribe otros.
+ *
+ * @return array{titulo: string, texto: string}
+ */
+function zautoz_help_texts(): array {
+	return array(
+		'titulo' => __( '¿No encuentras el repuesto que buscas?', 'zautoz' ),
+		'texto'  => __( 'Escríbenos con la marca, el modelo y el año de tu vehículo, o el código de la pieza. Te decimos si lo tenemos o te lo conseguimos.', 'zautoz' ),
+	);
+}
+
+/**
+ * Página publicada que usa la plantilla Contacto, o cero.
+ */
+function zautoz_contact_page(): int {
+	$pages = get_posts(
+		array(
+			'post_type'   => 'page',
+			'post_status' => 'publish',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+			'meta_key'    => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Pocas páginas.
+			'meta_value'  => 'page-contacto.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		)
+	);
+
+	return $pages ? (int) $pages[0] : 0;
+}
+
+/**
+ * Mensaje inicial de WhatsApp. Si hay una búsqueda, la incluye.
+ */
+function zautoz_help_message(): string {
+	/* translators: %s: texto buscado. */
+	return is_search() ? sprintf( __( 'Hola, estoy buscando: %s', 'zautoz' ), get_search_query( false ) ) : __( 'Hola, estoy buscando un repuesto:', 'zautoz' );
+}
+
+/**
+ * Botón de WhatsApp para un listado sin resultados.
  */
 function zautoz_help_button(): void {
-	/* translators: %s: texto buscado. */
-	$message = is_search() ? sprintf( __( 'Hola, estoy buscando: %s', 'zautoz' ), get_search_query( false ) ) : __( 'Hola, estoy buscando un repuesto:', 'zautoz' );
-	$url     = zautoz_whatsapp_url( $message );
+	$url = zautoz_whatsapp_url( zautoz_help_message() );
 
 	if ( '' !== $url ) {
 		echo '<a class="boton boton--borde" href="' . esc_url( $url ) . '">' . esc_html__( 'Consultar por WhatsApp', 'zautoz' ) . '</a>';

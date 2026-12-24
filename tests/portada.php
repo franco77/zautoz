@@ -54,7 +54,15 @@ $ok( 'el aviso de lo que falta no sale en la tienda', str_contains( $pinta( 'pro
 $semanas = array_map( static fn( int $s ): array => zautoz_weekly_types( array( 'a', 'b', 'c', 'd', 'e' ), 2, $s ), array( 0, 1, 2, 53 ) );
 $ok( 'banners: rotan y dan la vuelta', $semanas, array( array( 'a', 'b' ), array( 'c', 'd' ), array( 'e', 'a' ), array( 'b', 'c' ) ) );
 $ok( 'plurales', array_map( 'zautoz_plural_type', array( 'radiador', 'filtro de aceite', 'luz', 'pastillas', 'tensión' ) ), array( 'Radiadores', 'Filtros de aceite', 'Luces', 'Pastillas', 'Tensiones' ) );
-$ok( 'ayuda oculta sin WhatsApp', $pinta( 'ayuda' ), '' );
+$sin_datos = static fn() => array();
+add_filter( 'pre_option_zautoz_sucursal', $sin_datos );
+$ok( 'ayuda sin teléfono ni WhatsApp: solo el formulario', array( substr_count( $pinta( 'ayuda' ), 'class="boton ' ), str_contains( $pinta( 'ayuda' ), (string) get_permalink( zautoz_contact_page() ) ) ), array( 1, true ) );
+remove_filter( 'pre_option_zautoz_sucursal', $sin_datos );
+$solo_tel = static fn() => array( 'telefono' => '0424-0000000' );
+add_filter( 'pre_option_zautoz_sucursal', $solo_tel );
+$ok( 'ayuda sin WhatsApp: llamar', str_contains( $pinta( 'ayuda' ), 'tel:04240000000' ) );
+remove_filter( 'pre_option_zautoz_sucursal', $solo_tel );
+$ok( 'ayuda: textos propios, escapados', array( str_contains( $pinta( 'ayuda', array( 'pregunta' => 'Hola', 'texto' => $mal ) ), '<h2>Hola</h2>' ), str_contains( $pinta( 'ayuda', array( 'texto' => $mal ) ), '<script>' ) ), array( true, false ) );
 add_filter( 'pre_option_zautoz_sucursal', static fn() => array( 'whatsapp' => '584240000000' ) );
 $ok( 'ayuda visible con WhatsApp', str_contains( $pinta( 'ayuda' ), 'https://wa.me/584240000000' ) );
 

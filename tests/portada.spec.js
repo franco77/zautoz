@@ -53,3 +53,25 @@ test( 'portada: la foto principal va primero y nada se mueve al cargar', async (
 	await expect( page.locator( '.slide img' ).first() ).toHaveAttribute( 'fetchpriority', 'high' );
 	expect( medida.cls ).toBeLessThan( 0.1 );
 } );
+
+for ( const ancho of [ 320, 800, 1100, 1400 ] ) {
+	test( `banner de ayuda a ${ ancho }px: la huella no pisa el texto`, async ( { browser } ) => {
+		const page = await browser.newPage( { viewport: { width: ancho, height: 900 }, reducedMotion: 'reduce' } );
+		await page.goto( '/' );
+		const banner = page.locator( '.ayuda' );
+		await expect( banner.getByRole( 'link', { name: 'Formulario de contacto' } ) ).toHaveAttribute( 'href', /contactanos/ );
+		// Distancia de las esquinas del texto al eje de la huella girada.
+		const libre = await banner.evaluate( ( e ) => {
+			const h = e.querySelector( '.ayuda__huella' );
+			const caja = h.getBoundingClientRect();
+			const [ x0, y0 ] = [ caja.left + caja.width / 2, caja.top + caja.height / 2 ];
+			const m = new DOMMatrix( getComputedStyle( h ).transform );
+			return Math.min( ...[ ...e.querySelectorAll( 'h2, p, a' ) ].flatMap( ( n ) => {
+				const r = n.getBoundingClientRect();
+				return [ [ r.left, r.top ], [ r.left, r.bottom ], [ r.right, r.top ] ].map( ( [ x, y ] ) => Math.abs( ( x - x0 ) * m.a + ( y - y0 ) * m.b ) - h.offsetWidth / 2 );
+			} ) );
+		} );
+		expect( libre ).toBeGreaterThan( 0 );
+		await page.close();
+	} );
+}

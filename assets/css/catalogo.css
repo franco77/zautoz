@@ -103,8 +103,36 @@
 .vacio { padding: var(--wp--preset--spacing--70) var(--wp--preset--spacing--50); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); text-align: center; }
 .vacio h2, .ayuda h2 { margin: 0; }
 .vacio__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--wp--preset--spacing--30); margin-top: var(--wp--preset--spacing--50); }
-.ayuda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--50); margin-top: var(--wp--preset--spacing--80); padding: var(--wp--preset--spacing--60); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); }
-.ayuda p { max-width: 38rem; margin: var(--wp--preset--spacing--20) 0 0; }
+.boton--blanco { background: var(--wp--preset--color--blanco); }
+.boton--blanco:hover { background: var(--wp--preset--color--linea); }
+.boton--contorno { border-color: currentColor; background: none; color: var(--wp--preset--color--blanco); }
+.boton--contorno:hover { border-color: var(--wp--preset--color--blanco); background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); }
+
+/* Banner de ayuda, con una huella de caucho que lo cruza en diagonal */
+.ayuda { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--wp--preset--spacing--60); margin-top: var(--wp--preset--spacing--80); padding: var(--wp--preset--spacing--70) var(--wp--preset--spacing--60) var(--wp--preset--spacing--70) 21rem; overflow: hidden; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.ayuda h2 { font-weight: 800; font-stretch: 118%; text-wrap: balance; }
+.ayuda p { max-width: 34rem; margin: var(--wp--preset--spacing--30) 0 0; font-size: 1.05rem; }
+.ayuda__acciones { display: grid; gap: var(--wp--preset--spacing--30); }
+.ayuda__acciones .boton { min-height: 3.25rem; padding-inline: var(--wp--preset--spacing--50); }
+.ayuda a:focus-visible { outline-color: var(--wp--preset--color--blanco); }
+.ayuda__huella { --huella: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M0 6L30 0V34L0 40zM0 56L30 50V84L0 90zM200 6L170 0V34L200 40zM200 56L170 50V84L200 90zM38 0L84 -26V8L38 34zM38 50L84 24V58L38 84zM38 100L84 74V108L38 134zM162 0L116 -26V8L162 34zM162 50L116 24V58L162 84zM162 100L116 74V108L162 134zM92 -6L108 6V34L92 22zM92 44L108 56V84L92 72zM92 94L108 106V134L92 122z'/%3E%3C/svg%3E"); position: absolute; top: 50%; left: 9rem; width: 10rem; height: 40rem; margin: -20rem 0 0 -5rem; transform: rotate(28deg); background: var(--wp--preset--color--acento); -webkit-mask: var(--huella) 50% 50% / 100% auto repeat-y; mask: var(--huella) 50% 50% / 100% auto repeat-y; }
+/* La huella se marca al llegar a ella, donde el navegador lo permite. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.ayuda__huella { animation: marcar linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+		@keyframes marcar { from { clip-path: inset(70% 0 0); } to { clip-path: inset(0); } }
+	}
+}
+@media (max-width: 64rem) {
+	.ayuda { grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--50); padding-left: 17rem; }
+	.ayuda__huella { left: 6rem; width: 8.5rem; margin-left: -4.25rem; transform: rotate(20deg); }
+	.ayuda__acciones { justify-content: start; }
+}
+@media (max-width: 48rem) {
+	.ayuda { padding: 9.5rem var(--wp--preset--spacing--50) var(--wp--preset--spacing--60); }
+	.ayuda__huella { top: 3.4rem; left: 50%; width: 6.5rem; margin-left: -3.25rem; transform: rotate(76deg); }
+	.ayuda__acciones { justify-content: stretch; }
+}
 
 :is(.catalogo, .single-product) :is(.woocommerce-message, .woocommerce-info, .woocommerce-error) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--30); margin: 0 0 var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); border-left: 4px solid var(--wp--custom--bien); background: var(--wp--preset--color--fondo); list-style: none; }
 :is(.catalogo, .single-product) .woocommerce-error { border-color: var(--wp--custom--mal); }

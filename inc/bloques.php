@@ -84,10 +84,13 @@ function zautoz_register_blocks(): void {
 			),
 		),
 		'ayuda'      => array(
-			'title'       => __( 'Ayuda por WhatsApp', 'zautoz' ),
-			'description' => __( 'Usa el número de Personalizar > Sucursal. Sin número, no se muestra.', 'zautoz' ),
+			'title'       => __( 'Banner de ayuda', 'zautoz' ),
+			'description' => __( 'Invita a escribir a la tienda. Usa el WhatsApp de Personalizar > Sucursal o, si no hay, el teléfono, y enlaza la página de contacto.', 'zautoz' ),
 			'icon'        => 'format-chat',
-			'attributes'  => array(),
+			'attributes'  => array(
+				'pregunta' => $text( __( 'Título. Vacío: el de siempre', 'zautoz' ) ),
+				'texto'    => $text( __( 'Texto. Vacío: el de siempre', 'zautoz' ) ),
+			),
 		),
 	);
 
@@ -159,7 +162,7 @@ function zautoz_render_block( string $name, array $attributes ): string {
 			$content = zautoz_block_brands( $count );
 			break;
 		default:
-			$content = zautoz_help_section();
+			$content = zautoz_help_section( trim( (string) $attributes['pregunta'] ), trim( (string) $attributes['texto'] ) );
 	}
 
 	if ( '' === $content ) {
