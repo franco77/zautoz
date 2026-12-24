@@ -65,10 +65,18 @@
 .added_to_cart { flex-basis: 100%; padding-block: var(--wp--preset--spacing--20); font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Página */
-:is(.contenido, .cabecera-pagina > .marco) > .woocommerce-breadcrumb { margin: 0 0 var(--wp--preset--spacing--40); color: var(--wp--preset--color--gris); font-size: 0.9rem; }
-.woocommerce-products-header h1 { margin: 0; }
-.woocommerce-products-header .term-description { max-width: 48rem; }
-.catalogo { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--wp--preset--spacing--60); margin-top: var(--wp--preset--spacing--50); }
+.contenido > .woocommerce-breadcrumb, .cabecera-pagina .woocommerce-breadcrumb { margin: 0 0 var(--wp--preset--spacing--40); color: var(--wp--preset--color--gris); font-size: 0.9rem; }
+.cabecera-pagina--catalogo > .marco { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--wp--preset--spacing--60); min-height: 13rem; padding-block: var(--wp--preset--spacing--40); }
+.cabecera-pagina--catalogo h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem); line-height: 1.02; }
+.cabecera-pagina--catalogo .woocommerce-breadcrumb { margin-bottom: var(--wp--preset--spacing--30); }
+.cabecera-pagina--catalogo .cabecera-pagina__texto { margin-top: var(--wp--preset--spacing--30); font-size: 1.05rem; }
+.cabecera-pagina__texto > * { margin: 0; }
+.cabecera-pagina__texto > * + * { margin-top: var(--wp--preset--spacing--20); }
+.cabecera-pagina__foto { width: 19rem; height: 13rem; margin-block: calc(-1 * var(--wp--preset--spacing--30)); object-fit: contain; mix-blend-mode: multiply; }
+.cabecera-pagina__huella--catalogo { top: 50%; right: max(5rem, (100% - 80rem) / 2 + 5rem); width: 11rem; height: 44rem; margin-top: -22rem; transform: rotate(28deg); }
+.con-huella > .marco { padding-right: 24rem; }
+.catalogo { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--wp--preset--spacing--60); }
+.cabecera-pagina--catalogo + .contenido { padding-top: var(--wp--preset--spacing--50); }
 .catalogo .rejilla.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .catalogo__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wp--preset--spacing--30); margin-bottom: var(--wp--preset--spacing--50); padding-block: var(--wp--preset--spacing--30); border-block: 1px solid var(--wp--preset--color--linea); }
 .catalogo__barra :is(p, form) { margin: 0; }
@@ -216,4 +224,16 @@ dialog .cerrar { position: absolute; top: var(--wp--preset--spacing--30); right:
 	.rejilla .product:has(.etiqueta) .sin-foto { padding-bottom: 2.75rem; }
 	.rejilla .sin-foto .icono { width: 26cqi; height: 26cqi; }
 	.rejilla .etiqueta { top: calc(100cqi - 2.25rem); left: 0.5rem; }
+}
+@media (max-width: 64rem) {
+	.cabecera-pagina__foto { width: 14rem; height: 10rem; }
+	.cabecera-pagina__huella--catalogo { right: 2rem; width: 8rem; }
+	.con-huella > .marco { padding-right: 16rem; }
+}
+@media (max-width: 48rem) {
+	.cabecera-pagina--catalogo > .marco { column-gap: var(--wp--preset--spacing--30); min-height: 0; padding-block: var(--wp--preset--spacing--50); }
+	.cabecera-pagina__foto { width: 7.5rem; height: 7rem; }
+	/* En el teléfono los productos van antes que el adorno. */
+	.cabecera-pagina__huella--catalogo { display: none; }
+	.con-huella > .marco { padding-right: 0; }
 }

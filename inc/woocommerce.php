@@ -38,6 +38,13 @@ add_action( 'woocommerce_after_main_content', 'zautoz_woocommerce_wrapper_end', 
  * Abre el contenido principal.
  */
 function zautoz_woocommerce_wrapper_start(): void {
+	if ( zautoz_is_catalog() ) {
+		echo '<main id="contenido">';
+		zautoz_catalog_header();
+		echo '<div class="marco contenido">';
+		return;
+	}
+
 	echo '<main id="contenido" class="marco contenido">';
 }
 
@@ -45,5 +52,5 @@ function zautoz_woocommerce_wrapper_start(): void {
  * Cierra el contenido principal.
  */
 function zautoz_woocommerce_wrapper_end(): void {
-	echo '</main>';
+	echo zautoz_is_catalog() ? '</div></main>' : '</main>';
 }

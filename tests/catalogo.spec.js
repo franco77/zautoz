@@ -83,3 +83,21 @@ for ( const ancho of [ 320, 390, 800, 1400 ] ) {
 		}
 	} );
 }
+
+test( 'cabecera del catálogo: ruta, título y foto dentro del contenido', async ( { page } ) => {
+	for ( const [ url, titulo, foto ] of [ [ '/tienda/', 'Tienda', 0 ], [ '/categoria-producto/cauchos-y-tripas/', 'Cauchos y Tripas', 1 ], [ '/tienda/page/2/', 'Tienda', 0 ] ] ) {
+		await page.goto( url );
+		const cabecera = page.locator( 'main .cabecera-pagina' );
+		await expect( cabecera.locator( 'h1' ) ).toHaveText( titulo );
+		await expect( page.locator( '.woocommerce-breadcrumb' ) ).toHaveCount( 1 );
+		await expect( cabecera.locator( '.woocommerce-breadcrumb' ) ).toHaveCount( 1 );
+		await expect( cabecera.locator( 'img' ) ).toHaveCount( foto );
+		await expect( cabecera.locator( '.huella' ) ).toHaveCount( 1 - foto );
+	}
+	await page.goto( '/?s=' + encodeURIComponent( '<img src=x onerror=alert(1)>' ) + '&post_type=product' );
+	await expect( page.locator( '.cabecera-pagina img' ) ).toHaveCount( 0 );
+	// La ficha conserva su ruta de siempre.
+	await page.goto( '/?p=775&post_type=product' );
+	await expect( page.locator( '.woocommerce-breadcrumb' ) ).toHaveCount( 1 );
+	await expect( page.locator( '.cabecera-pagina' ) ).toHaveCount( 0 );
+} );

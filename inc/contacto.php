@@ -47,7 +47,7 @@ function zautoz_contact_header(): void {
 		static fn( array $action ): bool => '' !== $action[1]
 	);
 
-	echo '<header class="cabecera-pagina"><div class="marco">';
+	echo '<header class="cabecera-pagina cabecera-pagina--contacto"><div class="marco">';
 	if ( function_exists( 'woocommerce_breadcrumb' ) ) {
 		woocommerce_breadcrumb();
 	}
@@ -64,7 +64,7 @@ function zautoz_contact_header(): void {
 		}
 		echo '</ul>';
 	}
-	echo '</div><div class="huella cabecera-pagina__huella" aria-hidden="true"></div></header>';
+	echo '</div><div class="huella cabecera-pagina__huella--contacto" aria-hidden="true"></div></header>';
 }
 
 /**

@@ -9,6 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 add_filter( 'woocommerce_enqueue_styles', 'zautoz_catalog_styles' );
 add_filter( 'woocommerce_catalog_orderby', 'zautoz_catalog_orderby' );
+// El tema muestra la ruta, el título y la descripción en su propia cabecera.
+add_action( 'woocommerce_before_main_content', 'zautoz_catalog_own_header', 1 );
+remove_action( 'woocommerce_shop_loop_header', 'woocommerce_product_taxonomy_archive_header', 10 );
 add_action( 'woocommerce_shop_loop_header', 'zautoz_catalog_start', 20 );
 add_action( 'woocommerce_before_shop_loop', 'zautoz_catalog_bar_start', 15 );
 add_action( 'woocommerce_before_shop_loop', 'zautoz_catalog_bar_end', 35 );
@@ -43,6 +46,76 @@ function zautoz_catalog_orderby( $options ) {
 	unset( $options['rating'] );
 
 	return $options;
+}
+
+/**
+ * En el catálogo, la ruta va dentro de la cabecera.
+ */
+function zautoz_catalog_own_header(): void {
+	if ( zautoz_is_catalog() ) {
+		remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
+	}
+}
+
+/**
+ * Cabecera del catálogo: ruta, título, texto y la foto de la categoría o el logo de la marca; si no hay, la huella.
+ */
+function zautoz_catalog_header(): void {
+	global $wp_query;
+
+	$photo = zautoz_catalog_photo();
+
+	ob_start();
+	do_action( 'woocommerce_archive_description' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook de WooCommerce: descripción de la categoría o de la tienda.
+	$text = trim( (string) ob_get_clean() );
+
+	$total = (int) $wp_query->found_posts;
+	if ( '' === $text && $total ) {
+		/* translators: %s: cantidad de productos. */
+		$text = sprintf( _n( '%s producto', '%s productos', $total, 'zautoz' ), number_format_i18n( $total ) );
+		$text = '<p>' . esc_html( zautoz_pickup_only() ? $text . '. ' . __( 'Compra aquí y retira en la tienda.', 'zautoz' ) : $text ) . '</p>';
+	}
+
+	echo '<header class="cabecera-pagina cabecera-pagina--catalogo' . ( '' === $photo ? ' con-huella' : '' ) . '"><div class="marco"><div>';
+	woocommerce_breadcrumb();
+	if ( apply_filters( 'woocommerce_show_page_title', true ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook de WooCommerce.
+		echo '<h1>' . esc_html( zautoz_plain_text( woocommerce_page_title( false ) ) ) . '</h1>';
+	}
+	if ( '' !== $text ) {
+		echo '<div class="cabecera-pagina__texto">' . $text . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce limpia la descripción; el otro texto ya está escapado.
+	}
+	echo '</div>' . $photo . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Etiqueta creada por wp_get_attachment_image().
+	if ( '' === $photo ) {
+		echo '<div class="huella cabecera-pagina__huella--catalogo" aria-hidden="true"></div>';
+	}
+	echo '</header>';
+}
+
+/**
+ * Foto de la categoría o logo de la marca que se está viendo, o una cadena vacía.
+ */
+function zautoz_catalog_photo(): string {
+	$term = is_product_taxonomy() ? get_queried_object() : null;
+	if ( ! $term instanceof WP_Term ) {
+		return '';
+	}
+
+	$photo = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+	if ( ! $photo && 'product_cat' === $term->taxonomy ) {
+		$photo = zautoz_category_photo( $term->term_id );
+	}
+
+	return $photo ? wp_get_attachment_image(
+		$photo,
+		'woocommerce_thumbnail',
+		false,
+		array(
+			'class'   => 'cabecera-pagina__foto',
+			'alt'     => '',
+			'sizes'   => '(max-width: 48rem) 7rem, 13rem',
+			'loading' => false,
+		)
+	) : '';
 }
 
 /**
