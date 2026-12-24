@@ -1,0 +1,12 @@
+{
+	"name": "zz-contigo/zautoz",
+	"description": "Herramientas de desarrollo del tema Zautoz. No se usan en la tienda.",
+	"type": "wordpress-theme",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"wp-coding-standards/wpcs": "^3.1"
+	},
+	"scripts": { "revisar": "phpcs" },
+	"config": { "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true } }
+}

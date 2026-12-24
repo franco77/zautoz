@@ -1,0 +1,99 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"layout": { "contentSize": "48rem", "wideSize": "80rem" },
+		"border": { "color": true, "radius": true, "style": true, "width": true },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": false,
+			"customGradient": false,
+			"customDuotone": false,
+			"palette": [
+				{ "slug": "naranja", "name": "Naranja, solo para comprar", "color": "#f47b20" },
+				{ "slug": "negro", "name": "Negro", "color": "#000000" },
+				{ "slug": "tinta", "name": "Tinta", "color": "#1b1d1f" },
+				{ "slug": "gris", "name": "Gris", "color": "#5a6067" },
+				{ "slug": "linea", "name": "Línea", "color": "#d6dade" },
+				{ "slug": "fondo", "name": "Fondo gris", "color": "#eff1f3" },
+				{ "slug": "blanco", "name": "Blanco", "color": "#ffffff" },
+				{ "slug": "acento", "name": "Color de la sucursal", "color": "#19b5a5" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"defaultFontSizes": false,
+			"customFontSize": false,
+			"fontFamilies": [
+				{
+					"slug": "archivo",
+					"name": "Archivo",
+					"fontFamily": "Archivo, \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Archivo",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontStretch": "62% 125%",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/archivo.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "chico", "name": "Chico", "size": "0.875rem", "fluid": false },
+				{ "slug": "normal", "name": "Normal", "size": "1rem", "fluid": false },
+				{ "slug": "medio", "name": "Medio", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.25rem" } },
+				{ "slug": "grande", "name": "Grande", "size": "1.9rem", "fluid": { "min": "1.4rem", "max": "1.9rem" } },
+				{ "slug": "titulo", "name": "Título", "size": "2.6rem", "fluid": { "min": "1.75rem", "max": "2.6rem" } },
+				{ "slug": "portada", "name": "Portada", "size": "4.6rem", "fluid": { "min": "2.3rem", "max": "4.6rem" } }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "rem", "px", "%" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "1", "size": "0.25rem" },
+				{ "slug": "20", "name": "2", "size": "0.5rem" },
+				{ "slug": "30", "name": "3", "size": "0.75rem" },
+				{ "slug": "40", "name": "4", "size": "1rem" },
+				{ "slug": "50", "name": "5", "size": "1.5rem" },
+				{ "slug": "60", "name": "6", "size": "2rem" },
+				{ "slug": "70", "name": "7", "size": "3rem" },
+				{ "slug": "80", "name": "8", "size": "4.5rem" }
+			]
+		},
+		"custom": {
+			"radio": "4px",
+			"naranja-activo": "#ff9440",
+			"borde-campo": "#868d94",
+			"bien": "#17713a",
+			"mal": "#b3261e",
+			"foco": "#1467d6"
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--blanco)", "text": "var(--wp--preset--color--tinta)" },
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--archivo)",
+			"fontSize": "var(--wp--preset--font-size--normal)",
+			"lineHeight": "1.5"
+		},
+		"elements": {
+			"heading": { "typography": { "fontWeight": "750", "lineHeight": "1.1", "letterSpacing": "-0.015em" } },
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--titulo)" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--grande)" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--medio)" } },
+			"link": { "color": { "text": "inherit" } },
+			"button": {
+				"border": { "radius": "var(--wp--custom--radio)", "width": "0" },
+				"color": { "background": "var(--wp--preset--color--naranja)", "text": "var(--wp--preset--color--negro)" },
+				"typography": { "fontWeight": "700" },
+				":hover": { "color": { "background": "var(--wp--custom--naranja-activo)", "text": "var(--wp--preset--color--negro)" } }
+			}
+		}
+	}
+}

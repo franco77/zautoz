@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+# Fuera del paquete que se instala en las tiendas
+/docs export-ignore
+/tests export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/composer.* export-ignore
+/package*.json export-ignore
+/phpcs.xml.dist export-ignore
+/playwright.config.js export-ignore

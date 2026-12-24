@@ -1,0 +1,14 @@
+/* Ajustes mínimos sobre los estilos de WooCommerce. Las fases 4, 5 y 7 los sustituyen. */
+.woocommerce:where(body, div) :is(a.button, button.button, input.button, #respond input#submit),
+.woocommerce:where(body, div) :is(a.button, button.button, input.button).alt {
+	background-color: var(--wp--preset--color--naranja);
+	color: var(--wp--preset--color--negro);
+	border-radius: var(--wp--custom--radio);
+}
+.woocommerce:where(body, div) :is(a.button, button.button, input.button, #respond input#submit):hover,
+.woocommerce:where(body, div) :is(a.button, button.button, input.button).alt:hover {
+	background-color: var(--wp--custom--naranja-activo);
+	color: var(--wp--preset--color--negro);
+}
+.woocommerce ul.products li.product .price,
+.woocommerce div.product :is(p.price, span.price) { color: var(--wp--preset--color--tinta); font-weight: 750; }

@@ -1,0 +1,60 @@
+/* Base común. Colores, letra y medidas salen de theme.json. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img, svg, video { max-width: 100%; }
+img, video { height: auto; }
+h1, h2 { font-stretch: 112%; text-wrap: balance; }
+button, input, select, textarea { font: inherit; }
+
+:focus-visible { outline: 3px solid var(--wp--custom--foco); outline-offset: 2px; }
+.cabecera :focus-visible, .pie :focus-visible { outline-color: var(--wp--preset--color--blanco); }
+
+.marco { width: min(100% - 2rem, 80rem); margin-inline: auto; }
+.contenido { padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--80); }
+.contenido:focus { outline: 0; }
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.saltar {
+	position: absolute;
+	left: -999rem;
+	z-index: 100;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	background: var(--wp--preset--color--blanco);
+	color: var(--wp--preset--color--negro);
+}
+.saltar:focus { left: 1rem; top: 1rem; }
+
+/* Encabezado */
+.cabecera {
+	background: var(--wp--preset--color--negro);
+	color: var(--wp--preset--color--blanco);
+	border-bottom: 4px solid var(--wp--preset--color--acento);
+}
+.cabecera a { color: inherit; text-decoration: none; }
+.cabecera__marco { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--wp--preset--spacing--60); }
+.cabecera__nombre { padding-block: var(--wp--preset--spacing--50); font-size: var(--wp--preset--font-size--medio); font-weight: 750; font-stretch: 112%; }
+.placa { padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); background: var(--wp--preset--color--blanco); }
+.placa img { display: block; width: auto; max-width: 11.5rem; max-height: 5.5rem; }
+.menu ul { display: flex; flex-wrap: wrap; gap: 0 var(--wp--preset--spacing--50); margin: 0; padding: 0; list-style: none; }
+.menu a { display: block; padding-block: var(--wp--preset--spacing--30); font-weight: 550; }
+.menu a:hover, .menu [aria-current="page"] { box-shadow: inset 0 -3px var(--wp--preset--color--acento); }
+.sucursal { display: flex; align-items: center; gap: var(--wp--preset--spacing--20); margin: 0 0 0 auto; font-size: 0.9rem; }
+.sucursal::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--wp--preset--color--acento); }
+
+/* Pie */
+.pie { padding-block: var(--wp--preset--spacing--70); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.pie__marco { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--60) var(--wp--preset--spacing--80); }
+.pie h2 { margin: 0 0 var(--wp--preset--spacing--30); font-size: 1rem; }
+.pie ul { margin: 0; padding: 0; list-style: none; }
+.pie li { padding-block: var(--wp--preset--spacing--10); }
+.pie a { color: inherit; text-underline-offset: 0.2em; }
+.pie__firma { flex-basis: 100%; margin: 0; font-size: var(--wp--preset--font-size--chico); }
