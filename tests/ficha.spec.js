@@ -1,7 +1,7 @@
 const { test, expect } = require( '@playwright/test' );
 
 const TIENDA = '/?post_type=product';
-const DESEOS = '/index.php/lista-de-deseos/';
+const DESEOS = '/lista-de-deseos/';
 
 test( 'vista rápida: abre, agrega dos y devuelve el foco', async ( { page } ) => {
 	await page.goto( '/?s=914956&post_type=product&precio_min=1' );
@@ -13,7 +13,7 @@ test( 'vista rápida: abre, agrega dos y devuelve el foco', async ( { page } ) =
 	await rapida.getByRole( 'button', { name: 'Agregar uno' } ).click();
 	await rapida.getByRole( 'button', { name: 'Agregar al carrito' } ).click();
 	await expect( rapida.locator( '.aviso' ) ).toContainText( 'Agregado al carrito' );
-	const carrito = await ( await page.request.get( '/index.php/wp-json/wc/store/v1/cart' ) ).json();
+	const carrito = await ( await page.request.get( '/wp-json/wc/store/v1/cart' ) ).json();
 	expect( carrito.items_count ).toBe( 2 );
 	await page.keyboard.press( 'Escape' );
 	await expect( rapida ).toBeHidden();

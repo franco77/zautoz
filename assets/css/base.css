@@ -6,6 +6,29 @@
 @font-face { font-family: "Archivo respaldo"; font-weight: 551 800; font-stretch: 106% 115%; size-adjust: 113%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); }
 @font-face { font-family: "Archivo respaldo"; font-weight: 551 800; font-stretch: 116% 125%; size-adjust: 122%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); }
 
+/* Colores y letra que leen los plugins propios: puntos y garantías. */
+:root {
+	--zz-color-graphite: var(--wp--preset--color--negro);
+	--zz-color-primary: var(--wp--preset--color--tinta);
+	--zz-color-primary-hover: var(--wp--preset--color--gris);
+	--zz-color-primary-text: var(--wp--preset--color--tinta);
+	--zz-color-primary-soft: var(--wp--preset--color--fondo);
+	--zz-color-secondary: var(--wp--preset--color--acento);
+	--zz-color-text: var(--wp--preset--color--tinta);
+	--zz-color-text-body: var(--wp--preset--color--tinta);
+	--zz-color-text-muted: var(--wp--preset--color--gris);
+	--zz-color-surface: var(--wp--preset--color--fondo);
+	--zz-color-border: var(--wp--preset--color--linea);
+	--zz-color-border-strong: var(--wp--custom--borde-campo);
+	--zz-color-success: var(--wp--custom--bien);
+	--zz-color-danger: var(--wp--custom--mal);
+	--zz-font-display: var(--wp--preset--font-family--archivo);
+	--zz-radius-md: var(--wp--custom--radio);
+	--zz-radius-lg: var(--wp--custom--radio);
+	--zz-radius-xl: var(--wp--custom--radio);
+	--zz-ring: 0 0 0 2px var(--wp--preset--color--blanco), 0 0 0 4px var(--wp--custom--foco);
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }

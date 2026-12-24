@@ -7,7 +7,7 @@ const path = require( 'path' );
 // cp tests/apoyo/pago-prueba.php ../../mu-plugins/ && npx playwright test pago ; rm ../../mu-plugins/pago-prueba.php
 const APOYO = path.join( __dirname, '../../../mu-plugins/pago-prueba.php' );
 const CORREO = 'prueba-zautoz@example.com';
-const PAGO = '/index.php/finalizar-compra/';
+const PAGO = '/finalizar-compra/';
 const datos = ( ...args ) => execFileSync( 'php', [ path.join( __dirname, 'apoyo/pago-datos.php' ), ...args ] ).toString();
 
 test.describe.configure( { mode: 'serial' } );
@@ -32,11 +32,11 @@ async function abrir( page, ids = [ 775, 1216, 856 ] ) {
 	await page.waitForLoadState( 'networkidle' );
 }
 async function llenar( page ) {
-	await page.getByLabel( 'Nombre' ).fill( 'Ana' );
+	await page.locator( '#billing_first_name' ).fill( 'Ana' );
 	await page.getByLabel( 'Apellidos' ).fill( '<img src=x onerror=alert(1)>Pérez' );
 	await page.getByLabel( 'Cédula o RIF' ).fill( 'v-12.345.678' );
 	await page.getByLabel( 'Teléfono' ).fill( '04141234567' );
-	await page.getByLabel( 'Correo electrónico' ).fill( CORREO );
+	await page.locator( '#billing_email' ).fill( CORREO );
 }
 
 for ( const ancho of [ 320, 390, 768, 1024, 1400 ] ) {
@@ -96,7 +96,7 @@ test( 'invitado con transferencia: pedido completo', async ( { page } ) => {
 test( 'cliente con sesión, país no admitido y puntos: paga en tienda', async ( { page, context, baseURL } ) => {
 	await context.addCookies( [ { name: sesion.name, value: sesion.value, url: baseURL } ] );
 	await abrir( page, [ 775 ] );
-	await expect( page.getByLabel( 'Nombre' ) ).toHaveValue( 'Carmen' );
+	await expect( page.locator( '#billing_first_name' ) ).toHaveValue( 'Carmen' );
 	await expect( page.locator( '.wcr' ) ).toContainText( '500' );
 	await llenar( page );
 	await page.locator( '#payment_method_cod' ).check();
@@ -133,5 +133,36 @@ test( 'sin JavaScript se puede comprar', async ( { browser, baseURL } ) => {
 	await page.locator( '#place_order' ).click();
 	await page.waitForURL( /order-received/ );
 	await expect( page.locator( 'h1' ) ).toHaveText( 'Pedido recibido' );
+	await context.close();
+} );
+
+test( 'Mi cuenta: menú, último pedido y secciones de los plugins', async ( { page, context, baseURL } ) => {
+	await context.addCookies( [ { name: sesion.name, value: sesion.value, url: baseURL } ] );
+	await page.goto( '/mi-cuenta/' );
+	await expect( page.locator( '.ultimo-pedido' ) ).toContainText( 'Pedido' );
+	const menu = page.locator( '.woocommerce-MyAccount-navigation' );
+	await expect( menu ).not.toContainText( /Descargas|Direcciones/ );
+	const enlaces = await menu.locator( 'a:not([href*="logout"])' ).evaluateAll( ( todos ) => todos.map( ( a ) => a.href ) );
+	expect( enlaces.length ).toBeGreaterThan( 5 );
+	for ( const enlace of enlaces ) {
+		expect( ( await page.goto( enlace ) ).status(), enlace ).toBe( 200 );
+		// La lista de deseos abre su propia página.
+		await expect( page.locator( '.woocommerce-MyAccount-content, .zz-deseos' ).first() ).toBeVisible();
+		await expect( page.locator( 'body' ) ).not.toContainText( /Fatal error|Warning:/ );
+	}
+	await page.goto( '/mi-cuenta/orders/' );
+	await page.locator( '.woocommerce-orders-table__row a.view' ).first().click();
+	await expect( page.locator( '.woocommerce-order-details' ) ).toBeVisible();
+} );
+
+test( 'registro: crea la cuenta desde Mi cuenta', async ( { browser, baseURL } ) => {
+	datos( 'borrar' );
+	const context = await browser.newContext( { baseURL } );
+	const page = await context.newPage();
+	await page.goto( '/mi-cuenta/' );
+	await page.locator( '#reg_email' ).fill( CORREO );
+	await page.locator( 'form.register [name="register"]' ).click();
+	await expect( page.locator( '.woocommerce-MyAccount-navigation' ) ).toBeVisible();
+	await expect( page.locator( '.ultimo-pedido' ) ).toContainText( 'Todavía no has hecho ninguno' );
 	await context.close();
 } );

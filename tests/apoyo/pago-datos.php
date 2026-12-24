@@ -29,6 +29,7 @@ if ( 'crear' === $accion ) {
 	$pedido = wc_create_order();
 	$pedido->add_product( wc_get_product( 1216 ), 1 );
 	$pedido->set_billing_email( CORREO );
+	$pedido->set_customer_id( (int) ( $argv[2] ?? 0 ) );
 	$pedido->calculate_totals();
 	echo $pedido->get_checkout_payment_url();
 } elseif ( 'pedido' === $accion ) {

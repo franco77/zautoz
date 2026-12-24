@@ -3,7 +3,7 @@
  * Sin este archivo se puede comprar igual: los formularios y enlaces son normales.
  */
 ( () => {
-	const { vista, agregar, carrito, textos } = window.zautozTienda;
+	const { vista, agregar, carrito, contador, textos } = window.zautozTienda;
 	const $ = window.jQuery;
 
 	const crear = ( etiqueta, clase, texto = '' ) => {
@@ -90,7 +90,7 @@
 
 	/* Cantidad: botones de más y menos */
 	const prepararCantidad = ( zona ) => {
-		zona.querySelectorAll( 'form.cart .quantity' ).forEach( ( caja ) => {
+		zona.querySelectorAll( 'form.cart .quantity, .woocommerce-cart-form .quantity' ).forEach( ( caja ) => {
 			const campo = caja.querySelector( 'input[type="number"]' );
 			if ( ! campo || caja.querySelector( 'button' ) ) {
 				return;
@@ -108,6 +108,48 @@
 		} );
 	};
 	prepararCantidad( document );
+
+	/* Carrito: la cantidad se guarda sola al cambiarla */
+	let guardar;
+	let enfocado = '';
+	document.addEventListener( 'change', ( evento ) => {
+		if ( ! evento.target.matches( '.woocommerce-cart-form .qty' ) || ! evento.target.checkValidity() ) {
+			return;
+		}
+		clearTimeout( guardar );
+		guardar = setTimeout( () => {
+			const activo = document.activeElement;
+			enfocado = activo?.closest( '.woocommerce-cart-form .quantity' ) ? [ activo.closest( '.quantity' ).querySelector( '.qty' ).name, activo.getAttribute( 'aria-label' ) ] : '';
+			document.querySelector( '.woocommerce-cart-form [name="update_cart"]' )?.click();
+		}, 600 );
+	} );
+	// El contador del encabezado queda fuera de lo que WooCommerce actualiza en el carrito.
+	$?.( document.body ).on( 'updated_wc_div wc_cart_emptied', async () => {
+		try {
+			const { fragments } = await ( await fetch( contador, { method: 'POST' } ) ).json();
+			[ 'a.carrito-cabecera', 'a.carrito-barra' ].forEach( ( uno ) => {
+				if ( fragments?.[ uno ] ) {
+					$( uno ).replaceWith( fragments[ uno ] );
+				}
+			} );
+		} catch {
+			// Sin conexión, el número se corrige al cargar la siguiente página.
+		}
+	} );
+	$?.( document.body ).on( 'updated_wc_div', () => {
+		prepararCantidad( document );
+		if ( ! enfocado ) {
+			return;
+		}
+		// WooCommerce cambia el formulario entero: el foco vuelve a donde estaba.
+		const campo = [ ...document.querySelectorAll( '.woocommerce-cart-form .qty' ) ].find( ( uno ) => uno.name === enfocado[ 0 ] );
+		const boton = [ ...( campo?.parentElement.querySelectorAll( 'button' ) || [] ) ].find( ( uno ) => uno.getAttribute( 'aria-label' ) === enfocado[ 1 ] );
+		( boton || campo )?.focus();
+		enfocado = '';
+		if ( ! document.querySelector( '.woocommerce-error' ) ) {
+			avisar( textos.carritoListo );
+		}
+	} );
 
 	document.addEventListener( 'click', ( evento ) => {
 		const boton = evento.target.closest( '[data-vista]' );

@@ -22,15 +22,15 @@ function zautoz_enqueue_styles(): void {
 		return;
 	}
 
-	if ( is_checkout() ) {
-		zautoz_enqueue_style( 'pago', array( 'zautoz-base' ) );
-	} elseif ( is_cart() || is_account_page() ) {
-		zautoz_enqueue_style( 'tienda', array( 'zautoz-base' ) );
-	}
-
 	// Las tarjetas, la vista rápida y el panel de deseos pueden salir en cualquier página menos en el pago.
 	if ( ! is_checkout() ) {
 		zautoz_enqueue_style( 'catalogo', array( 'zautoz-base' ) );
+	}
+
+	$page = is_checkout() ? 'pago' : ( is_cart() ? 'carrito' : ( is_account_page() ? 'cuenta' : '' ) );
+	if ( '' !== $page ) {
+		zautoz_enqueue_style( 'tienda', array( 'zautoz-base' ) );
+		zautoz_enqueue_style( $page, array( 'zautoz-tienda' ) );
 	}
 
 	if ( is_front_page() && ! is_home() ) {
@@ -132,19 +132,21 @@ function zautoz_enqueue_shop(): void {
 	);
 
 	$data = array(
-		'vista'   => WC_AJAX::get_endpoint( 'zautoz_vista' ),
-		'agregar' => WC_AJAX::get_endpoint( 'add_to_cart' ),
-		'carrito' => wc_get_cart_url(),
-		'textos'  => array(
-			'agregado'   => __( 'Agregado al carrito', 'zautoz' ),
-			'verCarrito' => __( 'Ver carrito', 'zautoz' ),
-			'vista'      => __( 'Vista rápida', 'zautoz' ),
-			'deseos'     => __( 'Lista de deseos', 'zautoz' ),
-			'cerrar'     => __( 'Cerrar', 'zautoz' ),
-			'cargando'   => __( 'Cargando…', 'zautoz' ),
-			'error'      => __( 'No se pudo completar. Revisa tu conexión e inténtalo otra vez.', 'zautoz' ),
-			'menos'      => __( 'Quitar uno', 'zautoz' ),
-			'mas'        => __( 'Agregar uno', 'zautoz' ),
+		'vista'    => WC_AJAX::get_endpoint( 'zautoz_vista' ),
+		'agregar'  => WC_AJAX::get_endpoint( 'add_to_cart' ),
+		'contador' => WC_AJAX::get_endpoint( 'get_refreshed_fragments' ),
+		'carrito'  => wc_get_cart_url(),
+		'textos'   => array(
+			'agregado'     => __( 'Agregado al carrito', 'zautoz' ),
+			'verCarrito'   => __( 'Ver carrito', 'zautoz' ),
+			'vista'        => __( 'Vista rápida', 'zautoz' ),
+			'deseos'       => __( 'Lista de deseos', 'zautoz' ),
+			'cerrar'       => __( 'Cerrar', 'zautoz' ),
+			'cargando'     => __( 'Cargando…', 'zautoz' ),
+			'error'        => __( 'No se pudo completar. Revisa tu conexión e inténtalo otra vez.', 'zautoz' ),
+			'menos'        => __( 'Quitar uno', 'zautoz' ),
+			'carritoListo' => __( 'Carrito actualizado', 'zautoz' ),
+			'mas'          => __( 'Agregar uno', 'zautoz' ),
 		),
 	);
 	wp_add_inline_script( 'zautoz-tienda', 'window.zautozTienda = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );

@@ -112,7 +112,16 @@ function zautoz_saving( WC_Product $product ): float {
 function zautoz_card_reference(): void {
 	global $product;
 
-	$brands = get_the_terms( $product->get_id(), 'product_brand' );
+	zautoz_reference( $product );
+}
+
+/**
+ * Imprime la marca y el código de un producto.
+ *
+ * @param WC_Product $product Producto.
+ */
+function zautoz_reference( WC_Product $product ): void {
+	$brands = get_the_terms( $product->get_parent_id() ? $product->get_parent_id() : $product->get_id(), 'product_brand' );
 	$brand  = is_array( $brands ) ? $brands[0]->name : '';
 	$sku    = $product->get_sku();
 

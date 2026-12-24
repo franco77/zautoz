@@ -311,6 +311,16 @@ function zautoz_block_products( string $show, string $category, int $count ): st
 	}
 	$shown = array_values( array_unique( array_merge( $shown, $ids ) ) );
 
+	return zautoz_products_list( $ids, 'zautoz' );
+}
+
+/**
+ * Rejilla de tarjetas con los productos indicados, en ese orden.
+ *
+ * @param int[]  $ids  Productos.
+ * @param string $name Nombre de la lista para WooCommerce.
+ */
+function zautoz_products_list( array $ids, string $name ): string {
 	$query = new WP_Query(
 		array(
 			'post_type'           => 'product',
@@ -325,7 +335,7 @@ function zautoz_block_products( string $show, string $category, int $count ): st
 	update_post_thumbnail_cache( $query );
 
 	ob_start();
-	wc_set_loop_prop( 'name', 'zautoz' );
+	wc_set_loop_prop( 'name', $name );
 	woocommerce_product_loop_start();
 	while ( $query->have_posts() ) {
 		$query->the_post();

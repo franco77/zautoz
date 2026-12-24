@@ -5,9 +5,9 @@ const PAGINAS = {
 	tienda: '/?post_type=product',
 	busqueda: '/?s=caucho&post_type=product',
 	producto: '/?p=593',
-	carrito: '/index.php/carrito/',
-	cuenta: '/index.php/mi-cuenta/',
-	deseos: '/index.php/lista-de-deseos/',
+	carrito: '/carrito/',
+	cuenta: '/mi-cuenta/',
+	deseos: '/lista-de-deseos/',
 	agotado: '/?p=934',
 	'no encontrada': '/?p=99999999',
 };
@@ -50,6 +50,6 @@ test( 'se puede agregar un producto al carrito', async ( { page } ) => {
 	await page.locator( 'form.cart button[type=submit]' ).click();
 	await expect( page.locator( '.aviso' ) ).toContainText( 'Agregado al carrito' );
 	await expect( page.locator( '.carrito-cabecera .acceso__cuenta' ) ).toHaveText( '1' );
-	const carrito = await page.request.get( '/index.php/wp-json/wc/store/v1/cart' );
+	const carrito = await page.request.get( '/wp-json/wc/store/v1/cart' );
 	expect( ( await carrito.json() ).items_count ).toBe( 1 );
 } );
