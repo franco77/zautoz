@@ -26,7 +26,7 @@ $zautoz_tienda    = class_exists( 'WooCommerce' );
 				<?php zautoz_logo(); ?>
 				<?php zautoz_branch_label(); ?>
 			</div>
-			<?php if ( $zautoz_telefonos || $zautoz_textos || $zautoz_whatsapp ) : ?>
+			<?php if ( $zautoz_telefonos || $zautoz_textos || $zautoz_whatsapp || zautoz_sucursal( 'correo' ) ) : ?>
 				<div>
 					<h2><?php esc_html_e( 'Contacto', 'zautoz' ); ?></h2>
 					<ul>
@@ -35,6 +35,9 @@ $zautoz_tienda    = class_exists( 'WooCommerce' );
 						<?php endforeach; ?>
 						<?php if ( $zautoz_whatsapp ) : ?>
 							<li><a href="<?php echo esc_url( $zautoz_whatsapp ); ?>"><?php esc_html_e( 'Escribir por WhatsApp', 'zautoz' ); ?></a></li>
+						<?php endif; ?>
+						<?php if ( is_email( zautoz_sucursal( 'correo' ) ) ) : ?>
+							<li><a href="<?php echo esc_url( 'mailto:' . zautoz_sucursal( 'correo' ) ); ?>"><?php echo esc_html( antispambot( zautoz_sucursal( 'correo' ) ) ); ?></a></li>
 						<?php endif; ?>
 						<?php foreach ( $zautoz_textos as $zautoz_texto ) : ?>
 							<li><?php echo esc_html( $zautoz_texto ); ?></li>

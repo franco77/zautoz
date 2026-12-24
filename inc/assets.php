@@ -17,6 +17,9 @@ add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_shop' );
  */
 function zautoz_enqueue_styles(): void {
 	zautoz_enqueue_style( 'base' );
+	if ( is_page_template( 'page-contacto.php' ) ) {
+		zautoz_enqueue_style( 'contacto', array( 'zautoz-base' ) );
+	}
 
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;

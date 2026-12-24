@@ -29,8 +29,10 @@ function zautoz_customize_register( WP_Customize_Manager $wp_customize ): void {
 		'telefono'   => array( __( 'Teléfono', 'zautoz' ), '' ),
 		'telefono_2' => array( __( 'Segundo teléfono', 'zautoz' ), '' ),
 		'whatsapp'   => array( __( 'WhatsApp', 'zautoz' ), __( 'Con código de país. Por ejemplo: 58 424 0000000', 'zautoz' ) ),
+		'correo'     => array( __( 'Correo de atención', 'zautoz' ), __( 'Se muestra en la tienda. No tiene que ser el del administrador.', 'zautoz' ) ),
 		'horario'    => array( __( 'Horario', 'zautoz' ), __( 'Por ejemplo: 7:30 AM a 7:00 PM', 'zautoz' ) ),
 		'direccion'  => array( __( 'Dirección', 'zautoz' ), __( 'Donde el cliente retira su pedido.', 'zautoz' ) ),
+		'mapa'       => array( __( 'Enlace de Google Maps', 'zautoz' ), __( 'En Google Maps: Compartir > Copiar enlace. Vacío: busca la dirección.', 'zautoz' ) ),
 	);
 
 	foreach ( $fields as $key => list( $label, $description ) ) {
@@ -40,7 +42,11 @@ function zautoz_customize_register( WP_Customize_Manager $wp_customize ): void {
 			'sanitize_callback' => 'sanitize_text_field',
 		);
 
-		if ( 'whatsapp' === $key ) {
+		if ( 'correo' === $key ) {
+			$setting['sanitize_callback'] = 'sanitize_email';
+		} elseif ( 'mapa' === $key ) {
+			$setting['sanitize_callback'] = static fn( $value ): string => is_string( $value ) ? esc_url_raw( $value, array( 'https' ) ) : '';
+		} elseif ( 'whatsapp' === $key ) {
 			$setting['sanitize_callback'] = 'zautoz_sanitize_whatsapp';
 			$setting['validate_callback'] = 'zautoz_validate_whatsapp';
 		}

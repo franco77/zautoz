@@ -49,9 +49,20 @@ $probar( 'WhatsApp admite quedar vacío', ! zautoz_validate_whatsapp( new WP_Err
 $probar( 'sin número no hay enlace', '' === $con( array(), 'zautoz_whatsapp_url' ) );
 
 $malo = '<script>alert(1)</script>" onx="';
-$pie  = $con( array_fill_keys( array( 'nombre', 'telefono', 'telefono_2', 'horario', 'direccion' ), $malo ), static fn() => $parte( 'footer.php' ) );
+$pie  = $con( array_fill_keys( array( 'nombre', 'telefono', 'telefono_2', 'horario', 'direccion', 'correo' ), $malo ), static fn() => $parte( 'footer.php' ) );
 $cab  = $con( array( 'nombre' => $malo ), static fn() => $parte( 'header.php' ) );
 $probar( 'encabezado y pie escapan los datos', ! str_contains( $pie . $cab, '<script>alert(1)' ) && str_contains( $cab, '&lt;script&gt;alert(1)' ) );
+$tarjeta = static function (): string {
+	ob_start();
+	zautoz_contact_card();
+	return ob_get_clean();
+};
+$salida = $con( array_fill_keys( array( 'nombre', 'telefono', 'horario', 'direccion', 'correo', 'mapa', 'whatsapp' ), $malo ), $tarjeta );
+$probar( 'la tarjeta de contacto escapa los datos', ! str_contains( $salida, '<script>' ) && ! preg_match( '/<[^>]* onx=/', $salida ) );
+$probar( 'la tarjeta sin datos no sale', '' === $con( array(), $tarjeta ) );
+$salida = $con( array( 'correo' => 'tienda@example.com', 'direccion' => 'Calle 1', 'mapa' => 'https://maps.app.goo.gl/x' ), $tarjeta );
+$probar( 'correo y mapa enlazan', str_contains( $salida, 'mailto:' ) && str_contains( $salida, 'https://maps.app.goo.gl/x' ) && ! str_contains( $salida, 'maps/search' ) );
+$probar( 'sin enlace, el mapa busca la dirección', str_contains( $con( array( 'direccion' => 'Calle 1' ), 'zautoz_map_url' ), 'Calle%201' ) );
 $probar( 'una opción dañada no rompe el tema', '' === $con( 'texto', static fn() => zautoz_sucursal( 'nombre' ) ) );
 
 exit( $fallos ? 1 : 0 );

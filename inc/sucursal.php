@@ -17,7 +17,7 @@ add_filter( 'wp_theme_json_data_theme', 'zautoz_accent_theme_json' );
 /**
  * Devuelve un dato de la sucursal, o una cadena vacía si no se ha configurado.
  *
- * @param string $key nombre, acento, telefono, telefono_2, whatsapp, horario o direccion.
+ * @param string $key nombre, acento, telefono, telefono_2, whatsapp, correo, horario, direccion o mapa.
  */
 function zautoz_sucursal( string $key ): string {
 	$data  = get_option( 'zautoz_sucursal', array() );

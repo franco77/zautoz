@@ -1,0 +1,34 @@
+/* Plantilla Contacto: formulario (70 %) y datos de la tienda (30 %). */
+.contacto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: start; gap: var(--wp--preset--spacing--70); }
+.contacto h1 { margin: 0; }
+.contacto__formulario > p { max-width: 38rem; margin: var(--wp--preset--spacing--30) 0 0; font-size: 1.1rem; }
+
+/* El formulario se arma en Contact Form 7: "campos" pone los párrafos en dos columnas y "ancho" ocupa ambas. */
+.contacto .wpcf7-form { max-width: none; }
+.contacto .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--50); margin-bottom: var(--wp--preset--spacing--50); }
+.contacto .campos p { margin: 0; }
+.contacto .campos .ancho { grid-column: 1 / -1; }
+.contacto .campos br { display: none; }
+.contacto .campos label { display: block; }
+.contacto .campos .wpcf7-form-control-wrap { display: block; font-weight: 400; }
+.contacto .campos textarea { display: block; height: 12rem; max-height: none; }
+.contacto .wpcf7-not-valid { border-color: var(--wp--custom--mal); }
+.contacto .wpcf7-not-valid-tip { margin-top: var(--wp--preset--spacing--10); color: var(--wp--custom--mal); font-size: var(--wp--preset--font-size--chico); }
+
+.contacto__datos { padding: var(--wp--preset--spacing--50); border-top: 4px solid var(--wp--preset--color--acento); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.contacto__datos :focus-visible { outline-color: var(--wp--preset--color--blanco); }
+.contacto__datos h2 { margin: 0; font-size: 1.5rem; }
+.contacto__chat { display: flex; align-items: center; justify-content: center; gap: var(--wp--preset--spacing--20); min-height: 3rem; margin-top: var(--wp--preset--spacing--40); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); font-weight: 700; text-decoration: none; }
+.contacto__chat:hover { background: var(--wp--preset--color--linea); }
+.contacto__datos ul { margin: var(--wp--preset--spacing--40) 0 0; padding: 0; list-style: none; }
+.contacto__datos li { display: flex; gap: var(--wp--preset--spacing--30); padding-block: var(--wp--preset--spacing--40); border-top: 1px solid rgb(255 255 255 / 0.22); }
+.contacto__datos li:last-child { padding-bottom: 0; }
+.contacto__datos li > div { min-width: 0; overflow-wrap: anywhere; }
+.contacto__datos h3 { margin: 0 0 var(--wp--preset--spacing--10); font-size: 1rem; letter-spacing: 0; }
+.contacto__datos li :is(a, span) { display: block; line-height: 1.45; }
+.contacto__datos li a { width: fit-content; padding-block: 0.3rem; }
+.contacto__datos li a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 64rem) { .contacto { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--wp--preset--spacing--60); } }
+@media (max-width: 48rem) { .contacto { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) { .contacto .campos { grid-template-columns: minmax(0, 1fr); } }
