@@ -140,6 +140,10 @@ El código usa el prefijo `zautoz_` y los textos se pueden traducir con el domin
 
 Si encuentras una vulnerabilidad, no abras una incidencia pública. Avisa en privado a [@franco77](https://github.com/franco77).
 
+## Licencia
+
+Zautoz es software libre: puedes redistribuirlo y modificarlo según la [Licencia Pública General de GNU](LICENSE), versión 2 o, si lo prefieres, cualquier versión posterior. Se distribuye sin ninguna garantía.
+
 ## Créditos
 
 Desarrollado por Juan David Franco para ZZ Contigo.
