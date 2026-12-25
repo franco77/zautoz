@@ -1,9 +1,11 @@
 * text=auto eol=lf
 *.woff2 binary
 *.webp binary
+*.jpg binary
 # Fuera del paquete que se instala en las tiendas
 /docs export-ignore
 /tests export-ignore
+/README.md export-ignore
 /.gitignore export-ignore
 /.gitattributes export-ignore
 /composer.* export-ignore
