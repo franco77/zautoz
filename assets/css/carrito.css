@@ -38,6 +38,9 @@
 .cart_totals { position: sticky; top: var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--50); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); }
 .cart_totals h2 { margin: 0 0 var(--wp--preset--spacing--30); font-size: 1.3rem; }
 .cart_totals .order-total strong { font-weight: inherit; }
+.cart_totals .woocommerce-shipping-methods { margin: 0; padding: 0; list-style: none; }
+/* Con retiro en tienda no hay dirección de destino que mostrar ni que cambiar. */
+.solo-retiro :is(.woocommerce-shipping-destination, .woocommerce-shipping-calculator) { display: none; }
 .cart-collaterals { height: 100%; }
 .woocommerce .checkout-button { width: 100%; min-height: 3.5rem; margin-top: var(--wp--preset--spacing--30); font-size: 1.15rem; }
 .cart-discount a { color: inherit; }

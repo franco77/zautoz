@@ -57,13 +57,16 @@ function zautoz_is_paying(): bool {
 }
 
 /**
- * Marca la página de pago, que no lleva pie.
+ * Marca la página de pago, que no lleva pie, y el carrito de las tiendas que solo ofrecen retiro.
  *
  * @param string[] $classes Clases del body.
  */
 function zautoz_paying_body_class( $classes ) {
 	if ( zautoz_is_paying() ) {
 		$classes[] = 'pagando';
+	}
+	if ( is_cart() && zautoz_pickup_only() ) {
+		$classes[] = 'solo-retiro';
 	}
 
 	return $classes;

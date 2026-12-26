@@ -138,3 +138,15 @@ test( 'sin JavaScript se cambia la cantidad', async ( { browser, baseURL } ) => 
 	await expect( total( page ) ).toContainText( '15,00' );
 	await context.close();
 } );
+
+test( 'con solo retiro en tienda no se habla de dirección de envío', async ( { page } ) => {
+	await llenar( page, [ 1216 ] );
+	// La tienda local no tiene zonas de envío: se añade la fila que pinta WooCommerce cuando las hay.
+	await page.locator( '.cart_totals' ).evaluate( ( caja ) => caja.insertAdjacentHTML(
+		'beforeend',
+		'<ul class="woocommerce-shipping-methods"><li>Retiro</li></ul><p class="woocommerce-shipping-destination">Enviar a Bolívar.</p><form class="woocommerce-shipping-calculator">Cambiar</form>'
+	) );
+	await expect( page.locator( '.woocommerce-shipping-methods' ) ).toHaveCSS( 'list-style-type', 'none' );
+	await expect( page.locator( '.woocommerce-shipping-destination' ) ).toBeHidden();
+	await expect( page.locator( '.woocommerce-shipping-calculator' ) ).toBeHidden();
+} );
