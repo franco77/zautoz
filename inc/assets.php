@@ -21,6 +21,10 @@ function zautoz_enqueue_styles(): void {
 		zautoz_enqueue_style( 'contacto', array( 'zautoz-base' ) );
 	}
 
+	if ( is_404() ) {
+		zautoz_enqueue_style( 'perdida', array( 'zautoz-base' ) );
+	}
+
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
@@ -37,6 +41,11 @@ function zautoz_enqueue_styles(): void {
 	}
 
 	if ( is_front_page() && ! is_home() ) {
+		zautoz_enqueue_style( 'portada', array( 'zautoz-catalogo' ) );
+	}
+
+	// Usa las categorías con foto de la portada.
+	if ( is_404() ) {
 		zautoz_enqueue_style( 'portada', array( 'zautoz-catalogo' ) );
 	}
 

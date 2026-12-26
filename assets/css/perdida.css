@@ -1,0 +1,37 @@
+/* Página no encontrada. El 404 se apoya en la huella, que cruza la pantalla a ras del borde inferior. */
+.perdida { --suelo: 4.5rem; position: relative; overflow: hidden; padding-bottom: var(--suelo); background: var(--wp--preset--color--fondo); }
+.perdida > .marco { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: end; column-gap: var(--wp--preset--spacing--70); }
+.perdida__texto { align-self: center; padding-block: var(--wp--preset--spacing--70); }
+.perdida h1 { margin: 0; font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem); line-height: 1.02; text-wrap: balance; }
+.perdida p { max-width: 32rem; margin: var(--wp--preset--spacing--40) 0 var(--wp--preset--spacing--50); font-size: 1.1rem; text-wrap: pretty; }
+.perdida .buscador [type="search"] { height: 3.5rem; }
+.perdida__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wp--preset--spacing--30); margin-top: var(--wp--preset--spacing--40); }
+.perdida__acciones .boton { min-height: 3.25rem; }
+.perdida__inicio { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--wp--preset--spacing--20); color: inherit; text-underline-offset: 0.25em; }
+
+.perdida__numero { display: block; width: 100%; height: auto; overflow: visible; color: var(--wp--preset--color--negro); }
+.perdida__numero text { fill: currentColor; font-size: 340px; font-weight: 900; font-stretch: 125%; }
+.perdida__flanco { stroke: var(--wp--preset--color--gris); }
+.perdida__aro { stroke: var(--wp--preset--color--acento); }
+.perdida__caucho { transform-origin: 392px 120px; }
+.perdida__huella { top: calc(100% - var(--suelo) / 2); left: 50%; width: calc(var(--suelo) - 0.75rem); height: calc(100vw + 4rem); margin: calc(-50vw - 2rem) 0 0 calc((var(--suelo) - 0.75rem) / -2); transform: rotate(90deg); }
+
+/* El caucho termina de rodar mientras se marca la huella. */
+@media (prefers-reduced-motion: no-preference) {
+	.perdida__caucho { animation: rodar 1.5s cubic-bezier(0.15, 0.6, 0.2, 1) both; }
+	@keyframes rodar { from { transform: rotate(-270deg); } }
+}
+
+.perdida__categorias h2 { margin: 0 0 var(--wp--preset--spacing--40); }
+.perdida__categorias ul { margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 64rem) {
+	.perdida > .marco { grid-template-columns: minmax(0, 1fr); }
+	.perdida__texto { max-width: 38rem; padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50); }
+	.perdida__numero { width: min(100%, 36rem); }
+}
+@media (max-width: 48rem) {
+	.perdida { --suelo: 3.25rem; }
+	.perdida__acciones .boton { flex: 1 1 auto; }
+	.perdida__numero { width: min(86%, 24rem); margin-inline: auto; }
+}
