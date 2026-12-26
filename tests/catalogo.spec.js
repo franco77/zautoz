@@ -101,3 +101,31 @@ test( 'cabecera del catálogo: ruta, título y foto dentro del contenido', async
 	await expect( page.locator( '.woocommerce-breadcrumb' ) ).toHaveCount( 1 );
 	await expect( page.locator( '.cabecera-pagina' ) ).toHaveCount( 0 );
 } );
+
+test( 'los puntos salen una sola vez por tarjeta y no tapan el corazón', async ( { page } ) => {
+	for ( const ruta of [ '/', '/tienda/' ] ) {
+		for ( const width of [ 390, 1040, 1366 ] ) {
+			await page.setViewportSize( { width, height: 900 } );
+			await page.goto( ruta );
+			const pastillas = page.locator( '.rejilla .wc-rewards-loop-product' );
+			test.skip( ! await pastillas.count(), 'Necesita WC Rewards con los puntos en las tarjetas.' );
+			await expect( pastillas.first() ).toHaveText( /Gana\s+[\d.]+\s+puntos/ );
+			expect( await page.locator( '.wc-rewards-points-badge-overlay:visible' ).count() ).toBe( 0 );
+			const sueltas = await pastillas.evaluateAll( ( lista ) => lista.filter( ( e ) => {
+				const pastilla = e.getBoundingClientRect();
+				const tarjeta = e.closest( '.product' ).getBoundingClientRect();
+				const boton = e.closest( '.tarjeta__pie' ).querySelector( '.button' ).getBoundingClientRect();
+				return pastilla.right > tarjeta.right + 1 || ( pastilla.right > boton.left && pastilla.bottom > boton.top );
+			} ).length );
+			expect( sueltas, `${ ruta } a ${ width }px` ).toBe( 0 );
+			// Sin la pastilla queda la insignia de la foto, lejos del corazón.
+			await pastillas.evaluateAll( ( lista ) => lista.forEach( ( e ) => e.remove() ) );
+			const tapados = await page.locator( '.rejilla .wc-rewards-points-badge-overlay' ).evaluateAll( ( lista ) => lista.filter( ( e ) => {
+				const insignia = e.getBoundingClientRect();
+				const corazon = e.closest( '.product' ).querySelector( '.zz-deseo' )?.getBoundingClientRect();
+				return ! insignia.width || ( corazon && insignia.top < corazon.bottom );
+			} ).length );
+			expect( tapados ).toBe( 0 );
+		}
+	}
+} );
