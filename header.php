@@ -25,6 +25,7 @@ $zautoz_tienda = class_exists( 'WooCommerce' );
 		<?php if ( $zautoz_tienda ) : ?>
 			<?php echo zautoz_search_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
 			<div class="accesos">
+				<?php zautoz_dark_mode_button(); ?>
 				<a class="acceso" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php esc_attr_e( 'Mi cuenta', 'zautoz' ); ?>">
 					<?php zautoz_icon( 'cuenta' ); ?>
 					<span class="acceso__texto"><?php esc_html_e( 'Mi cuenta', 'zautoz' ); ?></span>

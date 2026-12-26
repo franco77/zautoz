@@ -1,0 +1,72 @@
+/*
+ * Modo oscuro. Solo se carga si la tienda lo permite.
+ * Los nombres de la paleta siguen siendo los de theme.json: aquí "blanco" es el fondo y "negro" lo que resalta sobre él.
+ */
+:root[data-tema="oscuro"],
+:root[data-tema="oscuro"] .sugerencias {
+	color-scheme: dark;
+	--wp--preset--color--blanco: #1d2023;
+	--wp--preset--color--fondo: #2a2e32;
+	--wp--preset--color--linea: #3f454b;
+	--wp--preset--color--gris: #adb4bb;
+	--wp--preset--color--tinta: #eceef0;
+	--wp--preset--color--negro: #eceef0;
+	--wp--custom--bien: #62cd8c;
+	--wp--custom--mal: #ff9389;
+	--wp--custom--foco: #82b6ff;
+}
+
+/* Zonas que ya eran negras: conservan sus colores, un tono más hondas que la página. */
+:root[data-tema="oscuro"] :is(.cabecera, .pie, .barra-movil, .ayuda, .promo--negro, .slide--oscuro, .slide--foto, .slider__mando, .cifras, .contacto__datos, .cuenta__saludo, .carrito-vacio, .wcr-balance, .has-negro-background-color) {
+	--wp--preset--color--blanco: #fff;
+	--wp--preset--color--fondo: #eff1f3;
+	--wp--preset--color--linea: #d6dade;
+	--wp--preset--color--gris: #5a6067;
+	--wp--preset--color--tinta: #1b1d1f;
+	--wp--preset--color--negro: #111315;
+}
+
+/* Placas de las fotos: siguen claras, porque los productos están fotografiados sobre blanco. */
+:root[data-tema="oscuro"] :is(.tarjeta__foto, .sugerencia__foto, .ficha__foto, .rapida__foto, .cart_item .product-thumbnail, .pedido__foto):has(img),
+:root[data-tema="oscuro"] :is(.ficha__miniaturas a, .ampliada, .marcas a:has(img)) {
+	color-scheme: light;
+	--wp--preset--color--blanco: #fff;
+	--wp--preset--color--fondo: #e6e8eb;
+	--wp--preset--color--linea: #d6dade;
+	--wp--preset--color--gris: #5a6067;
+	--wp--preset--color--tinta: #1b1d1f;
+	--wp--preset--color--negro: #16181a;
+	--wp--custom--foco: #1467d6;
+	color: var(--wp--preset--color--tinta);
+}
+:root[data-tema="oscuro"] .etiqueta { background: #1b1d1f; color: #fff; }
+:root[data-tema="oscuro"] .marcas a:has(img) { background: var(--wp--preset--color--fondo); }
+
+/* Portada: cada foto lleva su placa clara, cortada en diagonal como la huella. */
+:root[data-tema="oscuro"] :is(.slide--claro .slide__foto, .apertura > .wp-block-media-text__media)::before { content: ""; position: absolute; inset: 0 -50vw 0 -2rem; background: #e6e8eb; clip-path: polygon(9rem 0, 100% 0, 100% 100%, 0 100%); }
+:root[data-tema="oscuro"] .categoria { position: relative; isolation: isolate; }
+:root[data-tema="oscuro"] .categoria:has(img)::before { content: ""; position: absolute; inset: 0 0 0 46%; z-index: -1; background: #e6e8eb; clip-path: polygon(3.5rem 0, 100% 0, 100% 100%, 0 100%); }
+:root[data-tema="oscuro"] .categoria img { width: 44%; }
+:root[data-tema="oscuro"] .promo:not(.promo--negro) img { background: #fff; mix-blend-mode: normal; }
+
+@media (max-width: 48rem) {
+	:root[data-tema="oscuro"] :is(.slide--claro .slide__foto, .apertura > .wp-block-media-text__media)::before { inset: 0 -50vw; clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%); }
+	:root[data-tema="oscuro"] .categorias li:not(:first-child) .categoria::before { inset: 42% 0 0; clip-path: polygon(0 1.5rem, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* Botón para cambiar. Sin JavaScript no aparece. */
+.cambiar-tema { display: none; }
+:root[data-tema] .accesos .cambiar-tema { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+:root[data-tema] .panel-menu .cambiar-tema { display: flex; align-items: center; gap: var(--wp--preset--spacing--30); width: 100%; height: auto; min-height: 3.25rem; margin-top: var(--wp--preset--spacing--40); font-weight: 600; }
+.cambiar-tema .icono:last-of-type, :root[data-tema="oscuro"] .cambiar-tema .icono:first-of-type { display: none; }
+:root[data-tema="oscuro"] .cambiar-tema .icono:last-of-type { display: block; }
+.cambiar-tema__estado { margin-left: auto; color: var(--wp--preset--color--gris); font-weight: 400; }
+.cambiar-tema__estado::before { content: attr(data-no); }
+:root[data-tema="oscuro"] .cambiar-tema__estado::before { content: attr(data-si); }
+
+/* Ajustes sueltos */
+:root[data-tema="oscuro"] .bloque-productos--ofertas .etiqueta { background: #eceef0; color: #16181a; }
+:root[data-tema="oscuro"] .zz-deseo--texto { color: inherit; }
+:root[data-tema="oscuro"] .summary > .wc-rewards-product-points { border-color: var(--wp--preset--color--linea); background: var(--wp--preset--color--fondo); color: var(--wp--preset--color--tinta); }
+:root[data-tema="oscuro"] .summary > .wc-rewards-product-points .wc-rewards-icon { background: none; color: var(--wp--preset--color--acento); }
+:root[data-tema="oscuro"] .coupon .input-text { background: var(--wp--preset--color--blanco); color: inherit; }

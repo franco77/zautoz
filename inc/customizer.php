@@ -98,6 +98,25 @@ function zautoz_customize_register( WP_Customize_Manager $wp_customize ): void {
 			)
 		);
 	}
+
+	$wp_customize->add_setting(
+		'zautoz_sucursal[oscuro]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => '',
+			'sanitize_callback' => static fn( $value ): string => $value ? '1' : '',
+		)
+	);
+	$wp_customize->add_control(
+		'zautoz_sucursal[oscuro]',
+		array(
+			'type'        => 'checkbox',
+			'section'     => 'zautoz_colores',
+			'label'       => __( 'Permitir modo oscuro', 'zautoz' ),
+			'description' => __( 'Añade un botón con una luna. La tienda abre siempre en claro y cada cliente decide si la oscurece.', 'zautoz' ),
+		)
+	);
 }
 
 /**

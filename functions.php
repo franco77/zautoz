@@ -13,6 +13,7 @@ require_once get_theme_file_path( 'inc/color.php' );
 require_once get_theme_file_path( 'inc/sucursal.php' );
 require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/iconos.php' );
+require_once get_theme_file_path( 'inc/oscuro.php' );
 require_once get_theme_file_path( 'inc/navegacion.php' );
 require_once get_theme_file_path( 'inc/contacto.php' );
 

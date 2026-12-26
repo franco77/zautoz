@@ -69,6 +69,7 @@ if ( ! $zautoz_tienda || ! zautoz_is_paying() ) :
 			<?php zautoz_categories_list(); ?>
 		</nav>
 	<?php endif; ?>
+	<?php zautoz_dark_mode_button( true ); ?>
 	<?php zautoz_menu_contact(); ?>
 </div>
 <nav class="barra-movil" aria-label="<?php esc_attr_e( 'Accesos rápidos', 'zautoz' ); ?>">

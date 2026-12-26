@@ -20,7 +20,7 @@ add_action( 'update_option_zautoz_sucursal', 'zautoz_refresh_pages', 10, 0 );
 /**
  * Devuelve un dato de la sucursal, o una cadena vacía si no se ha configurado.
  *
- * @param string $key nombre, primario, acento, telefono, telefono_2, whatsapp, correo, horario, direccion o mapa.
+ * @param string $key nombre, primario, acento, telefono, telefono_2, whatsapp, correo, horario, direccion, mapa u oscuro.
  */
 function zautoz_sucursal( string $key ): string {
 	$data  = get_option( 'zautoz_sucursal', array() );
