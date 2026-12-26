@@ -20,6 +20,9 @@ function zautoz_enqueue_styles(): void {
 	if ( is_page_template( 'page-contacto.php' ) ) {
 		zautoz_enqueue_style( 'contacto', array( 'zautoz-base' ) );
 	}
+	if ( is_page_template( 'page-cabecera.php' ) ) {
+		zautoz_enqueue_style( 'informativa', array( 'zautoz-base' ) );
+	}
 
 	if ( is_404() ) {
 		zautoz_enqueue_style( 'perdida', array( 'zautoz-base' ) );

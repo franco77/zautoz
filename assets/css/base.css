@@ -182,8 +182,9 @@ button, input, select, textarea { font: inherit; }
 .cabecera-pagina > .marco { position: relative; z-index: 1; padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--70); }
 .cabecera-pagina h1 { margin: 0; font-size: var(--wp--preset--font-size--portada); font-weight: 800; font-stretch: 122%; line-height: 0.98; letter-spacing: -0.03em; overflow-wrap: break-word; }
 .cabecera-pagina__texto { max-width: 38rem; margin: var(--wp--preset--spacing--40) 0 0; font-size: 1.15rem; }
-/* Texto corrido: un renglón cómodo de leer */
-.lectura { max-width: 46rem; font-size: 1.1rem; line-height: 1.65; }
+/* Texto corrido: un renglón cómodo de leer. Columnas, grupos y demás secciones usan todo el ancho. */
+.lectura { font-size: 1.1rem; line-height: 1.65; }
+.lectura > :is(p, h2, h3, h4, h5, h6, ul, ol, blockquote, figure, pre, details):not(.alignwide, .alignfull) { max-width: 46rem; }
 .lectura > :first-child { margin-top: 0; }
 .lectura h2 { margin: var(--wp--preset--spacing--70) 0 0; }
 .lectura p { margin: var(--wp--preset--spacing--40) 0 0; }

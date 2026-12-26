@@ -2,7 +2,7 @@
 
 Tema de WooCommerce para tiendas de repuestos y accesorios de motos y carros. Lo usa ZZ Contigo para dar la misma imagen a todas sus sucursales, cada una con su logotipo, su color y sus datos.
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.20.1-f47b20)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.21.0-f47b20)
 ![WordPress](https://img.shields.io/badge/WordPress-7.0%2B-16181a)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-10.0%2B-16181a)
 ![PHP](https://img.shields.io/badge/PHP-8.1%2B-16181a)
@@ -83,7 +83,7 @@ No hay que compilar nada: el CSS y el JavaScript se usan tal como están en el r
 
 El carrito y el pago usan la versión clásica de WooCommerce. Sus páginas deben contener `[woocommerce_cart]` y `[woocommerce_checkout]`, no los bloques.
 
-Para las páginas hay dos plantillas: **Contacto**, con el formulario y los datos de la tienda, y **Con cabecera**, para páginas informativas.
+Para las páginas hay dos plantillas: **Contacto**, con el formulario y los datos de la tienda, y **Con cabecera**, para páginas informativas. Para esta última hay un patrón «Nosotros», con historia, datos, visión y misión.
 
 ### Bloques de la portada
 

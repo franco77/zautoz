@@ -53,3 +53,15 @@ test( 'se puede agregar un producto al carrito', async ( { page } ) => {
 	const carrito = await page.request.get( '/wp-json/wc/store/v1/cart' );
 	expect( ( await carrito.json() ).items_count ).toBe( 1 );
 } );
+
+test( 'páginas informativas: el texto suelto es angosto y las secciones usan todo el ancho', async ( { page } ) => {
+	await page.route( /^https?:\/\/(?!zzexpress\.test)/, ( r ) => r.abort() );
+	await page.setViewportSize( { width: 1400, height: 900 } );
+	await page.goto( '/nosotros/' );
+	const anchos = await page.evaluate( () => {
+		const caja = document.querySelector( '.lectura' );
+		caja.innerHTML = '<p>Texto</p><div class="wp-block-columns alignwide historia"><p>Texto</p></div><div>HTML propio</div>';
+		return [ ...caja.children ].map( ( e ) => e.getBoundingClientRect().width );
+	} );
+	expect( anchos ).toEqual( [ 736, 1280, 1280 ] );
+} );

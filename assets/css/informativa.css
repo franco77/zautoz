@@ -1,0 +1,30 @@
+/* Secciones para páginas informativas: patrón «Nosotros». */
+.historia, .principios { gap: var(--wp--preset--spacing--70); margin: 0; }
+.historia { padding-top: var(--wp--preset--spacing--50); }
+.historia h2, .principios h2 { margin: 0; text-wrap: balance; }
+.historia h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); font-weight: 800; font-stretch: 118%; line-height: 1.05; }
+.historia p, .principios p { margin: var(--wp--preset--spacing--40) 0 0; }
+.historia .wp-block-image, .principios .wp-block-image { margin: 0; }
+.historia .wp-block-image img, .principios .wp-block-image img { display: block; width: 100%; object-fit: cover; }
+.historia img:not([src]), .principios img:not([src]) { display: none; }
+.historia .wp-block-image img { aspect-ratio: 4 / 3; border-radius: var(--wp--custom--radio) var(--wp--custom--radio) 0 0; }
+
+/* Datos: cada párrafo empieza por el número en negrita. */
+.cifras { display: grid; gap: var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--50); border-top: 4px solid var(--wp--preset--color--acento); border-radius: 0 0 var(--wp--custom--radio) var(--wp--custom--radio); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
+.cifras p { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: var(--wp--preset--spacing--40); margin: 0; font-size: 1rem; line-height: 1.35; }
+.cifras strong { font-size: 2.6rem; font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -0.02em; }
+
+.principios { gap: var(--wp--preset--spacing--40); margin-top: var(--wp--preset--spacing--80); }
+.principios > .wp-block-column { overflow: hidden; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); }
+.principios .wp-block-image img { aspect-ratio: 2 / 1; }
+.principios h2, .principios p { margin-inline: var(--wp--preset--spacing--60); }
+.principios h2 { margin-top: var(--wp--preset--spacing--50); }
+.principios > .wp-block-column > :last-child { margin-bottom: var(--wp--preset--spacing--60); }
+
+@media (max-width: 64rem) { .historia { gap: var(--wp--preset--spacing--60); } .cifras p { grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--10); } }
+@media (max-width: 48rem) {
+	.principios { margin-top: var(--wp--preset--spacing--70); }
+	.principios h2, .principios p { margin-inline: var(--wp--preset--spacing--50); }
+	.cifras p { grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--wp--preset--spacing--30); }
+	.cifras strong { font-size: 2.2rem; }
+}
