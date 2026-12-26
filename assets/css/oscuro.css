@@ -14,6 +14,13 @@
 	--wp--custom--bien: #62cd8c;
 	--wp--custom--mal: #ff9389;
 	--wp--custom--foco: #82b6ff;
+	/* Plugin de puntos: sus botones llevan siempre letra blanca. */
+	--zz-color-graphite: #111315;
+	--zz-color-primary: #4a5158;
+	--zz-color-primary-hover: #5a6067;
+	--zz-color-surface-raised: #1d2023;
+	--zz-color-secondary-text: #eceef0;
+	--zz-color-warning: #fbbf24;
 }
 
 /* Zonas que ya eran negras: conservan sus colores, un tono más hondas que la página. */

@@ -111,3 +111,21 @@ function zautoz_visible_on_black( string $hex ): string {
 
 	return vsprintf( '#%02x%02x%02x', $rgb );
 }
+
+/**
+ * Aclara lo justo un color de botón para el modo oscuro: que se distinga de la página y que su letra se lea (4,5:1).
+ *
+ * @param string $hex Color #rrggbb ya saneado.
+ */
+function zautoz_button_on_dark( string $hex ): string {
+	$rgb   = zautoz_rgb( $hex );
+	$light = zautoz_luminance( $rgb );
+
+	// L >= 0,15 da más de 2,5:1 sobre los fondos oscuros. Entre 0,183 y 0,217 ninguna letra llega a 4,5:1.
+	while ( $light < 0.15 || ( $light > 0.183 && $light < 0.217 ) ) {
+		$rgb   = zautoz_mix( $rgb, 255, 0.04 );
+		$light = zautoz_luminance( $rgb );
+	}
+
+	return vsprintf( '#%02x%02x%02x', $rgb );
+}

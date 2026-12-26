@@ -44,6 +44,16 @@ function zautoz_enqueue_dark_mode(): void {
 	}
 
 	zautoz_enqueue_style( 'oscuro', array( 'zautoz-base' ) );
+	$primary = zautoz_button_on_dark( zautoz_sucursal( 'primario' ) );
+	wp_add_inline_style(
+		'zautoz-oscuro',
+		sprintf(
+			':root[data-tema="oscuro"]{--wp--preset--color--primario:%1$s;--wp--custom--primario-activo:%2$s;--wp--custom--primario-texto:%3$s}',
+			$primary,
+			zautoz_hover_color( $primary ),
+			zautoz_text_color( $primary )
+		)
+	);
 	$file = 'assets/js/oscuro.js';
 	wp_enqueue_script(
 		'zautoz-oscuro',

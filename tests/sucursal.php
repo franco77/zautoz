@@ -47,7 +47,8 @@ $probar( 'el principal no cambia con el acento', str_contains( $con( array( 'ace
 $luz       = static fn( string $c ): float => zautoz_luminance( zautoz_rgb( $c ) ) + 0.05;
 $contraste = static fn( string $a, string $b ): float => max( $luz( $a ), $luz( $b ) ) / min( $luz( $a ), $luz( $b ) );
 // Una muestra de todo el espacio de color: cualquier elección debe dar botones legibles.
-$peor = array( 99, 99, 99, 99 );
+$peor   = array( 99, 99, 99, 99 );
+$oscuro = array( 99, 99, 99 );
 $tono = array( 0, 32, 64, 96, 112, 128, 144, 160, 192, 224, 255 );
 foreach ( $tono as $r ) {
 	foreach ( $tono as $g ) {
@@ -55,10 +56,15 @@ foreach ( $tono as $r ) {
 			$c     = zautoz_readable_button( sprintf( '#%02x%02x%02x', $r, $g, $b ) );
 			$letra = zautoz_text_color( $c );
 			$peor  = array_map( 'min', $peor, array( $contraste( $c, $letra ), $contraste( zautoz_hover_color( $c ), $letra ), $contraste( $c, '#ffffff' ), $contraste( zautoz_visible_on_black( $c ), $negro ) ) );
+			$d      = zautoz_button_on_dark( $c );
+			$letra  = zautoz_text_color( $d );
+			$oscuro = array_map( 'min', $oscuro, array( $contraste( $d, $letra ), $contraste( zautoz_hover_color( $d ), $letra ), $contraste( $d, '#2a2e32' ) ) );
 		}
 	}
 }
 $probar( vsprintf( 'botón legible con 1331 colores: letra %.2f, ratón %.2f, sobre blanco %.2f, foco sobre negro %.2f', $peor ), $peor[0] >= 4.5 && $peor[1] >= 4.5 && $peor[2] >= 1.3 && $peor[3] >= 3 );
+$probar( vsprintf( 'en modo oscuro con 1331 colores: letra %.2f, ratón %.2f, sobre el fondo %.2f', $oscuro ), $oscuro[0] >= 4.5 && $oscuro[1] >= 4.5 && $oscuro[2] >= 2.5 );
+$probar( 'el naranja no cambia en modo oscuro', '#f47b20' === zautoz_button_on_dark( '#f47b20' ) );
 $hoja = $con( array( 'primario' => '#1d4ed8' ), 'wp_get_global_stylesheet' );
 $probar( 'el principal llega a la hoja de estilos con letra blanca', str_contains( $hoja, '--wp--preset--color--primario: #1d4ed8' ) && str_contains( $hoja, '--wp--custom--primario-texto: #ffffff' ) );
 $hoja = $con( array(), 'wp_get_global_stylesheet' );
@@ -70,6 +76,14 @@ $probar( 'WhatsApp rechaza un número sin código de país', zautoz_validate_wha
 $probar( 'WhatsApp acepta un número correcto', ! zautoz_validate_whatsapp( new WP_Error(), '58 424 0000000' )->has_errors() );
 $probar( 'WhatsApp admite quedar vacío', ! zautoz_validate_whatsapp( new WP_Error(), '' )->has_errors() );
 $probar( 'sin número no hay enlace', '' === $con( array(), 'zautoz_whatsapp_url' ) );
+
+$oscuro = static function () use ( $parte ): string {
+	ob_start();
+	zautoz_dark_mode_script();
+	return ob_get_clean() . $parte( 'header.php' ) . $parte( 'footer.php' );
+};
+$probar( 'modo oscuro apagado: ni botón ni script', ! preg_match( '/cambiar-tema|zautoz-tema/', $con( array(), $oscuro ) ) );
+$probar( 'modo oscuro permitido: script y dos botones', 2 === substr_count( $con( array( 'oscuro' => '1' ), $oscuro ), 'class="cambiar-tema"' ) && str_contains( $con( array( 'oscuro' => '1' ), $oscuro ), 'zautoz-tema' ) );
 
 $malo = '<script>alert(1)</script>" onx="';
 $pie  = $con( array_fill_keys( array( 'nombre', 'telefono', 'telefono_2', 'horario', 'direccion', 'correo' ), $malo ), static fn() => $parte( 'footer.php' ) );

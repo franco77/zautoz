@@ -1,4 +1,5 @@
 const { test, expect } = require( '@playwright/test' );
+const contraste = require( './apoyo/contraste' );
 const { execFileSync } = require( 'child_process' );
 const fs = require( 'fs' );
 const path = require( 'path' );
@@ -186,6 +187,21 @@ test( 'Mi cuenta: menú, último pedido y secciones de los plugins', async ( { p
 	await expect( page.locator( 'main' ) ).not.toContainText( 'Confirm your' );
 	await page.locator( '.woocommerce-orders-table__row a.view' ).first().click();
 	await expect( page.locator( '.woocommerce-order-details' ) ).toBeVisible();
+} );
+
+test( 'modo oscuro: el pago y Mi cuenta con pedidos se leen bien', async ( { page, context, baseURL } ) => {
+	await context.addCookies( [ { name: sesion.name, value: sesion.value, url: baseURL } ] );
+	await page.addInitScript( () => localStorage.setItem( 'zautoz-tema', 'oscuro' ) );
+	await page.goto( '/mi-cuenta/orders/' );
+	const pedido = await page.locator( '.woocommerce-orders-table__row a' ).first().getAttribute( 'href' );
+	const pagar = datos( 'pendiente', String( sesion.id ) );
+	for ( const width of [ 390, 1366 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		for ( const ruta of [ '/mi-cuenta/', '/mi-cuenta/orders/', pedido, '/mi-cuenta/rewards-points/', '/mi-cuenta/edit-account/', '/mi-cuenta/lista-de-deseos/', pagar ] ) {
+			await page.goto( ruta );
+			expect( await contraste( page ), `${ ruta } a ${ width }px` ).toEqual( [] );
+		}
+	}
 } );
 
 test( 'registro: crea la cuenta desde Mi cuenta', async ( { browser, baseURL } ) => {
