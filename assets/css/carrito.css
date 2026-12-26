@@ -56,7 +56,7 @@
 .carrito-vacio h2 .icono { width: 1.1em; height: 1.1em; }
 .carrito-vacio p { margin: var(--wp--preset--spacing--30) 0 var(--wp--preset--spacing--50); font-size: 1.1rem; }
 .carrito-vacio .buscador [type="search"] { height: 3.5rem; border-color: transparent; }
-.carrito-vacio .buscador [type="search"]:focus-visible { outline-color: var(--wp--preset--color--naranja); outline-offset: 0; }
+.carrito-vacio .buscador [type="search"]:focus-visible { outline-color: var(--wp--custom--primario-sobre-negro); outline-offset: 0; }
 .carrito-vacio__acciones { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--30); margin-top: var(--wp--preset--spacing--40); }
 .carrito-vacio__acciones .boton { min-height: 3.25rem; padding-inline: var(--wp--preset--spacing--50); }
 .carrito-vacio a:focus-visible, .carrito-vacio button:focus-visible { outline-color: var(--wp--preset--color--blanco); }

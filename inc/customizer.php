@@ -1,6 +1,6 @@
 <?php
 /**
- * Panel "Sucursal" en Apariencia > Personalizar.
+ * Paneles "Sucursal" y "Colores de la tienda" en Apariencia > Personalizar.
  *
  * @package Zautoz
  */
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'customize_register', 'zautoz_customize_register' );
 
 /**
- * Registra los campos de la sucursal.
+ * Registra los campos de la sucursal y sus colores.
  *
  * @param WP_Customize_Manager $wp_customize Gestor del personalizador.
  */
@@ -62,27 +62,42 @@ function zautoz_customize_register( WP_Customize_Manager $wp_customize ): void {
 		);
 	}
 
-	$wp_customize->add_setting(
-		'zautoz_sucursal[acento]',
+	$wp_customize->add_section(
+		'zautoz_colores',
 		array(
-			'type'              => 'option',
-			'capability'        => 'edit_theme_options',
-			'default'           => ZAUTOZ_ACENTO,
-			'sanitize_callback' => 'sanitize_hex_color',
+			'title'       => __( 'Colores de la tienda', 'zautoz' ),
+			'description' => __( 'Elige un color y mira el resultado al lado. Nada cambia en la tienda hasta que pulses «Publicar». Para volver al color original, abre el selector y pulsa «Predeterminado».', 'zautoz' ),
+			'priority'    => 26,
 		)
 	);
-	$wp_customize->add_control(
-		new WP_Customize_Color_Control(
-			$wp_customize,
-			'zautoz_sucursal[acento]',
+
+	$colors = array(
+		'primario' => array( ZAUTOZ_PRIMARIO, __( 'Color principal', 'zautoz' ), __( 'Botones de comprar y buscar. Usa el mismo en todas las sucursales. La letra del botón se ajusta sola para que se lea.', 'zautoz' ) ),
+		'acento'   => array( ZAUTOZ_ACENTO, __( 'Color de la sucursal', 'zautoz' ), __( 'Distingue a esta sucursal: la línea de la cabecera, la huella de caucho y el punto junto al nombre. Elige uno diferente del principal.', 'zautoz' ) ),
+	);
+
+	foreach ( $colors as $key => list( $default, $label, $description ) ) {
+		$wp_customize->add_setting(
+			"zautoz_sucursal[{$key}]",
 			array(
-				'section'     => 'zautoz_sucursal',
-				'label'       => __( 'Color de la sucursal', 'zautoz' ),
-				'description' => __( 'Acompaña al nombre de la sucursal. Si es muy oscuro, se aclara para que se vea sobre el negro. Evita rojo, amarillo y verde: se confunden con avisos y disponibilidad.', 'zautoz' ),
-				'priority'    => 11,
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'default'           => $default,
+				'sanitize_callback' => 'sanitize_hex_color',
 			)
-		)
-	);
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				"zautoz_sucursal[{$key}]",
+				array(
+					'section'     => 'zautoz_colores',
+					'label'       => $label,
+					'description' => $description,
+				)
+			)
+		);
+	}
 }
 
 /**

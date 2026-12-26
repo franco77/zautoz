@@ -42,7 +42,28 @@ foreach ( array( '#000000', '#0000ff', '#123', '#7a0000', '#19b5a5', '#ffffff', 
 }
 $probar( 'un color visible no se altera', '#a78bfa' === $con( array( 'acento' => '#a78bfa' ), static fn() => zautoz_sucursal( 'acento' ) ) );
 $probar( 'el acento llega a la hoja de estilos', str_contains( $con( array( 'acento' => '#a78bfa' ), 'wp_get_global_stylesheet' ), '--wp--preset--color--acento: #a78bfa' ) );
-$probar( 'el naranja no cambia con el acento', str_contains( $con( array( 'acento' => '#a78bfa' ), 'wp_get_global_stylesheet' ), '--wp--preset--color--naranja: #f47b20' ) );
+$probar( 'el principal no cambia con el acento', str_contains( $con( array( 'acento' => '#a78bfa' ), 'wp_get_global_stylesheet' ), '--wp--preset--color--primario: #f47b20' ) );
+
+$luz       = static fn( string $c ): float => zautoz_luminance( zautoz_rgb( $c ) ) + 0.05;
+$contraste = static fn( string $a, string $b ): float => max( $luz( $a ), $luz( $b ) ) / min( $luz( $a ), $luz( $b ) );
+// Una muestra de todo el espacio de color: cualquier elección debe dar botones legibles.
+$peor = array( 99, 99, 99, 99 );
+$tono = array( 0, 32, 64, 96, 112, 128, 144, 160, 192, 224, 255 );
+foreach ( $tono as $r ) {
+	foreach ( $tono as $g ) {
+		foreach ( $tono as $b ) {
+			$c     = zautoz_readable_button( sprintf( '#%02x%02x%02x', $r, $g, $b ) );
+			$letra = zautoz_text_color( $c );
+			$peor  = array_map( 'min', $peor, array( $contraste( $c, $letra ), $contraste( zautoz_hover_color( $c ), $letra ), $contraste( $c, '#ffffff' ), $contraste( zautoz_visible_on_black( $c ), $negro ) ) );
+		}
+	}
+}
+$probar( vsprintf( 'botón legible con 1331 colores: letra %.2f, ratón %.2f, sobre blanco %.2f, foco sobre negro %.2f', $peor ), $peor[0] >= 4.5 && $peor[1] >= 4.5 && $peor[2] >= 1.3 && $peor[3] >= 3 );
+$hoja = $con( array( 'primario' => '#1d4ed8' ), 'wp_get_global_stylesheet' );
+$probar( 'el principal llega a la hoja de estilos con letra blanca', str_contains( $hoja, '--wp--preset--color--primario: #1d4ed8' ) && str_contains( $hoja, '--wp--custom--primario-texto: #ffffff' ) );
+$hoja = $con( array(), 'wp_get_global_stylesheet' );
+$probar( 'sin elegir nada: naranja con letra carbón', str_contains( $hoja, '--wp--preset--color--primario: #f47b20' ) && str_contains( $hoja, '--wp--custom--primario-texto: #16181a' ) );
+$probar( 'un principal inválido vuelve al naranja', '#f47b20' === $con( array( 'primario' => 'red;}</style>' ), static fn() => zautoz_sucursal( 'primario' ) ) );
 
 $probar( 'WhatsApp guarda solo dígitos', '584240000000' === zautoz_sanitize_whatsapp( '+58 (424) 000-0000' ) );
 $probar( 'WhatsApp rechaza un número sin código de país', zautoz_validate_whatsapp( new WP_Error(), '0424 0000000' )->has_errors() );

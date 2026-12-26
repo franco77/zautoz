@@ -11,8 +11,8 @@
 	padding: 0 var(--wp--preset--spacing--40);
 	border: 2px solid transparent;
 	border-radius: var(--wp--custom--radio);
-	background: var(--wp--preset--color--naranja);
-	color: var(--wp--preset--color--negro);
+	background: var(--wp--preset--color--primario);
+	color: var(--wp--custom--primario-texto);
 	font-size: 1rem;
 	font-weight: 700;
 	line-height: 1.2;
@@ -20,7 +20,7 @@
 	text-decoration: none;
 	cursor: pointer;
 }
-.boton:hover, .rejilla.rejilla.products .product a.button:hover { background: var(--wp--custom--naranja-activo); }
+.boton:hover, .rejilla.rejilla.products .product a.button:hover { background: var(--wp--custom--primario-activo); }
 .boton--negro { background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
 .boton--negro:hover { background: var(--wp--preset--color--gris); }
 .boton--borde { border-color: var(--wp--preset--color--tinta); background: none; color: var(--wp--preset--color--tinta); }
@@ -112,7 +112,7 @@
 .vacio { padding: var(--wp--preset--spacing--70) var(--wp--preset--spacing--50); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--fondo); text-align: center; }
 .vacio h2, .ayuda h2 { margin: 0; }
 .vacio__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--wp--preset--spacing--30); margin-top: var(--wp--preset--spacing--50); }
-.boton--blanco { background: var(--wp--preset--color--blanco); }
+.boton--blanco { background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); }
 .boton--blanco:hover { background: var(--wp--preset--color--linea); }
 .boton--contorno { border-color: currentColor; background: none; color: var(--wp--preset--color--blanco); }
 .boton--contorno:hover { border-color: var(--wp--preset--color--blanco); background: var(--wp--preset--color--blanco); color: var(--wp--preset--color--negro); }
@@ -186,8 +186,8 @@ form.cart .quantity input { width: 3rem; padding: 0; border: 0; background: none
 form.cart .quantity input::-webkit-inner-spin-button { appearance: none; }
 form.cart .quantity button { flex: 1; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font-size: 1.3rem; cursor: pointer; }
 form.cart .quantity button:hover { background: var(--wp--preset--color--fondo); }
-form.cart .single_add_to_cart_button { flex: 1 1 12rem; min-height: 3.25rem; padding: 0 var(--wp--preset--spacing--50); border: 0; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--naranja); color: var(--wp--preset--color--negro); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
-form.cart .single_add_to_cart_button:hover { background: var(--wp--custom--naranja-activo); }
+form.cart .single_add_to_cart_button { flex: 1 1 12rem; min-height: 3.25rem; padding: 0 var(--wp--preset--spacing--50); border: 0; border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--primario); color: var(--wp--custom--primario-texto); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+form.cart .single_add_to_cart_button:hover { background: var(--wp--custom--primario-activo); }
 form.cart .single_add_to_cart_button:is(.disabled, [aria-disabled="true"]) { opacity: 0.6; }
 .zz-deseo--texto, .ficha__whatsapp { display: inline-flex; align-items: center; gap: var(--wp--preset--spacing--20); min-height: 2.75rem; margin-right: var(--wp--preset--spacing--50); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 

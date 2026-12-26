@@ -2,7 +2,7 @@
 
 Tema de WooCommerce para tiendas de repuestos y accesorios de motos y carros. Lo usa ZZ Contigo para dar la misma imagen a todas sus sucursales, cada una con su logotipo, su color y sus datos.
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.19.0-f47b20)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.20.0-f47b20)
 ![WordPress](https://img.shields.io/badge/WordPress-7.0%2B-16181a)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-10.0%2B-16181a)
 ![PHP](https://img.shields.io/badge/PHP-8.1%2B-16181a)
@@ -30,7 +30,8 @@ El proyecto está en desarrollo: se prueba en un entorno local y en un sitio de 
 
 - Portada editable en el editor de WordPress, con siete bloques propios.
 - Sección «Slider» en el panel, con cuatro diseños, imagen para teléfonos y fechas de publicación.
-- Panel «Sucursal» para el nombre, los teléfonos, el WhatsApp, el horario, la dirección y el color de cada tienda.
+- Panel «Sucursal» para el nombre, los teléfonos, el WhatsApp, el horario y la dirección de cada tienda.
+- Dos colores por tienda, con vista previa: el principal, para comprar y buscar, y el distintivo de la sucursal. La letra de los botones se ajusta sola para que siempre se lea.
 
 | Catálogo | Ficha de producto |
 | --- | --- |
@@ -72,7 +73,8 @@ No hay que compilar nada: el CSS y el JavaScript se usan tal como están en el r
 
 | Qué | Dónde |
 | --- | --- |
-| Datos y color de la tienda | Apariencia → Personalizar → Sucursal |
+| Datos de la tienda | Apariencia → Personalizar → Sucursal |
+| Color principal y color de la sucursal | Apariencia → Personalizar → Colores de la tienda |
 | Logotipo | Apariencia → Personalizar → Identidad del sitio |
 | Menús de la cabecera y del pie | Apariencia → Menús |
 | Slides de la portada | Slider |

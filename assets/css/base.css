@@ -99,7 +99,7 @@ button, input, select, textarea { font: inherit; }
 }
 .buscador [type="search"]::placeholder { color: var(--wp--preset--color--gris); opacity: 1; }
 .cabecera .buscador [type="search"] { border-color: transparent; }
-.cabecera .buscador [type="search"]:focus-visible { outline-color: var(--wp--preset--color--naranja); outline-offset: 0; }
+.cabecera .buscador [type="search"]:focus-visible { outline-color: var(--wp--custom--primario-sobre-negro); outline-offset: 0; }
 .buscador button {
 	display: grid;
 	place-items: center;
@@ -107,11 +107,11 @@ button, input, select, textarea { font: inherit; }
 	padding: 0;
 	border: 0;
 	border-radius: 0 var(--wp--custom--radio) var(--wp--custom--radio) 0;
-	background: var(--wp--preset--color--naranja);
-	color: var(--wp--preset--color--negro);
+	background: var(--wp--preset--color--primario);
+	color: var(--wp--custom--primario-texto);
 	cursor: pointer;
 }
-.buscador button:hover { background: var(--wp--custom--naranja-activo); }
+.buscador button:hover { background: var(--wp--custom--primario-activo); }
 
 .sugerencias {
 	position: absolute;

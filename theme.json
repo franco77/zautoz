@@ -12,7 +12,7 @@
 			"customGradient": false,
 			"customDuotone": false,
 			"palette": [
-				{ "slug": "naranja", "name": "Naranja, solo para comprar", "color": "#f47b20" },
+				{ "slug": "primario", "name": "Color principal, solo para comprar", "color": "#f47b20" },
 				{ "slug": "negro", "name": "Negro", "color": "#16181a" },
 				{ "slug": "tinta", "name": "Tinta", "color": "#1b1d1f" },
 				{ "slug": "gris", "name": "Gris", "color": "#5a6067" },
@@ -68,7 +68,9 @@
 		},
 		"custom": {
 			"radio": "4px",
-			"naranja-activo": "#ff9440",
+			"primario-activo": "#f68f42",
+			"primario-texto": "#16181a",
+			"primario-sobre-negro": "#f47b20",
 			"borde-campo": "#868d94",
 			"bien": "#17713a",
 			"mal": "#b3261e",
@@ -90,9 +92,9 @@
 			"link": { "color": { "text": "inherit" } },
 			"button": {
 				"border": { "radius": "var(--wp--custom--radio)", "width": "0" },
-				"color": { "background": "var(--wp--preset--color--naranja)", "text": "var(--wp--preset--color--negro)" },
+				"color": { "background": "var(--wp--preset--color--primario)", "text": "var(--wp--custom--primario-texto)" },
 				"typography": { "fontWeight": "700" },
-				":hover": { "color": { "background": "var(--wp--custom--naranja-activo)", "text": "var(--wp--preset--color--negro)" } }
+				":hover": { "color": { "background": "var(--wp--custom--primario-activo)", "text": "var(--wp--custom--primario-texto)" } }
 			}
 		}
 	}

@@ -15,8 +15,8 @@
 	cursor: pointer;
 }
 .woocommerce .button:hover { background: var(--wp--preset--color--tinta); color: var(--wp--preset--color--blanco); }
-.woocommerce .button:is(.alt, .pay) { border-color: transparent; background: var(--wp--preset--color--naranja); color: var(--wp--preset--color--negro); }
-.woocommerce .button:is(.alt, .pay):hover { background: var(--wp--custom--naranja-activo); }
+.woocommerce .button:is(.alt, .pay) { border-color: transparent; background: var(--wp--preset--color--primario); color: var(--wp--custom--primario-texto); }
+.woocommerce .button:is(.alt, .pay):hover { background: var(--wp--custom--primario-activo); }
 .woocommerce .button:disabled { opacity: 0.6; cursor: default; }
 
 /* Avisos */
