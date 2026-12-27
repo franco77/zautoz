@@ -89,20 +89,27 @@ function zautoz_product_gallery(): void {
 }
 
 /**
- * Marca, con enlace a sus productos, y código.
+ * Marca, con enlace a sus productos, y código. Sin ninguno de los dos no imprime nada.
  */
 function zautoz_product_reference(): void {
 	global $product;
 
 	$brands = get_the_terms( $product->get_id(), 'product_brand' );
+	$brands = is_array( $brands ) ? $brands : array();
+	$code   = zautoz_code( $product );
+
+	// Un renglón vacío empujaría lo que va al lado.
+	if ( ! $brands && '' === $code ) {
+		return;
+	}
 
 	echo '<p class="ficha__ref">';
-	foreach ( is_array( $brands ) ? $brands : array() as $brand ) {
+	foreach ( $brands as $brand ) {
 		echo '<a href="' . esc_url( get_term_link( $brand ) ) . '">' . esc_html( $brand->name ) . '</a>';
 	}
-	if ( '' !== zautoz_code( $product ) ) {
+	if ( '' !== $code ) {
 		/* translators: %s: código del producto. */
-		echo '<span>' . wp_kses_post( sprintf( __( 'Código %s', 'zautoz' ), '<span class="sku">' . esc_html( trim( $product->get_sku() ) ) . '</span>' ) ) . '</span>';
+		echo '<span>' . wp_kses_post( sprintf( __( 'Código %s', 'zautoz' ), '<span class="sku">' . esc_html( $code ) . '</span>' ) ) . '</span>';
 	}
 	echo '</p>';
 }

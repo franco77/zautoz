@@ -109,5 +109,17 @@ $ok( 'puntos ocultos', array( $r['sin']['puntos'], $r['sin']['tarjetas'] ), arra
 echo "Consultas: {$r['base']['consultas']} con 12 productos, {$r['doble']['consultas']} con 24\n";
 $ok( 'las consultas no crecen con los productos', $r['doble']['consultas'] - $r['base']['consultas'] <= 3, true );
 
+// Un producto sin marca ni código no imprime renglones vacíos, que dejarían un hueco.
+$GLOBALS['product'] = new WC_Product_Simple();
+$GLOBALS['product']->set_name( 'Abrazadera de acero' );
+ob_start();
+zautoz_product_reference();
+zautoz_card_reference();
+$ok( 'sin marca ni código no hay renglón', ob_get_clean(), '' );
+$GLOBALS['product']->set_sku( 'AB-12' );
+ob_start();
+zautoz_card_reference();
+$ok( 'solo con código no hay marca vacía', ob_get_clean(), '<p class="tarjeta__datos"><span>Cód. AB-12</span></p>' );
+
 echo $fallos ? "\n{$fallos} fallos\n" : "\nTodo correcto\n";
 exit( $fallos ? 1 : 0 );

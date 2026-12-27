@@ -245,7 +245,7 @@ dialog .cerrar { position: absolute; top: var(--wp--preset--spacing--30); right:
 .rapida__foto { position: relative; background: var(--wp--preset--color--fondo); }
 .rapida__foto img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 6%; object-fit: contain; mix-blend-mode: multiply; }
 .rapida__datos { padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50) var(--wp--preset--spacing--50); }
-.rapida__datos .ficha__ref { padding-right: var(--wp--preset--spacing--70); }
+.rapida__datos > :first-child { padding-right: var(--wp--preset--spacing--70); }
 .rapida h2 { margin: 0; overflow-wrap: break-word; }
 .cargando { grid-column: 1 / -1; align-self: center; margin: 0; padding: var(--wp--preset--spacing--60); text-align: center; }
 .cajon { width: min(30rem, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; }
