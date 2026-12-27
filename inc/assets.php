@@ -11,6 +11,7 @@ add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_styles' );
 add_filter( 'wp_preload_resources', 'zautoz_preload_font' );
 add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_search' );
 add_action( 'wp_enqueue_scripts', 'zautoz_enqueue_shop' );
+add_action( 'wp_enqueue_scripts', 'zautoz_leave_pos_alone', 1000 );
 
 /**
  * Carga los estilos según la página.
@@ -54,6 +55,27 @@ function zautoz_enqueue_styles(): void {
 
 	if ( is_product() ) {
 		zautoz_enqueue_style( 'ficha', array( 'zautoz-catalogo' ) );
+	}
+}
+
+/**
+ * Quita el tema de la caja de YITH POS: es una aplicación con su propio diseño.
+ */
+function zautoz_leave_pos_alone(): void {
+	if ( ! is_page_template( 'yith-pos-page.php' ) ) {
+		return;
+	}
+
+	wp_dequeue_style( 'global-styles' );
+	foreach ( wp_styles()->queue as $handle ) {
+		if ( str_starts_with( $handle, 'zautoz' ) ) {
+			wp_dequeue_style( $handle );
+		}
+	}
+	foreach ( wp_scripts()->queue as $handle ) {
+		if ( str_starts_with( $handle, 'zautoz' ) ) {
+			wp_dequeue_script( $handle );
+		}
 	}
 }
 
