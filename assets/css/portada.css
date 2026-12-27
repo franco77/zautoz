@@ -105,7 +105,7 @@
 .bloque-productos--ofertas .rejilla .tarjeta__foto { border-radius: var(--wp--custom--radio); }
 .bloque-productos--ofertas .tarjeta__pie { flex-direction: column; align-items: stretch; padding-bottom: 0; }
 .bloque-productos--ofertas .rejilla .product.product > .tarjeta__foto { grid-column: 1; grid-row: 1 / span 5; align-self: center; }
-.bloque-productos--ofertas .product > .tarjeta__datos { margin-top: 0; }
+.bloque-productos--ofertas .product > .tarjeta__datos, .bloque-productos--ofertas .rejilla .product:not(:has(> .tarjeta__datos)) > .tarjeta__titulo { margin-top: 0; }
 .bloque-productos--ofertas .product > .etiqueta { position: static; order: -1; justify-self: start; margin-bottom: var(--wp--preset--spacing--20); }
 .bloque-productos--ofertas .product > button { display: none; }
 

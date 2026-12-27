@@ -135,7 +135,7 @@ function zautoz_code( WC_Product $product ): string {
 }
 
 /**
- * Imprime la marca y el código de un producto.
+ * Imprime la marca y el código de un producto. Lo que falta no deja un hueco.
  *
  * @param WC_Product $product Producto.
  */
@@ -144,7 +144,14 @@ function zautoz_reference( WC_Product $product ): void {
 	$brand  = is_array( $brands ) ? $brands[0]->name : '';
 	$sku    = zautoz_code( $product );
 
-	echo '<p class="tarjeta__datos"><b>' . esc_html( $brand ) . '</b>';
+	if ( '' === $brand . $sku ) {
+		return;
+	}
+
+	echo '<p class="tarjeta__datos">';
+	if ( '' !== $brand ) {
+		echo '<b>' . esc_html( $brand ) . '</b>';
+	}
 	if ( '' !== $sku ) {
 		/* translators: %s: código del producto. */
 		echo '<span>' . esc_html( sprintf( __( 'Cód. %s', 'zautoz' ), $sku ) ) . '</span>';

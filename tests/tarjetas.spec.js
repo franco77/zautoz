@@ -70,3 +70,37 @@ for ( const [ ruta, mayorista ] of [ [ '/tienda/', true ], [ '/', true ], [ '/?p
 		}
 	} );
 }
+
+test( 'sin marca o sin código no queda un hueco y las líneas siguen alineadas', async ( { page } ) => {
+	await page.goto( '/tienda/' );
+	// Como los imprime el tema: de cada cuatro, uno completo, uno sin marca, uno sin código y uno sin nada.
+	await page.evaluate( () => document.querySelectorAll( '.rejilla > .product' ).forEach( ( tarjeta, i ) => {
+		tarjeta.querySelector( [ '.nada', '.tarjeta__datos b', '.tarjeta__datos span', '.tarjeta__datos' ][ i % 4 ] )?.remove();
+	} ) );
+	for ( const width of [ 320, 390, 600, 820, 1040, 1210, 1366 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		expect( await fallos( page ), `a ${ width }px` ).toEqual( [] );
+		const huecos = await page.locator( '.rejilla > .product:not(:has(.tarjeta__datos))' ).evaluateAll( ( lista ) => lista.map( ( t ) => t.querySelector( '.tarjeta__titulo' ).getBoundingClientRect().top - t.querySelector( '.tarjeta__foto' ).getBoundingClientRect().bottom ) );
+		expect( huecos.length ).toBeGreaterThan( 2 );
+		expect( Math.max( ...huecos ), `hueco a ${ width }px` ).toBeLessThan( 16 );
+	}
+} );
+
+test( 'ofertas: una tarjeta sin marca ni código mide lo mismo que con ellos', async ( { page } ) => {
+	await page.goto( '/' );
+	for ( const width of [ 390, 1366 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		const tarjeta = page.locator( '.bloque-productos--ofertas .product:has(.tarjeta__datos)' ).first();
+		const pie = tarjeta.locator( '.tarjeta__pie' );
+		const antes = ( await pie.boundingBox() ).y - ( await tarjeta.boundingBox() ).y;
+		const copia = await tarjeta.evaluate( ( t ) => {
+			const datos = t.querySelector( '.tarjeta__datos' );
+			const medir = () => t.querySelector( '.tarjeta__pie' ).getBoundingClientRect().top - t.getBoundingClientRect().top;
+			datos.remove();
+			const sin = medir();
+			t.querySelector( '.tarjeta__titulo' ).before( datos );
+			return sin;
+		} );
+		expect( Math.abs( copia - antes ), `a ${ width }px` ).toBeLessThan( 1 );
+	}
+} );
