@@ -33,4 +33,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once get_theme_file_path( 'inc/pago.php' );
 	require_once get_theme_file_path( 'inc/carrito.php' );
 	require_once get_theme_file_path( 'inc/cuenta.php' );
+	require_once get_theme_file_path( 'inc/compatibilidad.php' );
 }

@@ -99,18 +99,25 @@ function zautoz_account_list(): void {
 }
 
 /**
- * Enlace a la lista de deseos, si el plugin ZZ Deseos está activo. Su script llena el contador.
+ * Enlace a la lista de deseos, si hay un plugin que la lleve. El script de ZZ Deseos llena el contador.
  */
 function zautoz_wishlist_link(): void {
-	$url = function_exists( 'zz_deseos_url' ) ? zz_deseos_url() : '';
+	$own = function_exists( 'zz_deseos_url' );
+	$url = '';
+
+	if ( $own ) {
+		$url = zz_deseos_url();
+	} elseif ( function_exists( 'zautoz_wpc_wishlist_url' ) ) {
+		$url = zautoz_wpc_wishlist_url();
+	}
 
 	if ( '' === $url ) {
 		return;
 	}
 
-	echo '<a class="acceso" href="' . esc_url( $url ) . '" data-abrir-deseos>';
+	echo '<a class="acceso" href="' . esc_url( $url ) . '"' . ( $own ? ' data-abrir-deseos' : '' ) . '>';
 	zautoz_icon( 'corazon' );
-	echo '<span class="acceso__texto">' . esc_html__( 'Deseos', 'zautoz' ) . '</span><span class="acceso__cuenta" data-zz-deseos-total hidden></span></a>';
+	echo '<span class="acceso__texto">' . esc_html__( 'Deseos', 'zautoz' ) . '</span>' . ( $own ? '<span class="acceso__cuenta" data-zz-deseos-total hidden></span>' : '' ) . '</a>';
 }
 
 /**

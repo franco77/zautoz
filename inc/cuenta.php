@@ -100,6 +100,7 @@ function zautoz_account_navigation(): void {
 		'orders'          => 'pedidos',
 		'rewards-points'  => 'puntos',
 		'zz-deseos'       => 'corazon',
+		'wishlist'        => 'corazon',
 		'edit-address'    => 'lugar',
 		'edit-account'    => 'cuenta',
 		'customer-logout' => 'salir',
