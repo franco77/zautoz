@@ -20,6 +20,35 @@
 .contacto .wpcf7-not-valid { border-color: var(--wp--custom--mal); }
 .contacto .wpcf7-not-valid-tip { margin-top: var(--wp--preset--spacing--10); color: var(--wp--custom--mal); font-size: var(--wp--preset--font-size--chico); }
 
+/* Formulario en tarjeta, a juego con la de la sucursal: clases "contacto-premium" en Contact Form 7. */
+.contacto .wpcf7-form:has(.contacto-premium) { margin-top: 0; }
+.contacto__formulario { container-type: inline-size; }
+.contacto-premium { padding: var(--wp--preset--spacing--60); border: 1px solid var(--wp--preset--color--linea); border-top: 4px solid var(--wp--preset--color--acento); border-radius: var(--wp--custom--radio); }
+.contacto-premium br { display: none; }
+.contacto-premium p { margin: 0; }
+.contacto-premium-header :is(h2, h3) { margin: 0; font-size: 1.75rem; }
+.contacto-premium-header p { margin-top: var(--wp--preset--spacing--20); color: var(--wp--preset--color--gris); }
+.contacto-premium-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40); margin-block: var(--wp--preset--spacing--60); }
+.contacto-premium-full { grid-column: 1 / -1; }
+@container (max-width: 40rem) { .contacto-premium-grid { grid-template-columns: minmax(0, 1fr); } }
+.contacto-premium label { display: block; }
+.contacto-premium .wpcf7-form-control-wrap { display: block; }
+.contacto-premium-campo.contacto-premium-campo :is(input, textarea) { display: block; min-height: 3.5rem; padding: 0.8rem 1rem; background: var(--dibujo, none) 1rem center / 1.35rem no-repeat var(--wp--preset--color--fondo); transition: background-color 0.15s, border-color 0.15s; }
+.contacto-premium-campo.contacto-premium-campo textarea { height: 10rem; max-height: none; }
+.contacto-premium-campo.contacto-premium-campo :is(input, textarea):is(:hover, :focus) { border-color: var(--wp--preset--color--tinta); background-color: var(--wp--preset--color--blanco); }
+.contacto-premium-campo.contacto-premium-campo .wpcf7-not-valid { border-color: var(--wp--custom--mal); }
+.contacto-premium-campo ::placeholder { color: var(--wp--preset--color--gris); opacity: 1; }
+.contacto-premium-nombre { --dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858c93' stroke-width='1.75' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500'/%3E%3C/svg%3E"); }
+.contacto-premium-telefono { --dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858c93' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M5 3.500h4l1.500 4.500-2.300 1.700a12 12 0 0 0 6.100 6.100L16 13.500l4.500 1.500v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.100A1.500 1.500 0 0 1 5 3.500Z'/%3E%3C/svg%3E"); }
+.contacto-premium-correo { --dibujo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858c93' stroke-width='1.75' stroke-linejoin='round'%3E%3Cpath d='M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7'/%3E%3C/svg%3E"); }
+.contacto-premium :is(.contacto-premium-nombre, .contacto-premium-telefono, .contacto-premium-correo) input { padding-left: 3.1rem; }
+.contacto-premium-footer p { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--wp--preset--spacing--40); }
+.contacto-premium-nota { margin-right: auto; color: var(--wp--preset--color--gris); font-size: var(--wp--preset--font-size--chico); }
+.contacto-premium .contacto-premium-boton { order: 1; min-height: 3.5rem; padding-inline: 2.25rem; font-size: 1.05rem; transition: opacity 0.15s; }
+.contacto-premium .contacto-premium-boton:hover { opacity: 0.86; }
+.contacto-premium .wpcf7-spinner { margin: 0; }
+.contacto .wpcf7 form .wpcf7-response-output { border-width: 2px; border-radius: var(--wp--custom--radio); font-weight: 600; }
+
 .contacto__datos { padding: var(--wp--preset--spacing--50); border-top: 4px solid var(--wp--preset--color--acento); border-radius: var(--wp--custom--radio); background: var(--wp--preset--color--negro); color: var(--wp--preset--color--blanco); }
 .contacto__datos :focus-visible { outline-color: var(--wp--preset--color--blanco); }
 .contacto__datos h2 { margin: 0; font-size: 1.5rem; }
@@ -34,4 +63,4 @@
 
 @media (max-width: 64rem) { .cabecera-pagina__texto, .cabecera-pagina__acciones { max-width: 32rem; } .cabecera-pagina__huella--contacto { right: 1.5rem; width: 9rem; } .contacto { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--wp--preset--spacing--60); } }
 @media (max-width: 48rem) { .cabecera-pagina--contacto > .marco { padding-bottom: 9rem; } .cabecera-pagina__huella--contacto { top: auto; right: 50%; bottom: 3.4rem; width: 6.5rem; margin: 0 -3.25rem -30rem 0; transform: rotate(76deg); } .contacto { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 30rem) { .contacto .campos { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) { .contacto .campos { grid-template-columns: minmax(0, 1fr); } .contacto-premium { padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40); } .contacto-premium .contacto-premium-boton { width: 100%; } }

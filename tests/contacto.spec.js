@@ -19,11 +19,28 @@ for ( const width of [ 320, 800, 1366 ] ) {
 
 test( 'contacto: cada campo tiene su nombre y los errores se ven', async ( { page } ) => {
 	await page.goto( '/contactanos/' );
-	for ( const nombre of [ 'Nombre', 'Teléfono', 'Correo electrónico', 'Mensaje' ] ) {
-		await expect( page.getByLabel( nombre, { exact: true } ) ).toBeVisible();
+	for ( const nombre of [ 'Nombre completo', 'Teléfono', 'Correo electrónico', '¿Cómo podemos ayudarte?' ] ) {
+		await expect( page.getByLabel( nombre ) ).toBeVisible();
 	}
 	await page.getByRole( 'button', { name: 'Enviar mensaje' } ).click();
 	await expect( page.locator( '.wpcf7-not-valid-tip' ) ).toHaveCount( 4 );
 	const datos = ( await page.locator( 'script[type="application/ld+json"]' ).allTextContents() ).map( ( t ) => JSON.parse( t ) );
 	expect( datos.some( ( d ) => d[ '@type' ] === 'AutoPartsStore' ) ).toBe( true );
+} );
+
+test( 'contacto: el formulario en tarjeta ordena sus campos y se puede enviar', async ( { page } ) => {
+	// La respuesta se simula: la prueba no manda correos.
+	await page.route( '**/contact-form-7/v1/contact-forms/*/feedback*', ( ruta ) => ruta.fulfill( { json: { status: 'mail_sent', message: 'Gracias por tu mensaje.', posted_data_hash: 'x', into: '#x', invalid_fields: [] } } ) );
+	const caja = ( campo ) => page.locator( `[name="${ campo }"]` ).boundingBox();
+	await page.setViewportSize( { width: 1366, height: 900 } );
+	await page.goto( '/contactanos/' );
+	expect( ( await caja( 'your-name' ) ).y ).toBe( ( await caja( 'your-phone' ) ).y );
+	await page.setViewportSize( { width: 390, height: 900 } );
+	expect( ( await caja( 'your-phone' ) ).y ).toBeGreaterThan( ( await caja( 'your-name' ) ).y );
+	await page.getByLabel( 'Nombre completo' ).fill( 'Prueba' );
+	await page.getByLabel( 'Teléfono' ).fill( '0414-1234567' );
+	await page.getByLabel( 'Correo electrónico' ).fill( 'prueba@example.com' );
+	await page.getByLabel( '¿Cómo podemos ayudarte?' ).fill( 'Pastillas de freno' );
+	await page.getByRole( 'button', { name: 'Enviar mensaje' } ).click();
+	await expect( page.locator( '.wpcf7-response-output' ) ).toHaveText( 'Gracias por tu mensaje.' );
 } );
