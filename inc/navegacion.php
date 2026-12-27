@@ -45,39 +45,108 @@ function zautoz_menu_contact(): void {
 }
 
 /**
- * Lista las categorías principales con más productos.
+ * Categorías con productos, agrupadas por su categoría superior y de más a menos productos.
+ *
+ * Se leen una vez por página. No incluye la que WooCommerce pone a los productos sin clasificar.
+ *
+ * @return array<int, WP_Term[]>
  */
-function zautoz_categories_list(): void {
-	if ( ! taxonomy_exists( 'product_cat' ) ) {
-		return;
+function zautoz_categories(): array {
+	static $groups = null;
+
+	if ( null !== $groups ) {
+		return $groups;
 	}
 
-	$categories = get_terms(
+	$groups = array();
+	$terms  = taxonomy_exists( 'product_cat' ) ? get_terms(
 		array(
 			'taxonomy'   => 'product_cat',
-			'parent'     => 0,
 			'hide_empty' => true,
-			'orderby'    => 'count',
-			'order'      => 'DESC',
-			'number'     => 5,
-			'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
 		)
+	) : array();
+	$terms  = array_filter(
+		is_array( $terms ) ? $terms : array(),
+		static fn( WP_Term $term ): bool => (int) get_option( 'default_product_cat' ) !== $term->term_id && ! preg_match( '/^(sin-categor|uncategorized)/', $term->slug )
 	);
 
-	if ( ! is_array( $categories ) || ! $categories ) {
+	// WooCommerce cuenta solo lo que se ve en la tienda: una categoría en cero abriría una página vacía.
+	$visible = array_filter( $terms, static fn( WP_Term $term ): bool => $term->count > 0 );
+	$terms   = $visible ? $visible : $terms;
+	usort( $terms, static fn( WP_Term $a, WP_Term $b ): int => $b->count <=> $a->count );
+
+	foreach ( $terms as $term ) {
+		$groups[ $term->parent ][] = $term;
+	}
+
+	return $groups;
+}
+
+/**
+ * Enlace a una categoría.
+ *
+ * @param WP_Term $category Categoría.
+ */
+function zautoz_category_link( WP_Term $category ): string {
+	return sprintf(
+		'<a href="%s"%s>%s</a>',
+		esc_url( get_term_link( $category ) ),
+		is_tax( 'product_cat', $category->term_id ) ? ' aria-current="page"' : '',
+		esc_html( zautoz_soften( $category->name ) )
+	);
+}
+
+/**
+ * Lista las categorías principales con más productos.
+ *
+ * @param bool $all Si las demás quedan detrás de "Ver todas las categorías".
+ */
+function zautoz_categories_list( $all = false ): void {
+	$categories = zautoz_categories()[0] ?? array();
+	if ( ! $categories ) {
 		return;
 	}
 
-	echo '<ul>';
-	foreach ( $categories as $category ) {
-		printf(
-			'<li><a href="%s"%s>%s</a></li>',
-			esc_url( get_term_link( $category ) ),
-			is_tax( 'product_cat', $category->term_id ) ? ' aria-current="page"' : '',
-			esc_html( zautoz_soften( $category->name ) )
-		);
+	$items = array_map( static fn( WP_Term $category ): string => '<li>' . zautoz_category_link( $category ) . '</li>', $categories );
+	$rest  = true === $all ? array_slice( $items, 5 ) : array();
+
+	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en zautoz_category_link().
+	echo '<ul>' . implode( '', array_slice( $items, 0, 5 ) ) . '</ul>';
+	if ( $rest ) {
+		echo '<details class="mas-categorias"><summary>' . esc_html__( 'Ver todas las categorías', 'zautoz' ) . '</summary><ul>' . implode( '', $rest ) . '</ul></details>';
 	}
-	echo '</ul>';
+	// phpcs:enable
+}
+
+/**
+ * Botón "Categorías" del encabezado. Al pasar el ratón o tocarlo muestra todas, con sus subcategorías.
+ */
+function zautoz_categories_menu(): void {
+	$groups = zautoz_categories();
+	if ( empty( $groups[0] ) ) {
+		return;
+	}
+	?>
+	<div class="menu-categorias" data-menu-categorias>
+		<button type="button" aria-expanded="false" aria-controls="todas-las-categorias"><?php zautoz_icon( 'menu' ); ?><?php esc_html_e( 'Categorías', 'zautoz' ); ?></button>
+		<div class="menu-categorias__panel" id="todas-las-categorias">
+			<ul>
+				<?php
+				// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en zautoz_category_link().
+				foreach ( $groups[0] as $category ) {
+					echo '<li>' . zautoz_category_link( $category );
+					if ( isset( $groups[ $category->term_id ] ) ) {
+						echo '<ul><li>' . implode( '</li><li>', array_map( 'zautoz_category_link', $groups[ $category->term_id ] ) ) . '</li></ul>';
+					}
+					echo '</li>';
+				}
+				// phpcs:enable
+				?>
+			</ul>
+			<a class="menu-categorias__todo" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Ver todos los productos', 'zautoz' ); ?></a>
+		</div>
+	</div>
+	<?php
 }
 
 /**

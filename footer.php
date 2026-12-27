@@ -66,7 +66,7 @@ if ( ! $zautoz_tienda || ! zautoz_is_paying() ) :
 	<?php if ( $zautoz_tienda && has_nav_menu( 'primary' ) ) : // Sin menú asignado, la lista de arriba ya son las categorías. ?>
 		<nav aria-labelledby="panel-categorias">
 			<h3 id="panel-categorias"><?php esc_html_e( 'Categorías', 'zautoz' ); ?></h3>
-			<?php zautoz_categories_list(); ?>
+			<?php zautoz_categories_list( true ); ?>
 		</nav>
 	<?php endif; ?>
 	<?php zautoz_dark_mode_button( true ); ?>

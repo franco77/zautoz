@@ -1,5 +1,6 @@
 /**
- * Sugerencias del buscador. Sin este archivo el buscador funciona igual, sin sugerencias.
+ * Encabezado: sugerencias del buscador y menú de categorías.
+ * Sin este archivo el buscador funciona igual, sin sugerencias, y el menú se abre al pasar el ratón.
  */
 ( () => {
 	const { url, nonce, textos } = window.zautozBuscador;
@@ -160,4 +161,30 @@
 	prepararTodos();
 	// Al quitar lo último del carrito, WooCommerce trae el panel vacío, con su buscador, sin recargar.
 	window.jQuery?.( document.body ).on( 'wc_cart_emptied', prepararTodos );
+
+	/* Menú de categorías: se abre con el ratón, el dedo o el teclado */
+	const menu = document.querySelector( '[data-menu-categorias]' );
+	if ( menu ) {
+		const boton = menu.querySelector( 'button' );
+		let turno;
+		const abrir = ( si, espera = 0 ) => {
+			clearTimeout( turno );
+			turno = setTimeout( () => boton.setAttribute( 'aria-expanded', String( si ) ), espera );
+		};
+		// La pequeña espera evita que se abra al cruzarlo y que se cierre si el ratón se sale un momento.
+		menu.addEventListener( 'pointerenter', ( e ) => 'mouse' === e.pointerType && abrir( true, 120 ) );
+		menu.addEventListener( 'pointerleave', ( e ) => 'mouse' === e.pointerType && abrir( false, 250 ) );
+		// Con el ratón ya está abierto: el clic no debe cerrarlo.
+		boton.addEventListener( 'click', ( e ) => abrir( 'mouse' === e.pointerType || 'true' !== boton.getAttribute( 'aria-expanded' ) ) );
+		menu.addEventListener( 'focusout', ( e ) => e.relatedTarget && ! menu.contains( e.relatedTarget ) && abrir( false ) );
+		document.addEventListener( 'pointerdown', ( e ) => ! menu.contains( e.target ) && abrir( false ) );
+		document.addEventListener( 'keydown', ( e ) => {
+			if ( 'Escape' === e.key && 'true' === boton.getAttribute( 'aria-expanded' ) ) {
+				if ( menu.contains( document.activeElement ) ) {
+					boton.focus();
+				}
+				abrir( false );
+			}
+		} );
+	}
 } )();

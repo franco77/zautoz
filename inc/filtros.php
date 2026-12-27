@@ -249,6 +249,43 @@ function zautoz_filter_url( array $brands = array(), ?float $min = null, ?float 
 }
 
 /**
+ * Categorías de la barra lateral: las de este nivel, con el camino para volver.
+ *
+ * No sale en las búsquedas: elegir una categoría perdería lo buscado.
+ */
+function zautoz_category_filter(): void {
+	$groups = zautoz_categories();
+	if ( is_search() || empty( $groups[0] ) ) {
+		return;
+	}
+
+	$current = is_tax( 'product_cat' ) ? get_queried_object() : null;
+	$level   = 0;
+	if ( $current instanceof WP_Term ) {
+		// Una categoría sin subcategorías muestra las de su mismo nivel.
+		$level = isset( $groups[ $current->term_id ] ) ? $current->term_id : $current->parent;
+	}
+	$parent = $level ? get_term( $level, 'product_cat' ) : null;
+	$list   = $groups[ $level ] ?? array();
+	?>
+	<nav class="filtros__categorias" aria-labelledby="filtros-categorias">
+		<h2 id="filtros-categorias"><?php esc_html_e( 'Categorías', 'zautoz' ); ?></h2>
+		<?php if ( $current ) : ?>
+			<a class="opcion filtros__volver" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php zautoz_icon( 'anterior' ); ?><?php esc_html_e( 'Todas las categorías', 'zautoz' ); ?></a>
+		<?php endif; ?>
+		<?php if ( $parent instanceof WP_Term ) : ?>
+			<a class="opcion filtros__superior" href="<?php echo esc_url( get_term_link( $parent ) ); ?>"<?php echo is_tax( 'product_cat', $parent->term_id ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( zautoz_soften( $parent->name ) ); ?></a>
+		<?php endif; ?>
+		<ul>
+			<?php foreach ( $list as $category ) : ?>
+				<li><a class="opcion" href="<?php echo esc_url( get_term_link( $category ) ); ?>"<?php echo is_tax( 'product_cat', $category->term_id ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( zautoz_soften( $category->name ) ); ?><span class="opcion__total"><?php echo esc_html( number_format_i18n( $category->count ) ); ?></span></a></li>
+			<?php endforeach; ?>
+		</ul>
+	</nav>
+	<?php
+}
+
+/**
  * Panel de filtros. En escritorio es una columna; en móvil, un panel que abre un botón.
  */
 function zautoz_filters_panel(): void {
@@ -261,6 +298,7 @@ function zautoz_filters_panel(): void {
 			<h2 id="filtros-titulo"><?php esc_html_e( 'Filtros', 'zautoz' ); ?></h2>
 			<button type="button" popovertarget="filtros" popovertargetaction="hide" aria-label="<?php esc_attr_e( 'Cerrar', 'zautoz' ); ?>"><?php zautoz_icon( 'cerrar' ); ?></button>
 		</div>
+		<?php zautoz_category_filter(); ?>
 		<form action="<?php echo esc_url( $url ); ?>">
 			<?php foreach ( $args as $name => $value ) : ?>
 				<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
@@ -333,7 +371,7 @@ function zautoz_active_filters(): void {
 	<button class="boton boton--borde abrir-filtros" type="button" popovertarget="filtros">
 		<?php
 		zautoz_icon( 'filtrar' );
-		esc_html_e( 'Filtrar por marca o precio', 'zautoz' );
+		echo esc_html( is_search() ? __( 'Filtrar por marca o precio', 'zautoz' ) : __( 'Categorías y filtros', 'zautoz' ) );
 		?>
 	</button>
 	<?php if ( $active ) : ?>

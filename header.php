@@ -34,7 +34,12 @@ $zautoz_tienda = class_exists( 'WooCommerce' );
 				<?php echo zautoz_cart_link( 'cabecera' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado en la función. ?>
 			</div>
 		<?php endif; ?>
-		<nav class="menu" aria-label="<?php esc_attr_e( 'Principal', 'zautoz' ); ?>"><?php zautoz_menu( 'primary' ); ?></nav>
+		<nav class="menu" aria-label="<?php esc_attr_e( 'Principal', 'zautoz' ); ?>">
+			<?php
+			zautoz_categories_menu();
+			zautoz_menu( 'primary' );
+			?>
+		</nav>
 		<?php zautoz_branch_label(); ?>
 		<button class="abrir-menu" type="button" popovertarget="panel-menu" aria-label="<?php esc_attr_e( 'Menú', 'zautoz' ); ?>"><?php zautoz_icon( 'menu' ); ?></button>
 	</div>

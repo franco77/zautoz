@@ -3,7 +3,7 @@
  * Los nombres de la paleta siguen siendo los de theme.json: aquí "blanco" es el fondo y "negro" lo que resalta sobre él.
  */
 :root[data-tema="oscuro"],
-:root[data-tema="oscuro"] .sugerencias {
+:root[data-tema="oscuro"] :is(.sugerencias, .menu-categorias__panel) {
 	color-scheme: dark;
 	--wp--preset--color--blanco: #1d2023;
 	--wp--preset--color--fondo: #2a2e32;
