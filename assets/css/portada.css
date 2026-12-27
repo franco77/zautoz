@@ -98,9 +98,11 @@
 
 /* Ofertas: la misma tarjeta, tumbada */
 .bloque-productos--ofertas .rejilla.rejilla.products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wp--preset--spacing--40); }
-.bloque-productos--ofertas .rejilla.rejilla.products > li.product { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-content: center; column-gap: var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--40); border: 1px solid var(--wp--preset--color--linea); border-radius: var(--wp--custom--radio); container-type: normal; }
-.bloque-productos--ofertas .product > * { grid-column: 2; }
-.bloque-productos--ofertas .product > .tarjeta__foto { grid-column: 1; grid-row: 1 / span 5; align-self: center; }
+.bloque-productos--ofertas .rejilla.rejilla.products > li.product { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-content: center; column-gap: var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--40); container-type: normal; }
+.bloque-productos--ofertas .rejilla .product.product > * { grid-column: 2; margin-inline: 0; }
+.bloque-productos--ofertas .rejilla .tarjeta__foto { border-radius: var(--wp--custom--radio); }
+.bloque-productos--ofertas .tarjeta__pie { flex-direction: column; align-items: stretch; padding-bottom: 0; }
+.bloque-productos--ofertas .rejilla .product.product > .tarjeta__foto { grid-column: 1; grid-row: 1 / span 5; align-self: center; }
 .bloque-productos--ofertas .product > .tarjeta__datos { margin-top: 0; }
 .bloque-productos--ofertas .product > .etiqueta { position: static; order: -1; justify-self: start; margin-bottom: var(--wp--preset--spacing--20); }
 .bloque-productos--ofertas .product > button { display: none; }
